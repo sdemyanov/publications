@@ -1,6 +1,6 @@
-# Why We Keep Putting Off Kids, and Three Rules I’d Change
+# My Daughter Will Help Pay for Your Retirement
 
-*Parents pay the cost of raising the next generation. Everyone shares the payoff.*
+*Why we keep putting off kids, and three rules I’d change*
 
 It’s Tuesday, 10:30 a.m. Daycare calls. Your daughter has a fever and somebody has to pick her up. You and your spouse both have meetings. You pull up both calendars. Who can bail?
 

@@ -1,4 +1,4 @@
-# Why We Keep Putting Off Kids, and Three Rules I’d Change — appendix
+# My Daughter Will Help Pay for Your Retirement — appendix
 
 Data and code behind the numbers in the essay ([article.md](article.md)).
 
