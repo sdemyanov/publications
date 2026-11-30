@@ -87,6 +87,7 @@ These are static estimates. They use today’s family structure and assume nobod
 ### A. The Social Security pool
 
 **Inputs.**
+
 - Retirement (OASI) payroll tax is [5.3% from the worker and 5.3% from the employer](https://www.ssa.gov/policy/docs/chartbooks/fast_facts/2026/fast_facts26.html#contributions). On $100,000 that’s $10,600, and 90% of it is $9,540: the “about $10,000” ceiling.
 - OASI payroll contributions were [$1,131 billion](https://www.ssa.gov/oact/STATS/table4a1.html).
 - There were 53.6 million retired workers.
@@ -102,6 +103,7 @@ These are static estimates. They use today’s family structure and assume nobod
 **Rules being modeled.** If your family has never had a child, it pays 30% on earnings. One child: 15%. Two or more: 0%. A family with kids under 18 at home receives *λ × earnings × kids − 3% × net worth*. The payment can’t go below zero or above family earnings. The multiplier *λ* is whatever makes total payments equal total collections.
 
 **Data.** I use the Federal Reserve’s [Survey of Consumer Finances 2025](https://www.federalreserve.gov/econres/scfindex.htm), family by family, with its survey weights. For each family it records:
+
 - earnings (wages plus self-employment income, for 2024);
 - net worth;
 - the ages of everyone in the household;
@@ -110,6 +112,7 @@ These are static estimates. They use today’s family structure and assume nobod
 From these I count the children each family has ever had and the kids under 18 at home.
 
 **Who pays.** The survey covers 135 million families with $14.1 trillion in earnings.
+
 - Families that have never had a child earn 21% of it.
 - Families with exactly one child earn 14%.
 - The tax therefore collects about $1.2 trillion, or **8.3% of all earnings**.
@@ -129,10 +132,12 @@ From these I count the children each family has ever had and the kids under 18 a
 About 16% of families with kids get nothing, because 3% of their net worth exceeds their starting share.
 
 **How sure is this?** The main open choice is which assets count.
+
 - If retirement accounts don’t count, *λ* is 0.17, and the $100k two-kid family gets $34,500.
 - With no asset deduction at all, *λ* is 0.11 and that family gets $22,400. Without the deduction, more of the money flows to families who already have savings.
 
 What I left out:
+
 - The survey counts stepchildren as children even if you didn’t raise them, and it misses children who have died. The first effect lowers collections a little.
 - These are static numbers: they assume nobody changes how much they work or how many kids they have.
 
