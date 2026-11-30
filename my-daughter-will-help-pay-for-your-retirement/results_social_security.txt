@@ -1,0 +1,5 @@
+SS elig age 62: directed 56.7%, pool 43.3% = $489B; per retired worker (53.6M) $761/mo; incl. dependents (56.4M) $723/mo
+SS elig age 65: directed 50.5%, pool 49.5% = $560B; per retired worker (53.6M) $870/mo; incl. dependents (56.4M) $827/mo
+SS elig age 67: directed 46.0%, pool 54.0% = $610B; per retired worker (53.6M) $949/mo; incl. dependents (56.4M) $902/mo
+P(eligible parent) by age: {30: np.float64(0.24), 35: np.float64(0.57), 40: np.float64(0.81), 45: np.float64(0.89), 50: np.float64(0.85), 55: np.float64(0.72), 60: np.float64(0.53), 65: np.float64(0.32)}
+100k worker directs up to: 9540.0
