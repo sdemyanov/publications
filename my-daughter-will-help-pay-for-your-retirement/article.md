@@ -1,6 +1,6 @@
-# My Daughter Will Help Pay for Your Retirement
+# Why We Keep Putting Off Kids, and Three Rules I’d Change
 
-*If you never raise a child, you should pay 30%. Here's why.*
+*Parents pay the cost of raising the next generation. Everyone shares the payoff.*
 
 It’s Tuesday, 10:30 a.m. Daycare calls. Your daughter has a fever and somebody has to pick her up. You and your spouse both have meetings. You pull up both calendars. Who can bail?
 
