@@ -56,7 +56,7 @@ If everyone qualifies for the two-child exemption, there’s nothing to collect 
 
 In my rough estimate for today’s U.S. family structure, a family earning $100,000 with two kids and no qualifying assets could receive about $43,000 a year. A couple on the same income who had never raised children would pay $30,000. Those are big numbers. So is giving up a career for five years. In total, the tax would collect about $1.2 trillion a year, more than 40% of what [the federal income tax brought in last year](https://fiscal.treasury.gov/files/reports-statements/combined-statement/cs2025/receipt.pdf). This is a big redistribution, and I mean it to be. (The appendix shows where the numbers come from.)
 
-Here is the whole schedule for a family with no savings. Savings lower the payment by 3% of net worth.
+Here is the whole yearly schedule for a family with no savings, by what the family earns. Savings lower the payment by 3% of net worth.
 
 | Family earnings, per year | 1 kid | 2 kids | 3 kids |
 |---|---|---|---|
@@ -129,7 +129,7 @@ From these I count the children each family has ever had and the kids under 18 a
 
 **Who receives.** There are 37 million families with 71 million kids under 18 at home. They earn 39% of all earnings.
 
-**Result.** *λ* comes out at 0.215: a family gets 21.5% of its counted earnings per child, minus 3% of its net worth. The table in the main text shows the result per year for a family with no savings, rounded to the nearest $1,000.
+**Result.** *λ* comes out at 0.215: a family gets 21.5% of its counted earnings per child, minus 3% of its net worth. The schedule in the main text shows the result per year for a family with no savings, rounded to the nearest $1,000.
 
 Between $15,080 and $360,000 the payment is proportional to earnings. From these amounts, subtract 3% of net worth: a $100,000 family with two kids and $500,000 in net worth gets $43,000 − $15,000 = $28,000.
 
