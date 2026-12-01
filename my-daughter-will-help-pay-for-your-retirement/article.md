@@ -119,32 +119,32 @@ From these I count the children each family has ever had and the kids under 18 a
 
 **Who receives.** There are 37 million families with 71 million kids under 18 at home. They earn 39% of all earnings.
 
-**Result.** *λ* comes out at 0.215: a family gets 21.5% of its counted earnings per child, minus 3% of its net worth. Per family, per year, before the asset deduction:
+**Result.** *λ* comes out at 0.215: a family gets 21.5% of its counted earnings per child, minus 3% of its net worth. Per family, per year, before the asset deduction, rounded to the nearest $1,000:
 
 | Family earnings a year | 1 kid | 2 kids | 3 kids |
 |---|---|---|---|
-| Up to $15,080 (counted as $15,080) | $3,240 | $6,490 | $9,730 |
-| $50,000 | $10,750 | $21,510 | $32,260 |
-| $100,000 | $21,510 | $43,010 | $64,520 |
-| $200,000 | $43,010 | $86,030 | $129,040 |
-| $360,000 and above (counted as $360,000) | $77,420 | $154,850 | $232,270 |
+| Up to $15,080 (counted as $15,080) | $3,000 | $6,000 | $10,000 |
+| $50,000 | $11,000 | $22,000 | $32,000 |
+| $100,000 | $22,000 | $43,000 | $65,000 |
+| $200,000 | $43,000 | $86,000 | $129,000 |
+| $360,000 and above (counted as $360,000) | $77,000 | $155,000 | $232,000 |
 
-Between $15,080 and $360,000 the payment is proportional to earnings. From these amounts, subtract 3% of net worth: a $100,000 family with two kids and $500,000 in net worth gets $43,010 − $15,000 = $28,010.
+Between $15,080 and $360,000 the payment is proportional to earnings. From these amounts, subtract 3% of net worth: a $100,000 family with two kids and $500,000 in net worth gets $43,000 − $15,000 = $28,000.
 
-On the tax side, a $100,000 family that never had children pays $30,000. With one child it pays $15,000 and receives $21,510, a net gain of about $6,500. With two or more children it pays nothing.
+On the tax side, a $100,000 family that never had children pays $30,000. With one child it pays $15,000 and receives $22,000, a net gain of about $7,000. With two or more children it pays nothing.
 
 Real families differ because of net worth. Among actual two-kid families in the survey:
 
-- earning $80–120k (median net worth $182k): median payment $36,600, middle half $28,100–42,100;
-- earning $300–500k (median net worth $1.7M): median $98,700, middle half $26,200–115,500;
-- with no earnings (median net worth $9k): about $6,200.
+- earning $80–120k (median net worth $182k): median payment $37,000, middle half $28,000–42,000;
+- earning $300–500k (median net worth $1.7M): median $99,000, middle half $26,000–116,000;
+- with no earnings (median net worth $9k): about $6,000.
 
 About 10% of families with kids get nothing, because 3% of their net worth exceeds their starting share.
 
 **How sure is this?** The main open choice is which assets count.
 
-- If retirement accounts don’t count, *λ* is 0.20, and the $100k two-kid family gets $39,700.
-- With no asset deduction at all, *λ* is 0.14 and that family gets $27,600. Without the deduction, more of the money flows to families who already have savings.
+- If retirement accounts don’t count, *λ* is 0.20, and the $100k two-kid family gets $40,000.
+- With no asset deduction at all, *λ* is 0.14 and that family gets $28,000. Without the deduction, more of the money flows to families who already have savings.
 
 What I left out:
 
