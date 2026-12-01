@@ -2,21 +2,25 @@ families 135.0M | with kids<18: 37.4M, kids<18: 71.0M | earnings $14.05T
   kids<18 =1/2/3+: 15.4M, 13.9M, 8.1M
   earnings share: never had a child 0.207, exactly one 0.143, families w/ kids<18 0.389
 pool $1.17T = 0.083 of earnings
+counted earnings: floor $15,080, cap $360,486 (p95 of non-retired families); kid families floored 8.0%, capped 6.3%
 
-== no asset deduction: lambda=0.112 -> $100k, 2 kids, no assets: $22,413; 1 kid: $11,207
-   families with kids<18 getting $0: 5%; avg payment $31,403
-   2 kids, earn $80-120k: payment p25/median/p75 = $20,257/$23,019/$25,091; median net worth $181,980; n=364
-   1 kid,  earn $80-120k: payment p25/median/p75 = $10,013/$11,509/$12,200; median net worth $123,270; n=433
-   2 kids, earn $300-500k: payment p25/median/p75 = $74,581/$82,178/$92,076; median net worth $1,696,760; n=207
+== no asset deduction: lambda=0.138 -> $100k, 2 kids, no assets: $27,578; 1 kid: $13,789; top 1% of payments above $149,121
+   families with kids<18 getting $0: 0%; avg payment $31,403
+   2 kids, earn $80-120k: payment p25/median/p75 = $24,924/$28,323/$30,872; median net worth $181,980; n=364
+   1 kid,  earn $80-120k: payment p25/median/p75 = $12,321/$14,162/$15,011; median net worth $123,270; n=433
+   2 kids, earn $300-500k: payment p25/median/p75 = $91,767/$99,414/$99,414; median net worth $1,696,760; n=207
+   2 kids, no earnings: payment p25/median/p75 = $4,159/$4,159/$4,159; median net worth $9,000; n=50
 
-== all net worth (floored at 0): lambda=0.188 -> $100k, 2 kids, no assets: $37,566; 1 kid: $18,783
-   families with kids<18 getting $0: 16%; avg payment $31,403
-   2 kids, earn $80-120k: payment p25/median/p75 = $22,701/$31,054/$36,366; median net worth $181,980; n=364
-   1 kid,  earn $80-120k: payment p25/median/p75 = $11,409/$14,571/$16,643; median net worth $123,270; n=433
-   2 kids, earn $300-500k: payment p25/median/p75 = $11,651/$84,231/$108,626; median net worth $1,696,760; n=207
+== all net worth (floored at 0): lambda=0.215 -> $100k, 2 kids, no assets: $43,013; 1 kid: $21,506; top 1% of payments above $152,389
+   families with kids<18 getting $0: 10%; avg payment $31,403
+   2 kids, earn $80-120k: payment p25/median/p75 = $28,067/$36,648/$42,083; median net worth $181,980; n=364
+   1 kid,  earn $80-120k: payment p25/median/p75 = $13,677/$17,254/$19,569; median net worth $123,270; n=433
+   2 kids, earn $300-500k: payment p25/median/p75 = $26,216/$98,650/$115,482; median net worth $1,696,760; n=207
+   2 kids, no earnings: payment p25/median/p75 = $6,149/$6,216/$6,458; median net worth $9,000; n=50
 
-== net worth excl. retirement accounts: lambda=0.173 -> $100k, 2 kids, no assets: $34,539; 1 kid: $17,270
-   families with kids<18 getting $0: 14%; avg payment $31,403
-   2 kids, earn $80-120k: payment p25/median/p75 = $23,461/$29,434/$33,733; median net worth $181,980; n=364
-   1 kid,  earn $80-120k: payment p25/median/p75 = $11,087/$14,099/$16,209; median net worth $123,270; n=433
-   2 kids, earn $300-500k: payment p25/median/p75 = $67,102/$87,207/$107,946; median net worth $1,696,760; n=207
+== net worth excl. retirement accounts: lambda=0.199 -> $100k, 2 kids, no assets: $39,749; 1 kid: $19,874; top 1% of payments above $149,728
+   families with kids<18 getting $0: 9%; avg payment $31,403
+   2 kids, earn $80-120k: payment p25/median/p75 = $28,339/$34,516/$39,083; median net worth $181,980; n=364
+   1 kid,  earn $80-120k: payment p25/median/p75 = $13,652/$16,275/$19,031; median net worth $123,270; n=433
+   2 kids, earn $300-500k: payment p25/median/p75 = $77,229/$98,778/$118,298; median net worth $1,696,760; n=207
+   2 kids, no earnings: payment p25/median/p75 = $5,657/$5,724/$5,966; median net worth $9,000; n=50

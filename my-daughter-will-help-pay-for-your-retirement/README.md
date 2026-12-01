@@ -29,7 +29,7 @@ To rebuild `roster.csv` from scratch: `unzip data/scf2025s.zip -d data/` and run
 ## Rules modeled
 
 - Earnings tax: 30% for a family that has never had a child, 15% with one child, 0% with two or more.
-- Family payment, for families with kids under 18 at home: λ × earnings × kids − 3% × net worth, floored at zero and capped at earnings. λ is set so payments equal collections.
+- Family payment, for families with kids under 18 at home: λ × earnings × kids − 3% × net worth, floored at zero and capped at counted earnings. Earnings are pay for work (wages, including stock compensation, plus self-employment income), counted as at least $15,080 (full-time federal minimum wage) and at most the 95th percentile of earnings among families not yet retired (about $360,000). λ is set so payments equal collections.
 - Social Security: every worker with a living parent aged 65+ directs 90% of their retirement contributions to that parent (worst case for the pool); the rest is shared equally among retired workers.
 
 ## Sources

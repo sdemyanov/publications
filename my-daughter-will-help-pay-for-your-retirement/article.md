@@ -50,11 +50,11 @@ Now take two engineers with good salaries, little saved, and a kid they’d like
 
 Once a wealth tax replaces the federal individual income tax, I’d introduce a separate tax on earnings. Say you pay 30% if you’ve never raised a child, 15% if you’re raising one, and nothing if you’re raising two or more. Once the kids grow up, you keep the tax break in proportion to the years they lived with you.
 
-Every dollar collected goes back to families with kids at home. To get each family’s share, start with its earnings times the number of kids at home. Same earnings, twice as many kids? Twice the starting share. From that amount, deduct an assumed annual return of 3% on qualifying net assets, including home equity. Cap the payment at family earnings. Give the lower earner the larger share, so if one parent leaves paid work to look after the kids, the money goes to that parent.
+Every dollar collected goes back to families with kids at home. To get each family’s share, start with its earnings times the number of kids at home. Earnings here means pay for work, including stock grants when they vest, not investment gains, counted as at least a full-time minimum-wage job (about $15,000) and at most about $360,000, the top 5% of families not yet retired. Same earnings, twice as many kids? Twice the starting share. From that amount, deduct an assumed annual return of 3% on qualifying net assets, including home equity. Cap the payment at those counted earnings. Give the lower earner the larger share, so if one parent leaves paid work to look after the kids, the money goes to that parent.
 
 If everyone qualifies for the two-child exemption, there’s nothing to collect or pay out. That would be the ideal outcome.
 
-In my rough estimate for today’s U.S. family structure, a family earning $100,000 with two kids and no qualifying assets could receive about $38,000 a year. A couple on the same income who had never raised children would pay $30,000. Those are big numbers. So is giving up a career for five years. In total, the tax would collect about $1.2 trillion a year, more than 40% of what [the federal income tax brought in last year](https://fiscal.treasury.gov/files/reports-statements/combined-statement/cs2025/receipt.pdf). This is a big redistribution, and I mean it to be. (The appendix shows where the numbers come from.)
+In my rough estimate for today’s U.S. family structure, a family earning $100,000 with two kids and no qualifying assets could receive about $43,000 a year. A couple on the same income who had never raised children would pay $30,000. Those are big numbers. So is giving up a career for five years. In total, the tax would collect about $1.2 trillion a year, more than 40% of what [the federal income tax brought in last year](https://fiscal.treasury.gov/files/reports-statements/combined-statement/cs2025/receipt.pdf). This is a big redistribution, and I mean it to be. (The appendix shows where the numbers come from.)
 
 Yes, the engineer with a good salary and very little in the bank could get a big check. That’s deliberate. A paycheck is an imperfect measure of anyone’s contribution, and a child’s potential has very little to do with a parent’s salary. What the paycheck does tell us is what that parent stands to give up. If we want someone who is already doing valuable work to feel able to spend years teaching and caring for a child as well, the offer has to take that loss seriously.
 
@@ -100,11 +100,11 @@ These are static estimates. They use today’s family structure and assume nobod
 
 ### B. The tax on earnings and the family payment
 
-**Rules being modeled.** If your family has never had a child, it pays 30% on earnings. One child: 15%. Two or more: 0%. A family with kids under 18 at home receives *λ × earnings × kids − 3% × net worth*. The payment can’t go below zero or above family earnings. The multiplier *λ* is whatever makes total payments equal total collections.
+**Rules being modeled.** If your family has never had a child, it pays 30% on earnings. One child: 15%. Two or more: 0%. A family with kids under 18 at home receives *λ × earnings × kids − 3% × net worth*. Earnings are pay for work, including stock compensation, not investment gains, counted as at least $15,080 (a full-time job at the federal minimum wage) and at most $360,000 (the 95th percentile of earnings among families not yet retired). The payment can’t go below zero or above those counted earnings. The multiplier *λ* is whatever makes total payments equal total collections.
 
 **Data.** I use the Federal Reserve’s [Survey of Consumer Finances 2025](https://www.federalreserve.gov/econres/scfindex.htm), family by family, with its survey weights. For each family it records:
 
-- earnings (wages plus self-employment income, for 2024);
+- earnings (wages, including stock compensation, plus self-employment income, for 2024);
 - net worth;
 - the ages of everyone in the household;
 - how many living sons and daughters (including step and adopted) live elsewhere.
@@ -119,22 +119,23 @@ From these I count the children each family has ever had and the kids under 18 a
 
 **Who receives.** There are 37 million families with 71 million kids under 18 at home. They earn 39% of all earnings.
 
-**Result.** *λ* comes out at 0.19, so a family with no assets gets about 19% of its earnings per child. Because the asset deduction depends on each family’s actual net worth, real families of the same income and size get different amounts:
+**Result.** *λ* comes out at 0.21, so a family with no assets gets about 21% of its earnings per child. Because the asset deduction depends on each family’s actual net worth, real families of the same income and size get different amounts:
 
 | Family | Pays | Receives | Net |
 |---|---|---|---|
 | $100k, never had a child | $30,000 | — | −$30,000 |
-| $100k, one kid, no assets | $15,000 | $18,800 | +$3,800 |
-| $100k, two kids, no assets | $0 | $37,600 | +$37,600 |
-| Actual two-kid families earning $80–120k (median net worth $182k) | $0 | median $31,000; middle half $22,700–36,400 | |
-| Actual two-kid families earning $300–500k (median net worth $1.7M) | $0 | median $84,000; middle half $11,700–108,600 | |
+| $100k, one kid, no assets | $15,000 | $21,500 | +$6,500 |
+| $100k, two kids, no assets | $0 | $43,000 | +$43,000 |
+| Actual two-kid families earning $80–120k (median net worth $182k) | $0 | median $36,600; middle half $28,100–42,100 | |
+| Actual two-kid families earning $300–500k (median net worth $1.7M) | $0 | median $98,700; middle half $26,200–115,500 | |
+| Actual two-kid families with no earnings (median net worth $9k) | $0 | about $6,200 | |
 
-About 16% of families with kids get nothing, because 3% of their net worth exceeds their starting share.
+About 10% of families with kids get nothing, because 3% of their net worth exceeds their starting share.
 
 **How sure is this?** The main open choice is which assets count.
 
-- If retirement accounts don’t count, *λ* is 0.17, and the $100k two-kid family gets $34,500.
-- With no asset deduction at all, *λ* is 0.11 and that family gets $22,400. Without the deduction, more of the money flows to families who already have savings.
+- If retirement accounts don’t count, *λ* is 0.20, and the $100k two-kid family gets $39,700.
+- With no asset deduction at all, *λ* is 0.14 and that family gets $27,600. Without the deduction, more of the money flows to families who already have savings.
 
 What I left out:
 
