@@ -119,16 +119,25 @@ From these I count the children each family has ever had and the kids under 18 a
 
 **Who receives.** There are 37 million families with 71 million kids under 18 at home. They earn 39% of all earnings.
 
-**Result.** *λ* comes out at 0.21, so a family with no assets gets about 21% of its earnings per child. Because the asset deduction depends on each family’s actual net worth, real families of the same income and size get different amounts:
+**Result.** *λ* comes out at 0.215: a family gets 21.5% of its counted earnings per child, minus 3% of its net worth. Per family, before the asset deduction:
 
-| Family | Pays | Receives | Net |
+| Family earnings | 1 kid | 2 kids | 3 kids |
 |---|---|---|---|
-| $100k, never had a child | $30,000 | — | −$30,000 |
-| $100k, one kid, no assets | $15,000 | $21,500 | +$6,500 |
-| $100k, two kids, no assets | $0 | $43,000 | +$43,000 |
-| Actual two-kid families earning $80–120k (median net worth $182k) | $0 | median $36,600; middle half $28,100–42,100 | |
-| Actual two-kid families earning $300–500k (median net worth $1.7M) | $0 | median $98,700; middle half $26,200–115,500 | |
-| Actual two-kid families with no earnings (median net worth $9k) | $0 | about $6,200 | |
+| Up to $15,080 (counted as $15,080) | $3,240 | $6,490 | $9,730 |
+| $50,000 | $10,750 | $21,510 | $32,260 |
+| $100,000 | $21,510 | $43,010 | $64,520 |
+| $200,000 | $43,010 | $86,030 | $129,040 |
+| $360,000 and above (counted as $360,000) | $77,420 | $154,850 | $232,270 |
+
+Between $15,080 and $360,000 the payment is proportional to earnings. From these amounts, subtract 3% of net worth: a $100,000 family with two kids and $500,000 in net worth gets $43,010 − $15,000 = $28,010.
+
+On the tax side, a $100,000 family that never had children pays $30,000. With one child it pays $15,000 and receives $21,510, a net gain of about $6,500. With two or more children it pays nothing.
+
+Real families differ because of net worth. Among actual two-kid families in the survey:
+
+- earning $80–120k (median net worth $182k): median payment $36,600, middle half $28,100–42,100;
+- earning $300–500k (median net worth $1.7M): median $98,700, middle half $26,200–115,500;
+- with no earnings (median net worth $9k): about $6,200.
 
 About 10% of families with kids get nothing, because 3% of their net worth exceeds their starting share.
 
