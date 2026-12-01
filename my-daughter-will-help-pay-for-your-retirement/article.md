@@ -119,9 +119,9 @@ From these I count the children each family has ever had and the kids under 18 a
 
 **Who receives.** There are 37 million families with 71 million kids under 18 at home. They earn 39% of all earnings.
 
-**Result.** *λ* comes out at 0.215: a family gets 21.5% of its counted earnings per child, minus 3% of its net worth. Per family, before the asset deduction:
+**Result.** *λ* comes out at 0.215: a family gets 21.5% of its counted earnings per child, minus 3% of its net worth. Per family, per year, before the asset deduction:
 
-| Family earnings | 1 kid | 2 kids | 3 kids |
+| Family earnings a year | 1 kid | 2 kids | 3 kids |
 |---|---|---|---|
 | Up to $15,080 (counted as $15,080) | $3,240 | $6,490 | $9,730 |
 | $50,000 | $10,750 | $21,510 | $32,260 |
