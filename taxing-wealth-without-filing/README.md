@@ -1,11 +1,13 @@
-# Taxing Wealth Without Filing — supplementary appendix
+# Taxing Wealth Without Filing
 
-Supplementary material for the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation* ([SSRN 6457078](https://ssrn.com/abstract=6457078)), December 2026 version.
+The paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*, December 2026 version, and its supplementary appendix. An earlier version is on SSRN ([6457078](https://ssrn.com/abstract=6457078)).
 
 ## What's here
 
 | Path | What it is |
 |---|---|
+| `paper.pdf` | The paper, typeset |
+| `paper.md` | The same text in Markdown |
 | `supplementary-appendix.pdf` | The Supplementary Appendix, typeset |
 | `supplementary-appendix.md` | The same text in Markdown |
 

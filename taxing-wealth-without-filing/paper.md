@@ -1,0 +1,681 @@
+# Taxing Wealth Without Filing
+
+**From Self-Reporting to Participation**
+
+Sergey Demyanov (Independent Researcher, sergey@demyanov.net) · December 2026 · First version: March 2026
+
+## Abstract
+
+Wealth taxes have failed where they relied on taxpayers to report what they own. This paper studies a wealth tax that requires no return: liability is assessed from registries and collected by intermediaries, so the owner's only decision is whether to hold wealth in registered form at all. Owners register claims because registration makes them enforceable, transferable, and pledgeable; a tax on registered claims lowers that private gain. The paper models this participation margin. Registration follows a wealth threshold, the unregistered reserve is bounded, and the registered share converges to one for large claims whose value depends on title. Because owners choose the base, a higher rate shrinks coverage, and the revenue-maximizing rate is interior: in an illustration with a 3 percent annual registration premium, revenue peaks at a rate near 1.8 percent. Claim classes that fit the design directly hold 37 to 48 percent of U.S. household net worth.
+
+**JEL codes:** H21, H24, H26, D82
+
+**Keywords:** wealth taxation, tax compliance, property rights, third-party reporting, endogenous participation, tax administration
+
+# 1. Introduction
+
+Tax compliance is nearly complete where a third party reports the base and weak where the taxpayer does (Kleven et al. 2011; Slemrod 2019). Wealth taxes have mostly sat on the weak side. European wealth taxes were repealed in part because they relied on self-reported valuations without adequate third-party verification (Scheuer and Slemrod 2021). Evasion also rises steeply with wealth: in Scandinavian data linked to leaked offshore records, the top 0.01% evade approximately 25% of their taxes, compared to under 5% for the general population (Alstadsæter, Johannesen, and Zucman 2019).
+
+Sweden shows that what matters is who supplies the number. When Sweden limited the duty to fill in wealth information to taxpayers above the exemption threshold, the number of wealth taxpayers above the threshold fell by about 20 percent, although third parties already reported most assets. When the tax authority began pre-populating returns with third-party-reported wealth, the number rose by almost as much (Saez and Seim 2025). Leaving the report to the taxpayer lost base; having the administration fill it in recovered it.
+
+This paper studies the limiting case of that logic: a wealth tax in which the taxpayer supplies nothing. Liability on a claim is computed from the registry or intermediary that records it and is collected there — by share issuance for listed equity, by issuer remittance for private equity, and by a charge attached to the title for other registered claims. No return is filed, and no value is declared that could lower the tax. What remains of the compliance problem is one decision that the model of Allingham and Sandmo (1972) does not contain: whether to hold wealth in registered form at all.
+
+Owners have a private reason to do so. Registration makes a claim enforceable against third parties, transferable at market value, and usable as collateral, and it protects priority in dispute or insolvency (de Soto 2000; Arruñada 2003, 2012). For income, Kleven, Kreiner, and Saez (2016) show that firms' own record-keeping makes wages visible to the state, and the state piggybacks on it. Here owners' own demand for verified title makes wealth visible. A tax on registered claims lowers the net gain from registering, so the base is chosen by the people who are taxed.
+
+The paper models that choice. A claim earns an annual return $y$; a share $z$ of its value depends on legally verifiable title; and registration raises the fraction of that share the owner can realize. The registration advantage is the resulting return premium minus the tax rate $\tau$ (Section 3). Section 4 derives three results. Claims whose value depends little on title stay outside the base at any positive rate (Corollary 1). Where the advantage is positive, an owner registers once wealth passes a threshold and keeps only a bounded reserve outside the registry (Proposition 2, Theorem 2), so the registered share of wealth converges to one as claims grow (Theorem 1). And the threshold rises with the tax rate, so the aggregate registered base falls as the rate rises (Propositions 3 and 4). A flat statutory rate then yields an effective rate on wealth that rises toward the statutory rate with claim size (Corollary 2). Because every claim in the base is verified by a third party, the decline in effective rates at the top that evasion produces under self-reporting does not arise on this base.
+
+The government therefore trades rate against coverage. The revenue-maximizing rate is interior (Theorem 3) and satisfies the usual unit-elasticity condition (Proposition 6). The condition is standard; what the model adds is where the elasticity comes from. Slemrod and Kopczuk (2002) show that the elasticity of a tax base is partly chosen by the government, through the definition of the base and its enforcement. Here it is set by the registration premium, the cost of entering a registry, and the owner's motive for keeping a reserve outside it, and better registries and courts raise both the base and the revenue-maximizing rate (Proposition 8). In an illustration with a registration premium of 3 percent of claim value per year, revenue peaks at a rate near 1.8 percent, at which more than two-fifths of the base registered at a zero rate has left the registries (Section 7).
+
+Section 6 constructs the collection side. Equity is taxed at the issuer on its market or assessed value. Other registered claims need a value that a third party can verify. The paper uses the open-refusal rule of Demyanov (2026a, 2026b): an owner can raise an assessed value by declaring it, but can lower it only by offering the asset to the market and finding no buyer. Liability attaches to the recorded holder, so assessment does not require reconstructing who ultimately owns each entity (Corollary 4). The tax is levied claim by claim and is not a tax on consolidated net worth; a Supplementary Appendix sets out what that choice costs in neutrality across legal forms.
+
+The claim classes that fit this design directly are large. In the 2022 Survey of Consumer Finances, real estate net of mortgage debt and directly held listed stock amount to 37 percent of U.S. household net worth, and adding half of private business equity brings the figure to 48 percent (Appendix B). Much of the remainder sits in retirement accounts, trusts, and funds whose underlying assets are themselves recorded by third parties.
+
+*Related literature.* The paper speaks first to the debate on whether a wealth tax base can hold. Scheuer and Slemrod (2021) survey the evidence and find that behavioral responses to European wealth taxes depend heavily on design. Kopczuk (2019) identifies a deeper problem: the depth of public markets is not fixed, and incentives to go private would strengthen under a wealth tax. Mas-Montserrat, Durán-Cabré, and Esteller-Moré (2025) document avoidance after Spain reintroduced its wealth tax. Measured responses of taxable wealth to the tax rate differ by orders of magnitude across settings and methods (Seim 2017; Jakobsen et al. 2020; Londoño-Vélez and Ávila-Mahecha 2021; Brülhart et al. 2022; Advani and Tarrant 2021). The central object of the model is the margin these papers worry about: the decision to keep wealth in a recorded, taxable form. Broad-base proposals (Saez and Zucman 2019) require taxpayer disclosure and so retain a self-reporting margin on most of the base. The closest predecessor is Saez and Zucman (2022), who propose a wealth tax on corporate stock — publicly listed companies and large private companies — paid through share issuance. This paper differs in three respects: it models why wealth enters registries instead of taking the base as given, it extends the base beyond corporate stock to several registered asset classes, and it characterizes the rate-versus-coverage trade-off that endogenous registration creates. Recent theory shows that wealth taxation can improve allocation under heterogeneous returns to capital (Guvenen et al. 2023) and that long-run capital taxation need not be zero (Straub and Werning 2020). The present paper takes no position on whether wealth should be taxed and asks how such a tax can be collected.
+
+The second literature concerns third-party reporting. Allingham and Sandmo (1972) established that rational taxpayers treat self-reporting as a gamble, weighing the benefit of underreporting against the probability and cost of detection. Slemrod (2019) surveys the literature that followed and identifies its central regularity: the mechanism that reliably collapses evasion is third-party information reporting. Kleven et al. (2011) document the sharp compliance gradient between third-party-reported and self-reported income. Pomeranz (2015), Naritomi (2019), and related work show that paper trails, withholding, and third-party reporting make tax systems self-enforcing in practice. Jensen (2022) shows that the shift toward employee-based work raises tax capacity through the same channel, and Kumler, Verhoogen, and Frías (2020) show that non-tax institutional reforms can improve wage reporting. This paper applies the same logic to wealth and, following Saez and Seim (2025), treats the design of the reporting obligation as part of enforcement.
+
+The positive foundation comes from the property-rights literature. Demsetz (1967) argued that property rights emerge when the gains from internalization exceed the costs. De Soto (2000) argued that formal title unlocks capital value by enabling collateralization, transferability, and legal enforceability. Arruñada (2003, 2012) showed that registries solve hidden-encumbrance and sequential-exchange problems by transforming claims into rights opposable against the world. The paper takes that mechanism as established and adds its fiscal consequences: a closed-form registration threshold, a finite reserve, and comparative statics that the verbal arguments do not provide. Besley and Persson (2009, 2011) formalize the complementarity between legal capacity and fiscal capacity; the paper supplies one specific link for wealth. The mechanism also inverts Scott's (1998) notion of legibility as a top-down state project: here legibility is partly bottom-up, because owners enter registries for their own reasons.
+
+Finally, the valuation of claims that rarely trade places the paper in the tradition of Harberger (1965), Levmore (1982), and the common ownership self-assessed tax (COST) of Posner and Weyl (2018). Under those designs a declared value is a standing obligation to sell, which creates the complementarity problems identified by Fennell (2016). The rule used here never forces a sale; its properties are established in two companion papers (Demyanov 2026a, 2026b), and the results on participation, coverage, and the tax rate do not depend on it.
+
+*Scope.* The paper does not construct a general equilibrium model; the rate-versus-coverage trade-off is a partial-equilibrium characterization. It does not study a full anti-avoidance equilibrium over all financial-engineering margins, and it does not solve a welfare problem or determine the optimal rate. Fixed nominal claims — bank deposits, bonds, and other claims denominated in fixed dollar amounts — are outside the tax base; Section 2 explains how the paper treats them.
+
+The remainder of the paper proceeds as follows. Section 2 defines the tax object. Section 3 derives the registration advantage and the set of claims for which it is positive. Section 4 derives the registration threshold, the bounded reserve, and the aggregate base. Section 5 characterizes the revenue-maximizing rate. Section 6 constructs assessment and collection without filing. Section 7 illustrates the trade-off numerically. Section 8 compares the design with existing approaches and states its empirical predictions. Section 9 concludes. Appendix A contains the proofs omitted from the text, and Appendix B reports the household accounting exercise. A Supplementary Appendix, available at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>, collects the implementation conventions and the analysis of the claim-by-claim design across legal layers; labels that begin with S refer to it.
+
+# 2. The Tax Object
+
+This section defines the base before the model uses it. Four terms carry the definitions.
+
+- A *register* is a state-recognized registry, bank, custodian, exchange, or other designated intermediary that records, for each claim, the holder's tax-unit identifier and a current value, and that can execute or facilitate collection (Definition S6). A claim is *registered* if its ownership is recorded in one.
+- A *fixed nominal* claim is one denominated in a fixed dollar amount, such as a bank deposit or a bond; every other claim is *non-nominal*. Fixed nominal claims are excluded from the tax base by statute.
+- A claim is *covered* if it is registered, is not fixed nominal, and lies inside the statutory base. Definition S9 extends coverage through chains of holding entities.
+- An *attached senior claim* is a covered claim that the same register, or a directly linked one, records as legally senior on another covered claim, together with its current assessed value (Definitions S2 and S3).
+
+The tax is levied on covered claims one by one. It is not a tax on consolidated household net worth.
+
+**Definition 1 (Direct base).** For each covered claim $c$ held by tax unit $u$ (an individual or family unit as defined by statute), let $V_c$ be its assessed value, given by the market price or by the valuation rule of Section 6.3, and let $S_c$ be the current assessed value of its attached senior claims. The direct base of claim $c$ is
+
+$$[V_c - S_c]_+ .$$
+
+The direct base of tax unit $u$ is $B(u) \equiv \sum_c [V_c - S_c]_+$, summed over all covered claims held by $u$.
+
+Three features of the definition matter below. Attached senior claims are deducted because they are themselves covered and would otherwise be counted twice. Fixed nominal claims do not enter the direct base as assets and, for non-equity claims, do not reduce it as liabilities; general unsecured liabilities are not deductible either. Equity, listed or private, is taxed at the issuer on its market-assessed value. That value already reflects the entity's liabilities, so the tax administration computes nothing. Throughout, "taxing wealth without filing" means taxing the direct base without taxpayer filing, self-reporting, calculation, or remittance.
+
+*Fixed nominal claims.* The exclusion of fixed nominal claims is a boundary of the paper, not a result. Two statements concern the combined burden on nominal and other positions: Proposition 5 and the leverage remark in Section 5.3. Both assume that fixed nominal positions lose real value at an annual rate $\pi$ equal to the statutory rate. We call $\pi = \tau$ the *maintained benchmark*, and the loss of real value the *inflation leg* of the combined burden. The benchmark can be read as a policy environment in which inflation is aligned with the wealth tax rate. The paper does not model the monetary arrangements that would produce this alignment, so results that invoke $\pi = \tau$ are conditional. None of the results on participation, coverage, the revenue-maximizing rate, or collection uses it.
+
+*Claim by claim.* The design taxes each covered claim separately, following two principles. First, a covered claim bears the same rate $\tau$ whoever holds it: an individual, a corporation, or any other entity. Second, owning and renting are treated alike: for a titled asset with a competitive rental or licensing market, the title is taxed whether the user owns the asset or obtains it from a separately taxed lessor or licensor. It follows that when an entity holds covered claims of its own, such as recorded real property, those claims bear $\tau$ in addition to the tax on the entity's equity. Relative to a tax on consolidated net worth, this is a layered burden. The alternative is worse: if covered claims held by entities were exempt, moving an asset into an entity would shelter it from the tax and erode the base. Two rules that a register can verify limit the duplication. A *pure holding conduit*, an entity whose value comes only from registered claims it holds, has its own equity disregarded (Definition S11). And attached senior claims are netted as in Definition 1. Section 6.6 summarizes this design, and the Supplementary Appendix develops it in full.
+
+*Six properties.* The paper organizes its results around six properties of the design. They are labeled P1–P6, and later sections cite each by name and label.
+
+- **P1, endogenous participation.** Owners choose covered form voluntarily, because registration raises the private value of a claim. The same act makes the claim visible to the tax authority.
+- **P2, asymptotic coverage.** Within verification-dominant claim classes (defined in Section 3.2), the registered share of wealth converges to one as claims grow; the reserve kept outside is finite and bounded.
+- **P3, automatic assessment.** Liability is computed from registry and intermediary data: the market price for listed equity, and the valuation rule of Section 6.3 (Rule 1) for other claims.
+- **P4, intermediary collection.** Liability is remitted through intermediaries without taxpayer action. Together, P3 and P4 remove the self-reporting margin of Allingham and Sandmo (1972) on the covered base.
+- **P5, effective progressivity.** A flat statutory rate yields an effective rate on wealth that rises toward the statutory rate with claim size and does not decline at the top through evasion (Corollary 2).
+- **P6, restricted neutrality.** Liability is unchanged by rearrangements of holders and legal containers that leave the vector of covered claim values unchanged (Proposition S4).
+
+The quality of third-party price discovery varies by claim class: it is strongest for listed equity (continuous market pricing), intermediate for real property (active bid and transaction markets), and thinnest for private equity and other infrequently traded claims.
+
+# 3. The Registration Advantage
+
+This section and Section 4 establish P1 (endogenous participation) and P2 (asymptotic coverage). The registration advantage — the per-dollar return premium from holding a claim in covered rather than non-covered form — is the central object of the paper. This section derives it from primitives; the structure formalizes the verbal arguments of de Soto (2000) and Arruñada (2003, 2012) and adds taxation to the owner's problem.
+
+## 3.1 Claim Characteristics and Returns
+
+Each claim is indexed by:
+
+- $w \ge 0$: allocable wealth,
+- $z \in [0,1]$: title dependence (share of per-dollar value that is title-dependent),
+- $q \in \mathcal{Q} \subset \mathbb{R}_+$: institutional quality of the registry-legal environment,
+- $\tau \in [0, \bar{\tau}]$: the statutory tax rate on covered claims.
+
+Title dependence measures the share of a claim's per-dollar value that depends on legally verifiable ownership in dealings with outsiders: (i) collection of promised cash flows from unrelated counterparties; (ii) sale or transfer to unrelated buyers at market value; (iii) pledge, refinancing, or other collateral use; and (iv) recovery, priority, or claim integrity in insolvency or dispute. For equity claims, title dependence also includes cap-table integrity.[^1] [^2]
+
+Normalize full potential per-dollar value of a claim to one. The share $(1-z)$ is title-independent and is realized regardless of legal form. The share $z$ is title-dependent and is realized only to the extent that ownership is legally verifiable. Let $y > 0$ denote the annualized pre-tax holding return on the underlying claim — the annual return per dollar of assessed value before tax, encompassing cash flows (dividends, rent, interest), expected capital gains, and any other sources of holding-period return. The annual return on a registered claim is
+
+$$r_R(\tau, z, q) = y\,[(1-z) + z\,\Gamma_R(q)] - \tau,$$
+
+and the annual return on the best non-covered alternative is
+
+$$r_N(z, q) = y\,[(1-z) + z\,\Gamma_N(q)],$$
+
+Here $\Gamma_R(q)$ and $\Gamma_N(q)$ are the expected fractions of the title-dependent share that the owner realizes in covered and in non-covered form. They are expectations over enforcement, transfer, collateral, and recovery states. "Non-covered" means outside the statutory base: not registered at all, held in a non-qualifying registry, deregistered, or held through a legal or contractual position that replicates a covered claim without being one. The term $y[(1-z) + z\Gamma(q)]$ converts the value-realization fraction into an annual return; $\tau$ is then subtracted as an annual rate on assessed value, so both terms have the same units.
+
+The registration advantage is
+
+$$\Delta(\tau, z, q) \equiv r_R(\tau, z, q) - r_N(z, q) = y \cdot z\,[\Gamma_R(q) - \Gamma_N(q)] - \tau.$$
+
+The term $y \cdot z\,(\Gamma_R(q) - \Gamma_N(q))$ is the paper's reduced-form measure of the registration premium in annual return terms. It captures the part of expected annual return that becomes more secure under legally verifiable ownership — both the expected collectable share of promised cash flows and the expected realizable value of transfer, collateral, refinancing, and recovery states.
+
+**Remark (Units and terms).** Throughout Sections 3–5, wealth $w$ and the covered position $f$ are measured as direct base (Definition 1): assessed value net of attached senior claims. Every claim in the model is non-nominal and, once registered, lies inside the statutory base. "Registered" and "covered" therefore describe the same state in these sections; formal statements use "covered."
+
+## 3.2 Verification-Dominant Region
+
+**Assumption M1 (Registry premium).** For all $q \in \mathcal{Q}$:
+
+(i) $1 \ge \Gamma_R(q) > \Gamma_N(q) \ge 0$;
+
+(ii) $\Gamma_R'(q) - \Gamma_N'(q) \ge 0$.
+
+*Interpretation.* Covered registration improves the realized value of title-dependent claims. Better institutions widen this advantage.
+
+**Proposition 1 (Verification-dominant region).** Under Assumption M1,
+
+$$\frac{\partial \Delta(\tau, z, q)}{\partial z} = y\,[\Gamma_R(q) - \Gamma_N(q)] > 0,$$
+
+$$\frac{\partial \Delta(\tau, z, q)}{\partial q} = y \cdot z\,[\Gamma_R'(q) - \Gamma_N'(q)] \ge 0,$$
+
+$$\frac{\partial \Delta(\tau, z, q)}{\partial \tau} = -1 < 0.$$
+
+Hence, for each tax rate $\tau$, there exists a verification-dominant region
+
+$$\mathcal{V}(\tau) \equiv \{(z, q) \in [0,1] \times \mathcal{Q} : \Delta(\tau, z, q) > 0\}$$
+
+in which registered claims have the higher net annual return. $\square$
+
+**Corollary 1 (Title-dependence threshold).** For any fixed $(\tau, q)$ with $\Gamma_R(q) > \Gamma_N(q)$, there exists a title-dependence threshold
+
+$$\tilde{z}(\tau, q) \equiv \frac{\tau}{y\,[\Gamma_R(q) - \Gamma_N(q)]}$$
+
+such that $(z, q) \in \mathcal{V}(\tau) \iff z > \tilde{z}(\tau, q)$. The threshold is increasing in $\tau$, decreasing in $q$, and decreasing in $y$. The verification-dominant region is nonempty if and only if $\tilde{z}(\tau, q) < 1$, i.e., $\tau < y\,[\Gamma_R(q) - \Gamma_N(q)]$. $\square$
+
+*Interpretation.* Claims differ in how much of their per-dollar value depends on enforceable title. Claims below the threshold — physical commodities, precious metals, purely relational arrangements — rationally remain outside the covered base. Claims above it — in many important cases including equity, real property, financial contracts, and intellectual property — lie in the verification-dominant region.
+
+*Reading the participation margin.* Because registration takes place in state-recognized registries that identify the claimant and support third-party valuation, a registered claim is visible to the tax authority mechanically. Visibility is a consequence of the registration decision, not an additional requirement. The binary registration decision is a reduced-form representation of entry margins that differ by claim class: for listed equity the margin concerns holding structure and jurisdiction, for real property the claim form and use of titled structure, and for private business formal incorporation and a formal cap table. The model is agnostic about the source of the gap $\Gamma_R(q) - \Gamma_N(q)$. Non-state verification technologies, such as distributed ledgers, may raise $\Gamma_N(q)$; to the extent they do so without comparably raising $\Gamma_R(q)$, the verification-dominant region shrinks and the covered base contracts. Section S3 of the Supplementary Appendix discusses these points.
+
+# 4. The Registration Decision and the Endogenous Base
+
+This section takes the returns of Section 3 and derives the owner's registration decision: a unique wealth threshold, a finite reserve kept outside the registry, comparative statics, and effective progressivity. Proofs of Theorems 1 and 2 and of Propositions 2 and 3 are in Appendix A.
+
+## 4.1 Private Problem
+
+Fix $(\tau, z, q)$. An owner with wealth $w$ chooses non-covered wealth $n \in [0, w]$ and covered wealth $f = w - n$ to solve
+
+$$V(w; \tau, z, q) = \max_{0 \le n \le w} \left\{ R_\tau(w - n; z, q) + N(n; z, q) - K(z, q) \cdot \mathbf{1}\{n < w\} \right\},$$
+
+where $R_\tau(f; z, q)$ is the value of holding $f$ in registered form net of tax, $N(n; z, q)$ is the value of holding $n$ in the best non-covered form, and $K(z, q) > 0$ is the fixed cost of entering registration. Let $n^*(w; \tau, z, q)$ denote an optimal choice, and define $f^*(w; \tau, z, q) = w - n^*(w; \tau, z, q)$.
+
+**Assumption A1 (Regularity).** For each $(\tau, z, q)$, the functions $R_\tau(\cdot; z, q)$ and $N(\cdot; z, q) : [0, \infty) \to \mathbb{R}$ are continuous, weakly increasing, and satisfy $R_\tau(0; z, q) = N(0; z, q) = 0$.
+
+**Assumption A2 (Asymptotic linearity).** For each $(\tau, z, q)$,
+
+$$\lim_{f \to \infty} \frac{R_\tau(f; z, q)}{f} = r_R(\tau, z, q), \qquad \lim_{n \to \infty} \frac{N(n; z, q)}{n} = r_N(z, q).$$
+
+**Assumption A3 (Positive entry cost).** For each $(z, q)$, $K(z, q) > 0$.
+
+## 4.2 Registration Above a Threshold
+
+**Theorem 1 (Threshold registration and asymptotic registered share).** *This theorem establishes asymptotic coverage (P2).* Fix $(\tau, z, q)$ with $(z, q) \in \mathcal{V}(\tau)$. Under Assumptions A1–A3, there exists $w_0(\tau, z, q) < \infty$ such that for all $w \ge w_0(\tau, z, q)$,
+
+$$f^*(w; \tau, z, q) > 0.$$
+
+Moreover,
+
+$$\lim_{w \to \infty} \frac{n^*(w; \tau, z, q)}{w} = 0, \qquad \lim_{w \to \infty} \frac{f^*(w; \tau, z, q)}{w} = 1.$$
+
+*Interpretation.* In verification-dominant environments, sufficiently large claims use registration, and the registered share of wealth converges to one. Non-covered assets persist, if at all, as a lower-scale reserve.
+
+## 4.3 Sharper Reserve-and-Threshold Characterization
+
+To obtain a sharper policy rule, impose the following stronger structure.
+
+**Assumption B1 (Linear registered value).** For each $(\tau, z, q)$, $R_\tau(f; z, q) = r_R(\tau, z, q) \cdot f$.
+
+**Assumption B2 (Non-covered value decomposition).** For each $(z, q)$, $N(n; z, q) = r_N(z, q) \cdot n + \omega(n)$, where $\omega : [0, \infty) \to \mathbb{R}$ is independent of $(\tau, z, q)$.
+
+**Assumption B3 (Reserve-opacity term).** The function $\omega$ is continuously differentiable, increasing, strictly concave, and satisfies $\omega(0) = 0$, $\lim_{n \to \infty} \omega'(n) = 0$.
+
+*Interpretation.* $\omega$ captures lower-order reserve motives for remaining outside the covered base — privacy, autonomy, convenience, direct control — while all per-dollar value-realization effects remain in $r_R$ and $r_N$.
+
+Define $\Delta \equiv \Delta(\tau, z, q) = r_R(\tau, z, q) - r_N(z, q) > 0$.
+
+**Proposition 2 (Finite non-covered reserve).** *This proposition gives the quantitative content of asymptotic coverage (P2).* Under Assumptions B1–B3, define
+
+$$\bar{n}(\Delta) \equiv \arg \max_{n \ge 0} \left\{ \omega(n) - \Delta \cdot n \right\}.$$
+
+Then $\bar{n}(\Delta)$ exists, is finite, and is unique. If $\omega'(0) \le \Delta$, then $\bar{n}(\Delta) = 0$. If $\omega'(0) > \Delta$, then $\bar{n}(\Delta)$ is interior and satisfies $\omega'(\bar{n}(\Delta)) = \Delta$.
+
+Define also the net reserve value: $\psi(\Delta) \equiv \omega(\bar{n}(\Delta)) - \Delta \cdot \bar{n}(\Delta)$.
+
+**Theorem 2 (Unique registration threshold and post-threshold policy).** *This theorem establishes endogenous participation (P1).* Under Assumptions A3 and B1–B3, for each $(\tau, z, q)$ with $(z, q) \in \mathcal{V}(\tau)$, there exists a unique threshold $w^*(\tau, z, q) > \bar{n}(\Delta(\tau, z, q))$ satisfying
+
+$$\Delta(\tau, z, q) \cdot w^*(\tau, z, q) + \psi(\Delta(\tau, z, q)) - K(z, q) = \omega(w^*(\tau, z, q)).$$
+
+The optimal policy is:
+
+- If $w < w^*(\tau, z, q)$: $n^*(w) = w$, $f^*(w) = 0$ (remain outside the covered base).
+- If $w > w^*(\tau, z, q)$: $n^*(w) = \bar{n}(\Delta)$, $f^*(w) = w - \bar{n}(\Delta)$ (enter covered form, keep bounded reserve).
+- If $w = w^*(\tau, z, q)$: the owner is indifferent.
+
+*Interpretation.* The threshold is non-trivial for any $K > 0$: owners with wealth at or below $w^*$ cannot profitably register because their constrained registration payoff falls short of non-coverage by the fixed cost. Above the threshold, the owner registers and keeps only a bounded reserve outside the registry.
+
+## 4.4 Comparative Statics
+
+**Proposition 3 (Comparative statics).** Under Assumptions A3 and B1–B3:
+
+(i) The optimal reserve $\bar{n}(\Delta)$ is weakly decreasing in $\Delta$, and strictly decreasing whenever $\bar{n}(\Delta) > 0$.
+
+(ii) The threshold $w^*$ satisfies
+
+$$\frac{\partial w^*}{\partial K} > 0, \qquad \frac{\partial w^*}{\partial \Delta} < 0.$$
+
+(iii) Since $K$ does not depend on $\tau$ and $\partial \Delta / \partial \tau = -1$:
+
+$$\frac{\partial w^*}{\partial \tau} > 0.$$
+
+(iv) If $K$ is independent of $(z, q)$, or more generally if $K_z$ and $K_q$ are sufficiently small relative to the $\Delta$ channel, then using Proposition 1:
+
+$$\frac{\partial w^*}{\partial z} < 0, \qquad \frac{\partial w^*}{\partial q} \le 0.$$
+
+In general, the full derivatives are
+
+$$\frac{\partial w^*}{\partial z} = \frac{K_z - (w^* - \bar{n})\Delta_z}{\Delta - \omega'(w^*)}, \qquad \frac{\partial w^*}{\partial q} = \frac{K_q - (w^* - \bar{n})\Delta_q}{\Delta - \omega'(w^*)},$$
+
+so the stated signs hold if and only if the registration-benefit channel through $\Delta$ dominates the fixed-cost channel through $K$.
+
+*Interpretation.* Higher taxes raise the registration threshold — more wealth remains outside the covered base. The effects of title dependence and institutional quality are ambiguous in general because they may affect both the registration advantage and the fixed cost of entering registration. When the fixed cost does not depend on $(z, q)$ — or when it does but the effect is small — greater title dependence and better institutions lower the threshold, increasing the covered base.
+
+## 4.5 Effective Progressivity
+
+**Corollary 2 (Effective upper-tail progressivity).** *This establishes the arithmetic part of effective progressivity (P5).* Under Theorem 2, for each fixed $(\tau, z, q)$ and all $w > w^*(\tau, z, q)$, tax liability is
+
+$$T(w; \tau, z, q) = \tau \, f^*(w; \tau, z, q) = \tau \big(w - \bar{n}(\Delta(\tau, z, q))\big).$$
+
+Hence the effective average direct tax rate on allocable wealth is
+
+$$\bar{t}(w; \tau, z, q) \equiv \frac{T(w; \tau, z, q)}{w} = \tau \left(1 - \frac{\bar{n}(\Delta(\tau, z, q))}{w}\right).$$
+
+This effective average rate is weakly increasing in $w$, strictly increasing whenever $\bar{n}(\Delta) > 0$, and $\lim_{w \to \infty} \bar{t}(w; \tau, z, q) = \tau$. $\square$
+
+*Interpretation.* A flat statutory rate on registered claims produces an increasing effective average rate on allocable wealth within the covered claim base because a bounded non-covered reserve becomes a decreasing fraction of total allocable wealth. The more consequential progressivity channel is compliance-driven: the compliance gradient documented by Alstadsæter, Johannesen, and Zucman (2019) — effective tax rates declining at the very top because evasion is concentrated where third-party reporting is absent — does not operate on the covered margin because every covered claim is third-party-verified by construction. The effective rate shift is from declining at the top (current system, due to evasion) to at minimum proportional (this design, due to third-party verification), without graduated statutory rates.
+
+## 4.6 Aggregate Base
+
+Let $\mu$ be a probability distribution over $(w, z, q)$.
+
+**Assumption G1 (Finite first moment).** $\int w \, \mu(dw, dz, dq) < \infty$.
+
+**Assumption G2 (No atoms at threshold surfaces).** For each $\tau \in [0, \bar{\tau}]$, the distribution $\mu$ assigns zero mass to the set $\{(w, z, q) : w = w^*(\tau, z, q)\}$.
+
+Define the aggregate registered base: $B(\tau) \equiv \int f^*(w; \tau, z, q) \, \mu(dw, dz, dq)$.
+
+**Proposition 4 (Monotone aggregate base).** Under Assumptions G1–G2 and Theorem 2, $B(\tau)$ is well-defined, continuous, and weakly decreasing on $[0, \bar{\tau}]$. It is strictly decreasing if $\mu$ assigns positive mass to claims whose registration decision changes with $\tau$.
+
+*Proof.* By Theorem 2, $f^*(w; \tau, z, q)$ is weakly decreasing in $\tau$ for each $(w, z, q)$. Assumption G2 ensures continuity of the integral. $\square$
+
+## 4.7 Upper-Tail Wealth Equivalence of the Combined Burden
+
+This subsection is the first of the two places where the maintained benchmark $\pi = \tau$ of Section 2 is used.
+
+**Definition 2 (Wealth discrepancy).** Let $W(u)$ denote total economic net wealth of tax unit $u$. Let $B(u)$ denote the direct base from Definition 1, and let $M(u)$ denote the net fixed nominal position of $u$. Define $E(u) \equiv W(u) - B(u) - M(u)$. The term $E(u)$ absorbs unregistered wealth, non-qualifying positions, and any remaining discrepancy. After conduit disregard, pure conduit duplication is removed.
+
+**Proposition 5 (Upper-tail wealth equivalence of the combined burden).** Suppose that along any sequence of tax units $u_n$ with $W(u_n) \to \infty$, $E(u_n)/W(u_n) \to 0$. Let $T^{\mathrm{eff}}(u) \equiv \tau B(u) + \pi M(u)$. Then under the maintained benchmark $\pi = \tau$, $T^{\mathrm{eff}}(u_n)/W(u_n) \to \tau$.
+
+*Proof.* Since $W(u) = B(u) + M(u) + E(u)$, dividing by $W(u)$ gives $T^{\mathrm{eff}}(u)/W(u) = \tau\,(1 - E(u)/W(u))$. $\square$
+
+*Interpretation.* Proposition 5 is conditional, not a universal identity. Theorem 1 supports it: within verification-dominant claim classes, large claims are held overwhelmingly in covered form, so reserves outside the base become negligible at scale. But the proposition also needs a condition on households in the upper tail, $E(u)/W(u) \to 0$, which the claim-level model does not imply. Wealth held in excluded positions, and any gap between the claim-by-claim base and consolidated wealth that organizational choices create, must be negligible relative to total wealth there. The result holds under the maintained benchmark $\pi = \tau$ and does not extend to arbitrary levered portfolios. For households with substantial margin borrowing against covered equity, the direct base can exceed net wealth, because borrowing by shareholders is not deducted under issuer-level collection (Section 6.2).
+
+# 5. The Covered Base and the Government's Problem
+
+This section takes the endogenous base $B(\tau)$ from Section 4 and characterizes the government's revenue-maximizing tax rate.
+
+## 5.1 Government Problem
+
+The government chooses an annual tax rate on the covered base to maximize annual revenue $\mathcal{R}(\tau) \equiv \tau\,B(\tau)$. This is annual cash revenue under timely settlement and, more generally, annual assessed liability. It excludes any monetary or seigniorage revenue associated with fixed nominal claims.
+
+The government solves $\tau^{rev} \in \arg \max_{\tau \in [0, \bar{\tau}]} \mathcal{R}(\tau)$. We call $\tau^{rev}$ the *revenue-maximizing tax rate*; it is not the welfare-optimal rate.
+
+## 5.2 Revenue-Maximizing Tax Rate
+
+**Assumption G3 (Base exhaustion at high tax rates).** There exists $\bar{\tau} > 0$ such that $B(\bar{\tau}) = 0$ and $B(0) > 0$.
+
+**Theorem 3 (Existence of a revenue-maximizing tax rate).** Under Assumptions G1–G3, there exists an interior tax rate $\tau^{rev} \in (0, \bar{\tau})$ such that $\mathcal{R}(\tau^{rev}) = \max_{\tau \in [0, \bar{\tau}]} \mathcal{R}(\tau)$.
+
+*Proof.* $\mathcal{R}(0) = 0 \cdot B(0) = 0$ and $\mathcal{R}(\bar{\tau}) = \bar{\tau} \cdot 0 = 0$. Since $\mathcal{R}$ is continuous and non-negative on $[0, \bar{\tau}]$, it attains a maximum. The boundary values are zero, so the maximum is interior. $\square$
+
+*Interpretation.* The planner faces a rate-versus-coverage trade-off: raising $\tau$ increases revenue per registered dollar but shrinks the registered base. This is a Laffer curve with a structural microfoundation: the covered base is not exogenous, but created and maintained by private demand for registered claims. The same registration premium that makes registration privately valuable at low $\tau$ also limits how far $\tau$ can be raised before coverage contracts.
+
+**Proposition 6 (First-order condition).** If $B$ is differentiable and $\tau^{rev}$ is an interior maximizer, then $B(\tau^{rev}) + \tau^{rev} B'(\tau^{rev}) = 0$, or equivalently,
+
+$$-\frac{\tau^{rev} \, B'(\tau^{rev})}{B(\tau^{rev})} = 1.$$
+
+*Interpretation.* At the revenue-maximizing tax rate, the elasticity of the registered base with respect to the tax rate is one in absolute value. The condition is the standard one for a revenue maximum. What is specific to this setting is what the elasticity is made of: by Theorem 2 and Proposition 3 it is determined by the registration premium $y \cdot z\,(\Gamma_R - \Gamma_N)$, the entry cost $K$, and the reserve motive $\omega$, each of which depends on how registries and courts are built. In the sense of Slemrod and Kopczuk (2002), the elasticity of this base is an object of policy, not a fixed parameter of preferences.
+
+**Proposition 7 (Capitalization for fully priced claims).** Consider a class of covered claims whose assessed values continuously and fully capitalize the tax. A claim yielding constant cash flow $c > 0$ at annualized pre-tax holding return $y > 0$ under statutory value tax $\tau$ has assessed value $V(\tau) = c/(y + \tau)$. Relative to the no-tax value $V(0) = c/y$, the effective burden is
+
+$$\tau_{\mathrm{eff}}(\tau) \equiv \tau \frac{V(\tau)}{V(0)} = \frac{\tau y}{y + \tau}.$$
+
+The map $\tau \mapsto \tau_{\mathrm{eff}}(\tau)$ is strictly increasing, strictly concave, and satisfies $\lim_{\tau \to \infty} \tau_{\mathrm{eff}}(\tau) = y$. $\square$
+
+**Corollary 3 (Statutory-rate remapping for fully priced claims).** If $\tau^{rev}_{\mathrm{eff}} < y$ maximizes revenue as a function of the effective rate for a fully priced claim class, then the corresponding statutory rate is $\tau^{rev}_{\mathrm{stat}} = y\,\tau^{rev}_{\mathrm{eff}} / (y - \tau^{rev}_{\mathrm{eff}})$, which exceeds $\tau^{rev}_{\mathrm{eff}}$.
+
+**Proposition 8 (Institutional quality and the revenue-maximizing rate).** Let $\eta$ index an improvement in registry-legal quality. Suppose (i) $B(\tau; \eta)$ is weakly increasing in $\eta$ for every $\tau$; (ii) $\mathcal{R}(\tau; \eta)$ has increasing differences in $(\tau, \eta)$. Then maximal selections of $\tau^{rev}(\eta) \in \arg \max_{\tau \in [0, \bar{\tau}]} \mathcal{R}(\tau; \eta)$ are weakly increasing in $\eta$.
+
+*Proof.* Direct application of Topkis's theorem. $\square$
+
+*Interpretation.* Better institutions raise tax capacity not only by enlarging the registered base but also by supporting a higher revenue-maximizing tax rate.
+
+## 5.3 Efficiency Implications on the Covered Margin
+
+Section 6.6 and the Supplementary Appendix state when the claim-by-claim design is neutral across legal forms (restricted neutrality, P6; Proposition S4). Here we note further implications of a uniform rate and continuous assessment.
+
+*Within-covered-base differential-rate arbitrage.* Gordon and Slemrod (1988) showed that cross-asset arbitrage under differentiated US capital-tax rates erased approximately all net revenue from capital income taxation, and Mas-Montserrat, Durán-Cabré, and Esteller-Moré (2025) confirm the mechanism for wealth taxation. A uniform $\tau$ across covered claim classes removes this channel within the covered base. Extension to nominal/non-nominal parity requires the maintained benchmark $\pi = \tau$.
+
+*Leverage invariance for fixed nominal financing under $\pi = \tau$.* This is the second place where the maintained benchmark of Section 2 is used. Under it, fixed nominal leverage does not change the combined burden on covered claims. For equity collected at the issuer level, the assessed equity value already reflects entity-level debt through market pricing, and shareholder-level borrowing does not reduce issuer-level $\tau$-liability. For non-equity claims, attached fixed nominal debt does not reduce the direct base; it bears real-value erosion at rate $\pi$. When $\pi = \tau$, the combined burden on the levered shareholder equals $\tau$ times net equity — the same effective rate as the unlevered shareholder.
+
+*Realization and basis.* For continuously priced covered claims, liability depends on current assessed value rather than realization, so the classic realization-lock-in channel is absent on that margin; and because liability is independent of historical basis and continues through inheritance, stepped-up basis at death is absent by construction.
+
+The revenue-maximizing rate $\tau^{rev}$ need not coincide with expected inflation. When $\tau^{rev} \ne \pi$, the government faces a trade-off between revenue maximization (Theorem 3) and cross-asset neutrality.
+
+# 6. Collection Without Filing
+
+This section establishes P3 (automatic assessment) and P4 (intermediary collection), and summarizes P6 (restricted neutrality), which the Supplementary Appendix develops.
+
+## 6.1 The Design Problem
+
+Sections 3–4 show how the base forms. The task now is to construct assessment and collection rules under which the taxpayer takes no action once a claim is inside the covered base: the taxpayer no longer chooses a reported base or a remittance amount. The binding constraint is verifiability. If no action by the taxpayer enters the computation or remittance of the tax, liability must be a function of variables that the collecting party can observe without taxpayer input. Absent either third-party-verifiable registration or a forced-sale or self-assessment mechanism, opaque wealth cannot be taxed through intermediary collection.
+
+This is the wealth-tax analogue of the property identified by Kleven, Kreiner, and Saez (2016): firms' operational record-keeping endogenously creates income visibility, and the tax system piggybacks on it. Here, owners' registration decisions and intermediaries' custodial operations endogenously create wealth visibility, and the tax system piggybacks on those. In the terms of Saez and Seim (2025), the design corresponds to a return that the administration fills in completely from third-party records, not to one whose filing has been made optional.
+
+## 6.2 Equity: Issuer-Level Collection
+
+For both listed and private equity, the tax is collected at the issuer level on the assessed value of the equity claim. The design does not compute residual value by netting entity assets against entity liabilities. For listed equity, the market price already reflects entity-level netting — assets, liabilities, operations, and prospects are capitalized into a single number. For private equity, a bid for equity under Rule 1 (Section 6.3) is inherently a bid for the residual after all entity liabilities; the counterparty performs the netting through their own valuation. The tax system observes only the resulting assessed equity value.
+
+*Listed equity.* The issuer transfers value equal to $\tau$ times the pre-dilution equity value to the government through share issuance, and the government sells the received shares on the open market. No cash payment from the company; no valuation dispute; no compliance decision by the firm. The assessment is the market price. Saez and Zucman (2019, 2022) proposed this mechanism for listed stock; the present paper embeds it in a framework in which the listed-equity base is itself endogenous.
+
+*Private equity.* The company pays $\tau$ on its Rule 1 assessed equity value in cash from its own accounts. Where the entity lacks sufficient cash, liability is recorded as a cap-table-attached charge; persistent delinquency triggers dilution or registry-supervised sale.
+
+Because netting is performed by market pricing rather than by the tax administration, no entity-level inspection, balance-sheet computation, or deduction schedule is required, and no shareholder files anything.
+
+## 6.3 Valuation: Rule 1
+
+The results of Sections 3–5 require only that registered claims admit an assessed value that a third party can verify without a report from the owner. They do not depend on the particular rule that supplies it. This subsection states the rule the paper uses, valuation by open refusal. Its incentive properties are established in two companion papers: Demyanov (2026a) gives the theory and Demyanov (2026b) the implementation and settlement rules.
+
+**Rule 1 (Valuation by open refusal).** The assessed value of a covered claim is kept on its register and moves only on the following recorded events.
+
+(i) *Listed securities.* The exchange price is the assessed value; every trade updates it.
+
+(ii) *Declaration upward.* The owner — for a company, the company itself — may raise the assessed value at any time by declaring a higher one. A declaration cannot lower it.
+
+(iii) *Refused bid.* Anyone may post a qualified bid above the assessed value: an escrowed, funds-proven offer, irrevocable for a standard response window, to buy the asset or, for a jointly owned claim, a block of a standard share $\alpha$. If the bid is refused, the assessed value rises to the bid, and the owner pays the bidder a finder's charge on the increment, on top of the tax, for as long as the register holds that value.
+
+(iv) *Open offer.* The assessed value falls only in the open. The owner irrevocably offers the asset — for a jointly owned claim, a block of share $\alpha$ — at a lower price to all qualified buyers for the response window. If no qualified buyer takes it, the assessed value falls to the offered price. If buyers come, the highest bid takes the block, and the assessed value moves toward the price paid in proportion to the share sold.
+
+(v) *Private sales and issuances.* A sale to a chosen counterparty at or above the assessed value moves the value toward the sale price in proportion to the share sold; a private sale below the assessed value moves nothing. A board-approved issuance of new shares for cash to outside investors at or above the assessed value resets the value to the issue price.
+
+*Example.* Take a family company on the register at \$100 million. If the company has grown, the family raises the value by saying so and pays the tax on it. If the family thinks the company is worth less, it offers 5 percent of it, irrevocably and to anyone, at an \$80 million valuation; if nobody buys within the window, the register falls to \$80 million. If an outside investor thinks the company is worth more, she bids for 5 percent at a \$120 million valuation with the money in escrow; if the family refuses, the register rises to \$120 million and the family pays her the finder's charge on the extra \$20 million. At no point is anyone forced to sell.
+
+The asymmetry between the two directions is what replaces the taxpayer's report. An owner's word is enough to raise a value, because it costs the owner tax. It is never enough to lower one: to lower it the owner must expose the asset to sale at the lower price and let the market refuse it. A private sale below the assessed value is not counted, because buyer and seller chose each other.
+
+*Implementation.* The taxable value of a covered claim is the positive part of its Rule 1 value minus the Rule 1 values of attached senior claims (Definition 1). For private company equity, tax is assessed at the issuer level. The assessed value is the per-share price of a standardized benchmark common-equity class times the number of benchmark-share equivalents. Converting other share classes into such equivalents takes a valuation model with stated assumptions (Demyanov 2026b, Section 3). A bid is qualified only with proof of funds or a binding financing commitment, an escrow deposit or bid bond, and irrevocability for the response window; bids with side payments or bundled governance rights are not qualified. Transactions between related parties — entities under common control, and an entity and the members of the group that controls it — do not count as bids, open offers, or sales for valuation. For real property, the rule can be applied to the improved parcel as recorded (the integrated-parcel convention) or to the site alone (the site-right convention, Rule 1-S), with owner-installed improvements excluded unless separately covered. Section S3 of the Supplementary Appendix states these conditions in full.
+
+**Proposition 9 (Rule 1 yields a mechanically verifiable assessed value).** Under Rule 1 (and under Rule 1-S for real property):
+
+(i) *No taxpayer report that lowers the tax.* The owner's declaration can raise the assessed value and never lower it. Every other movement is a market event recorded by third-party intermediaries (exchanges, registries, escrow agents): a refused qualified bid, an open offer with or without a taker, or a counted sale or issuance.
+
+(ii) *No government discretion.* The assessed value is a deterministic function of recorded events. No government appraiser exercises judgment.
+
+(iii) *No standing obligation to sell.* Unlike Harberger (1965) and COST (Posner and Weyl 2018), in which a declared value carries a standing obligation to sell and creates complementarity problems (Fennell 2016), Rule 1 requires a sale commitment only when the owner voluntarily seeks a lower value through an open offer.
+
+Hence the assessed value is a third-party-verifiable state variable, and Rule 1 yields a register-verifiable base for the direct-base assessment of Definition 1.
+
+*Proof.* (i) and (ii) follow from the definition of Rule 1: a declaration moves the value only upward, every other movement is an event recorded by a third party, and the rule has no discretionary adjustment. (iii) follows from the mechanism: bids externalize pricing to counterparties, and only an open offer commits the owner to sell. The last statement follows from (i) and (ii). $\square$
+
+**Remark (Accuracy of Rule 1).** Rule 1 should be read as a third-party valuation mechanism that yields a mechanically verifiable assessed value, not as a dominant-strategy truthful mechanism. Two bounds from the companion papers indicate its accuracy. First, an open offer priced too low is bought by an outsider once the understatement, in dollars, exceeds the cost of studying the asset divided by the share $\alpha$ offered, whatever the size of the asset (Demyanov 2026a, Proposition 6). Second, given beliefs about entry, the finder's charge brings a bid once an understatement exceeds a band that shrinks relative to asset value as assets grow, down to what outsiders can know (Demyanov 2026a, Proposition 10). The full equilibrium of bidder entry is left open there. Third-party price discovery is accordingly thickest for listed equity, well-developed for real property, and thinnest for private equity and other infrequently traded claims. The rule's practical performance depends on asset-class-specific admissibility conditions, market structure, and the quality of recorded bid and settlement channels.
+
+## 6.4 Intermediary Assessment and Collection
+
+**Proposition 10 (Intermediary assessment and collection conditional on endogenous participation).** *This establishes intermediary collection (P4).* Conditional on registration and the existence of a Rule 1 assessed value, annual liability on a covered claim is assessed automatically from registry or intermediary data. For listed equity, remittance is executed by automatic dilution; for private equity, by issuer-level cash remittance. For other covered claims, remittance is executed through linked payment rails where such rails exist. Where no immediate payment rail exists, liability is recorded automatically as a claim-attached charge, and the recorded holder or designated intermediary is given a statutory settlement window. During that window, the claim remains covered but cannot be transferred, refinanced, recapitalized, or deregistered free of the recorded charge. If liability remains unpaid beyond the statutory window, enforcement proceeds through claim-level registry mechanisms without taxpayer filing, self-reporting, calculation, or remittance. $\square$
+
+In delinquency enforcement, the registry-supervised sale is an open offer with a reserve price of zero. Table S1 in the Supplementary Appendix maps each claim class to its collection method.
+
+## 6.5 Recorded-Holder Sufficiency
+
+**Corollary 4 (Recorded-tax-unit sufficiency).** Suppose the tax rate is uniform across covered claims, and each qualifying register records for each covered claim (i) the tax-unit identifier and (ii) any attached senior claims and their current Rule 1 values. Then local assessment and collection require no taxpayer filing, self-reporting, or use-of-proceeds tracing, and no broader beneficial-ownership reconstruction is needed at assessment time beyond the recorded tax-unit identifier.
+
+*Proof.* Liability is computed register by register from the assessed value and any visible attached senior claims. Because fixed nominal liabilities and general unsecured liabilities are not deductible, the system does not need to determine how borrowed funds were used. $\square$
+
+The design thus distinguishes two parties. The liable record holder is the person or entity recorded in the register as the holder of a covered claim, or the issuer or intermediary responsible for remittance. The ultimate tax unit is the individual or family to whom the claim is attributed for person-level purposes. Routine no-filing assessment and collection require only the first. Beneficial ownership becomes necessary once the system seeks household aggregation, progressive person-level schedules, exemptions tied to persons, anti-fragmentation rules, or neutrality across layered entities; each of these would move beyond the flat, claim-based system.
+
+**Remark (Beneficial-ownership reporting).** Corollary 4 bears on a current question in U.S. administration. The Corporate Transparency Act sought to make the ownership of legal entities observable by requiring companies to report their beneficial owners to the Financial Crimes Enforcement Network (FinCEN). An interim final rule of March 2025, made final in August 2026, removed that requirement for domestic companies and U.S. persons. The tax studied here does not need such reports: liability is assessed and collected from the registry entry of the recorded holder, without reconstructing who stands behind it. Interposing entities is not costless either, since each independently covered layer bears $\tau$ (Proposition S1). Ownership information keeps one narrow role, in valuation: related-party transactions are excluded from Rule 1 (Scope, Section 6.3), and that exclusion uses a registry-based common-control test (Definition S5), not a separate reporting regime.
+
+**Corollary 5 (No-filing implementation).** On verification-dominant claim classes (Proposition 1) above the registration threshold (Theorem 2), where a third-party-verifiable assessment rule exists (Proposition 9) and intermediary or source-level collection is feasible (Proposition 10), tax liability on the covered direct base can be assessed and collected without taxpayer filing, self-reporting, calculation, or remittance. $\square$
+
+## 6.6 Non-Consolidation in Brief
+
+The design taxes each covered claim at $\tau$, whoever holds it. Equity in an entity is a claim on the entity's residual value. A separately titled asset inside the entity is a distinct covered claim: it carries its own registered right to sell, pledge, or enforce priority over that asset. When both exist, both bear $\tau$, because the tax falls on covered claims one by one and not on consolidated net worth (Proposition S1). Two results limit the cost of this choice. For titled assets with competitive rental or licensing markets, owning and renting are taxed alike: the tax on the title is borne in equilibrium whether the user owns the asset or rents it (Proposition S3). For passive financial holdings, pure holding conduits are disregarded, which removes duplicate layers. Liability is unchanged by any rearrangement that leaves the vector of covered claim values unchanged; this is restricted neutrality, P6 (Proposition S4). Section S2 of the Supplementary Appendix states these results, their proofs, and the cases in which a layered burden remains.
+
+# 7. Illustrative Simulation
+
+This section provides a numerical illustration of the rate-versus-coverage trade-off and the revenue curve. The example is illustrative, not an empirical calibration.
+
+**Setup.** Suppose the economy has a unit mass of agents with allocable wealth drawn from a Pareto distribution with tail parameter $\alpha_w = 1.5$ and minimum wealth $w_{\min} = 1$. All claims have identical title dependence and institutional quality, so the environment collapses to a single-parameter registration advantage: $\Delta(\tau) = \Delta_0 - \tau$, with $\Delta_0 = y \cdot z\,(\Gamma_R(q) - \Gamma_N(q)) = 0.03$ (a 3% registration premium in annual return terms). This corresponds to, for example, an annualized pre-tax holding return $y = 0.05$ and a registration-premium fraction $z\,(\Gamma_R - \Gamma_N) = 0.6$. The fixed cost of registration is $K = 0.1$, and the reserve-opacity term is $\omega(n) = \gamma \sqrt{n}$ with $\gamma = 0.02$.
+
+The parameter $\Delta_0 = 0.03$ represents a registration premium of 3 percentage points in annual return. For claims where a substantial share of value depends on outsider-facing enforcement — listed equity, commercial real property, financial contracts — this is plausible: at a 5% annualized pre-tax holding return, it requires that registration secures 60% more of the title-dependent value through dividend rights, transfer value, collateral eligibility, and recovery priority. For claims with low title dependence — physical commodities, bearer assets — the premium would be smaller.
+
+Because $\omega'(0^+) = +\infty > \Delta$, the optimal non-covered reserve is always interior:
+
+$$\bar{n}(\tau) = \frac{\gamma^2}{4\Delta(\tau)^2},$$
+
+where $\Delta(\tau) = \Delta_0 - \tau$ and $\tau < \Delta_0$. The registration threshold is available in closed form:
+
+$$w^*(\tau) = \left(\frac{\gamma + 2\sqrt{K\Delta(\tau)}}{2\Delta(\tau)}\right)^2.$$
+
+The aggregate covered base for the Pareto distribution is
+
+$$B(\tau) = 3\,[w^*(\tau)]^{-1/2} - \bar{n}(\tau)\,[w^*(\tau)]^{-3/2}.$$
+
+Revenue is $\mathcal{R}(\tau) = \tau\,B(\tau)$. Table 1 reports illustrative values; $\mathcal{R}^*$ denotes maximal revenue.
+
+Table: Table 1. Illustrative values of the reserve, threshold, base, and revenue
+
+| $\tau$ | $\Delta(\tau)$ | $\bar{n}(\tau)$ | $w^*(\tau)$ | $B(\tau)/B(0)$ | $\mathcal{R}(\tau)/\mathcal{R}^*$ |
+|:------|:------|:------|:------|:------|:------|
+| 0.005 | 0.025 | 0.16 | 5.76 | 0.90 | 0.43 |
+| 0.010 | 0.020 | 0.25 | 7.49 | 0.79 | 0.76 |
+| 0.015 | 0.015 | 0.44 | 10.55 | 0.66 | 0.96 |
+| 0.020 | 0.010 | 1.00 | 17.32 | 0.51 | 0.99 |
+| 0.025 | 0.005 | 4.00 | 41.89 | 0.33 | 0.79 |
+
+The revenue curve is single-peaked, with the maximum near $\tau \approx 0.018$ (about three-fifths of the registration premium $\Delta_0$), where the base is 56 percent of its zero-tax level. Below $\tau^{rev}$, the rate effect dominates. Above $\tau^{rev}$, the coverage effect dominates.
+
+*Institutional quality shift.* If $\Delta_0$ rises from 0.03 to 0.05 (better courts, stronger registries, or higher holding returns), $\tau^{rev}$ shifts rightward — stronger institutions support higher revenue-maximizing rates. This illustrates Proposition 8.
+
+For listed-equity-like claims with full capitalization, Proposition 7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
+
+# 8. Existing Approaches and Empirical Implications
+
+## 8.1 Comparison with Existing Approaches
+
+Existing approaches deliver some of the properties P1–P6 of Section 2, but none starts from endogenous participation. A compulsory net-worth tax (Saez and Zucman 2019) attempts broad coverage and has graduated statutory rates, but most of its base rests on taxpayer disclosure, so assessment is only partly automatic and effective progressivity is limited by evasion; the pre-repeal European wealth taxes show the result, with self-reported bases that eroded. A tax on corporate stock paid in shares (Saez and Zucman 2022) has automatic assessment and intermediary collection for listed companies, but it takes the base as given and covers one claim class. Property and cadastral taxes are compulsory, cover one class, and rely on government appraisal. Declared-value designs (Harberger 1965; Posner and Weyl 2018) are self-assessed and enforce the declaration through forced sale. Realization-based capital income taxes use withholding only in part and are not neutral across legal forms. None of these treats participation as the owner's choice (P1) or derives coverage from it (P2); the present design starts from that choice and obtains automatic assessment (P3) through Rule 1 and intermediary collection (P4) through claim-attached enforcement. Table S2 in the Supplementary Appendix codes each approach against the six properties.
+
+## 8.2 What the Empirical Record Implies for the Theory
+
+The empirical record supports three broad lessons. First, registry, titling, and creditor-rights reforms do increase formalization, but not uniformly. The strongest evidence concerns entry into formality after reforms to title systems, collateral law, and legal enforcement — supporting the model's central participation margin. Second, heterogeneity is crucial: enforcement-strengthening reforms often disproportionately benefit larger or higher-value claims, while access-expanding reforms can have large effects on smaller previously excluded claimants. Third, persistence of formality is not automatic. Evidence on deregularization implies that maintaining formality requires sufficiently low updating costs and continued institutional advantages tied to registration. For this reason, the paper's registration results should be understood as describing verification-dominant environments and steady-state holding form.
+
+## 8.3 Empirical Predictions
+
+The paper generates five empirical predictions.
+
+**Prediction 1 (Formalization response).** Improvements in registries, titling systems, creditor rights, or collateral enforcement increase the share of wealth held in formal, registry-backed claims.
+
+**Prediction 2 (Heterogeneous effects).** Enforcement-strengthening reforms tend to increase the value of formality more for larger, more title-dependent claims. Access-expanding reforms can induce entry by smaller or previously excluded claimants. Long-run persistence of formality is predicted to be increasing in claim value and title dependence.
+
+**Prediction 3 (Administrative conversion).** Where governments link registry records to tax administration, effective tax collection on registered wealth approaches the levels observed for third-party-reported income, with especially large effects in the upper tail.
+
+**Prediction 4 (Compliance-driven progressivity).** If a registry-based wealth tax replaces or supplements a self-reported tax system, the largest increase in effective tax rates occurs in the upper tail, where the gap between statutory and effective rates under the current system is widest.
+
+**Prediction 5 (Rate response by title dependence and scale).** When the tax rate on registered claims rises, the registered share falls most for claim classes whose value depends least on title and, within a class, for the smallest claims. This follows from Corollary 1, under which the title-dependence threshold rises with $\tau$, and from Proposition 3, under which the wealth threshold $w^*$ rises with $\tau$.
+
+## 8.4 The Registration Premium and Measured Elasticities
+
+The quantitative content of the model rests on one object that the paper does not estimate: the registration premium $y \cdot z\,(\Gamma_R - \Gamma_N)$, in annual return terms, by claim class. Section 7 assumes 3 percent. Whether the premium exceeds the rates at which wealth taxes are levied or proposed, and for which assets, is the first empirical question the model raises.
+
+Existing estimates of how taxable wealth responds to the tax rate bear on it indirectly. Reviewing them, Advani and Tarrant (2021) find that estimated elasticities differ by a factor of 800 across studies and attribute the differences to tax design, context, and method; they conclude that a well-designed wealth tax levied at 1 percent would reduce the base by 7 to 17 percent. In Swiss cantons, where financial wealth is not third-party reported, a one-percentage-point cut in the wealth tax rate raises reported taxable wealth by at least 43 percent after six years (Brülhart et al. 2022). Responses identified from bunching at exemption thresholds are far smaller (Seim 2017; Londoño-Vélez and Ávila-Mahecha 2021), and Jakobsen et al. (2020) find sizable long-run responses at the top of the Danish distribution. For scale, in the illustration of Section 7 a 1 percent rate lowers the covered base by 21 percent relative to a zero rate. These estimates come from taxes that rely on taxpayer reports for at least part of the base, so they combine the participation margin studied here with the misreporting margin that the design removes. Separating the two, by comparing responses across asset classes that differ in title dependence (Prediction 5), would measure the premium.
+
+# 9. Conclusion
+
+A wealth tax assessed from registries and collected by intermediaries leaves the owner nothing to report. What remains is one decision: whether to hold wealth in registered form. This paper studies that decision and the tax base it produces.
+
+The contribution is twofold. First, the compliance problem for such a tax differs from the one studied since Allingham and Sandmo (1972). The relevant margin is not how much to misreport inside the system; it is whether to enter the covered base at all. Under Assumptions B1–B3, entry follows a wealth threshold, the reserve kept outside is bounded, and the registered share converges to one as claims grow. Because the threshold rises with the tax rate, the government faces a trade-off between rate and coverage, and the registration premium sets its terms. Second, the paper constructs assessment and collection rules under which, once a claim is inside the covered base, the taxpayer takes no action. The tax is levied claim by claim. That choice follows from two principles — a claim is taxed alike whoever holds it, and owning and renting are taxed alike — together with the disregard of pure holding conduits.
+
+The design is not a corner case in size. Appendix B shows that, under conservative classifications, 37–48% of U.S. household net worth lies in claim classes that approximate the paper's direct base. Much of the remainder consists of intermediated wrappers and nominal claims, not wealth that is unobservable in itself. For listed equity collected at the issuer, intermediation need not block collection, since dilution operates at the firm and not at the shareholder's account.
+
+The paper has important limitations. It does not construct a general equilibrium model, study a full anti-avoidance equilibrium, or solve a welfare problem. Automatic assessment is strongest for listed equity, intermediate for real property, and thinnest for private equity and other infrequently traded claims. Fixed nominal claims are outside the base, and the statements about the combined burden rest on a benchmark, $\pi = \tau$, that the paper does not derive. The most important extensions are empirical measurement of the registration premium across asset classes, the equilibrium of bidder entry under Rule 1 in thin markets, and general equilibrium analysis of the design's effects on asset prices and organizational form.
+
+The broader implication concerns how economists frame wealth-tax administration. The canonical model treats compliance as self-reporting within a declared base. For a large class of wealth claims, two prior questions matter more. The first is whether claims held in registers and linked intermediary systems are visible to the government; in this design they are, as a byproduct of the act that secures title. The second is whether owners choose to hold wealth in such claims; they do, because registration raises the private value of a claim. That voluntary choice also sustains the coverage and assessed value of the covered base, which enlarges the potential tax base in partial equilibrium. The policy problem then shifts from enforcing honest reporting to choosing $\tau$ against a rate-versus-coverage trade-off created by owners' choice to register.
+
+# Appendix A. Proofs
+
+This appendix contains the proofs omitted from Section 4.
+
+**Proof of Theorem 1.** Define $A_\tau(w; z, q) \equiv \sup_{0 \le t \le w} |R_\tau(t; z, q) - r_R(\tau, z, q)\,t|$ and $B(w; z, q) \equiv \sup_{0 \le t \le w} |N(t; z, q) - r_N(z, q)\,t|$. By Assumption A2, $A_\tau(w) = o(w)$ and $B(w) = o(w)$. Let $\Delta \equiv \Delta(\tau, z, q) > 0$.
+
+*Step 1.* Compare full registration with full non-coverage: $R_\tau(w; z, q) - K - N(w; z, q) \ge \Delta \cdot w - A_\tau(w) - B(w) - K$. Since $\Delta > 0$ and the error terms are $o(w)$, the right-hand side tends to $+\infty$. Hence there exists $w_0 < \infty$ such that full non-coverage is strictly dominated for all $w \ge w_0$.
+
+*Step 2.* For any optimizer $n^*(w)$ with $n^*(w) < w$: $R_\tau(w - n; z, q) + N(n; z, q) - K \le r_R w - \Delta \cdot n + A_\tau(w) + B(w) - K$. Full registration yields at least $r_R w - A_\tau(w) - K$. Any optimal interior $n$ must satisfy $\Delta \cdot n^*(w) \le 2 A_\tau(w) + B(w) = o(w)$, so $n^*(w)/w \to 0$ and $f^*(w)/w \to 1$. $\square$
+
+**Proof of Proposition 2.** Define $h(n) \equiv \omega(n) - \Delta \cdot n$. Under Assumption B3, $h$ is strictly concave with $h(0) = 0$ and $h'(n) \to -\Delta < 0$. If $h'(0) = \omega'(0) - \Delta \le 0$, the maximum is at $n = 0$. Otherwise, strict concavity implies a unique interior maximum at $\bar{n}$ satisfying $\omega'(\bar{n}) = \Delta$. $\square$
+
+**Proof of Theorem 2.** The payoff from remaining entirely outside the covered base is $N(w) = r_N w + \omega(w)$.
+
+*Case 1: $w \le \bar{n}(\Delta)$.* The unconstrained reserve is infeasible. Since $h(n) = \omega(n) - \Delta n$ is increasing on $[0, \bar{n})$, the best feasible covered-form payoff pushes toward $n = w$:
+
+$$\sup_{0 \le n < w} \left[ r_N w + \Delta(w - n) + \omega(n) - K \right] = r_N w + \omega(w) - K = N(w) - K < N(w).$$
+
+So non-coverage strictly dominates.
+
+*Case 2: $w > \bar{n}(\Delta)$.* The unconstrained reserve is feasible: $r_R(w - \bar{n}) + r_N \bar{n} + \omega(\bar{n}) - K = r_N w + \Delta w + \psi(\Delta) - K$. Define $D(w) \equiv \Delta w + \psi(\Delta) - K - \omega(w)$, so registration dominates iff $D(w) > 0$. As $w \downarrow \bar{n}(\Delta)$, $\lim_{w \downarrow \bar{n}} D(w) = -K < 0$. For $w > \bar{n}$, $D'(w) = \Delta - \omega'(w) > 0$ because $\omega'(\bar{n}) = \Delta$ and $\omega'$ is strictly decreasing. Since $D$ is strictly increasing on $(\bar{n}, \infty)$ with $D(\bar{n}^+) < 0$ and $D(w) \to +\infty$, there is a unique crossing $w^* > \bar{n}(\Delta)$. $\square$
+
+**Proof of Proposition 3.** (i) When $\bar{n}(\Delta) > 0$, it is determined by $\omega'(\bar{n}) = \Delta$; strict concavity of $\omega$ and the implicit function theorem give $\bar{n}'(\Delta) = 1/\omega''(\bar{n}) < 0$. When $\omega'(0) \le \Delta$, $\bar{n}(\Delta) = 0$ is constant in $\Delta$.
+
+(ii)–(iii) Differentiate the indifference condition $\Delta w^* + \psi(\Delta) - K = \omega(w^*)$ implicitly. The denominator is $F_w = \Delta - \omega'(w^*) > 0$ because $w^* > \bar{n}$ and $\omega'$ is decreasing. By the envelope theorem, $\psi'(\Delta) = -\bar{n}(\Delta)$, so $\partial w^*/\partial \Delta = -(w^* - \bar{n})/(\Delta - \omega'(w^*)) < 0$. Direct differentiation gives $\partial w^*/\partial K = 1/(\Delta - \omega'(w^*)) > 0$. Since $\partial \Delta / \partial \tau = -1$ and $K$ does not depend on $\tau$, $\partial w^*/\partial \tau > 0$.
+
+(iv) The full chain rule through $z$ and $q$ gives the stated formulas. The denominator is positive. The numerator for $z$ is $K_z - (w^* - \bar{n})\Delta_z$: the first term captures the effect of $z$ on the fixed cost of registration, and the second captures the benefit through $\Delta$. If $K$ is independent of $(z, q)$, then $K_z = K_q = 0$ and the signs follow from $\Delta_z > 0$ and $\Delta_q \ge 0$ (Proposition 1). $\square$
+
+# Appendix B. U.S. Household Covered-Base Accounting Exercise
+
+This appendix provides a descriptive accounting exercise for a conservative lower-bound approximation to the scale of the paper's direct base in U.S. household data. The exercise is static and descriptive; it does not estimate post-reform equilibrium responses, capitalization effects, deregistration, or revenue.
+
+## B.1 Data and Measurement
+
+The core micro file is the 2022 Survey of Consumer Finances (SCF) summary extract (4,595 households × 5 implicates = 22,975 observations; dollar values in 2022 dollars). Broad aggregates are benchmarked to the household-only balance sheet in the Financial Accounts (Z.1 table B.101.h, 2022 Q4). The Distributional Financial Accounts (DFA, 2022 Q4) provide a top-tail robustness check. Standard errors combine sampling variance from 999 bootstrap replicate weights with imputation variance across implicates.
+
+Four household-level measurement blocks are constructed from SCF summary-extract variables, where $[x]_+$ denotes the positive part:
+
+- *Real estate (RE):* $[\text{HOUSES} - \text{MRTHEL}]_+ + [\text{ORESRE} - \text{RESDBT}]_+ + [\text{NNRESRE}]_+$. Title-dependent real property, net of associated mortgage debt, floored at zero per component.
+- *Direct equity (EQ):* STOCKS. Directly held publicly listed stocks.
+- *Private business (BUS):* $[\text{BUS}]_+$. Positive business equity only.
+- *Pooled funds (FUND):* NMMF. Non-money-market mutual funds (sensitivity only).
+
+Three scenarios:
+
+| Scenario | Formula | Interpretation |
+|:------------|:----------------------|:--------------------------------------|
+| Lower bound | RE + EQ | Cleanest claim classes only |
+| Baseline | RE + EQ + 0.5 × BUS | Adds conservative private business haircut |
+| Sensitivity | Baseline + FUND | Adds pooled investment funds |
+
+The real-estate block nets residential mortgage debt for conservatism. This is stricter than the paper's Definition 1, under which fixed nominal claims are outside the direct base and do not reduce it for non-equity claims. The appendix should therefore be read as a lower-bound approximation to the direct base under the integrated-parcel convention. Under the site-right convention (Rule 1-S), the real-estate block overstates the direct real-property base because it includes improvement value; the figures should then be read as an upper bound for the real-property leg.
+
+## B.2 Aggregate Results
+
+Table: Table B1. Aggregate covered-base accounting exercise
+
+| Scenario | Covered base | % of net worth | SE | % of assets | SE |
+|:------------|:----------|:----------|:----------|:----------|:----------|
+| Lower bound | \$51.20T | 36.8% | ±0.9pp | 32.9% | ±0.7pp |
+| Baseline | \$66.58T | 47.9% | ±0.7pp | 42.7% | ±0.5pp |
+| Sensitivity | \$81.04T | 58.3% | ±0.6pp | 52.0% | ±0.6pp |
+
+Implied total net worth: \$139.1T. Implied total assets: \$155.8T. Both consistent with Z.1 B.101.h (Table B3).
+
+*Convention-specific interpretation.* The real-estate block should be read differently under the two implementation conventions. Under the integrated-parcel convention, the RE component is a conservative lower-bound approximation to the direct real-property base (conservative because mortgage debt is netted, which is stricter than Definition 1). Under the site-right convention (Rule 1-S), the RE component overstates the direct real-property base because it includes improvement value; the site-value component is not separately identified in the SCF. The baseline figures should therefore be understood as bracketed: the integrated-parcel reading yields a lower bound on the non-property components plus an approximate property-leg estimate; the site-right reading yields the same non-property components but an upper bound on the property leg.
+
+*Listed-equity look-through margin.* The direct equity block (STOCKS) captures only directly held listed stocks. Z.1 reports total household equity and mutual fund holdings of \$34.19T, compared to the SCF's \$25.50T in directly held equities and mutual funds. The difference reflects equity held through retirement accounts, trusts, and other intermediated vehicles. For listed equity collected at issuer level through dilution, this intermediated equity is still reachable: dilution operates at the firm level and reduces share value regardless of where the shares are custodied (Sections 6.2 and B.4). This margin is not added to the baseline scenarios because it would require assumptions about the non-nominal share of wrapper-held assets, but it suggests that the effective reach of issuer-level collection on the listed-equity margin substantially exceeds the direct-holdings measure.
+
+## B.3 Distribution by Wealth Group
+
+Table: Table B2. Distribution of the baseline covered base by wealth group
+
+| Group | Covered base | Net worth | Coverage ratio |
+|:------------------|:----------|:----------|:----------|
+| All households | \$66.58T | \$139.11T | 47.9% |
+| Bottom 50% | \$2.13T | \$3.06T | 69.7% |
+| P50–90 | \$18.60T | \$33.99T | 54.7% |
+| P90–99 | \$23.30T | \$53.21T | 43.8% |
+| Top 1% | \$22.55T | \$48.85T | 46.2% |
+| Top 0.1% (DFA)† | \$8.39T | \$18.15T | 46.2%† |
+
+† Illustrative: applies the SCF top-1% coverage ratio to DFA top-0.1% net worth. Not a direct estimate.
+
+Coverage is highest for the bottom half (69.7%), where household wealth is almost entirely home equity. Coverage is lower in the upper tail (44–46%), where wealth is more diversified into retirement accounts, trusts, and managed accounts. Nearly half of top-1% wealth remains in covered claim classes under the conservative baseline. This pattern should not be interpreted as showing that wealth at the top is less visible to the tax administration. Rather, upper-tail portfolios contain a larger share of retirement, trust, and other wrapper forms omitted from this conservative direct-claims exercise.
+
+## B.4 The Direct-Claims Baseline as a Conservative Floor
+
+The 47.9 percent baseline measures a conservative lower-bound set of direct household-level claims that approximate the direct base. It should not be read as a full look-through estimate of the design's reach across all legal wrappers and intermediated household positions.
+
+Much of the excluded remainder consists of nominal claims or wrapper/intermediated legal forms around underlying assets that are often themselves custodied, registered, or otherwise third-party recorded. Examples include retirement accounts, trusts, and managed accounts that may hold listed equities, pooled investment funds, private business claims, or titled real property. But the appendix does not map these wrapper claims into the direct base, because doing so would require additional assumptions about: (i) the statutory treatment of the wrapper as tax unit; (ii) whether the relevant underlying claims are nominal or non-nominal; (iii) whether the necessary tax-unit identifier is recorded at the relevant claim level; and (iv) whether look-through treatment would preserve the paper's non-consolidated design.
+
+One important exception is listed equity collected at issuer level. For that claim class, intermediation need not block collection on the underlying equity claim, because dilution or issuer-level remittance operates at the firm rather than at the shareholder account. Equity held through retirement accounts, trusts, or other vehicles bears the tax through reduced share value, much as holders already bear entity-level corporate taxation through the value of the underlying shares. This point is limited to the listed-equity margin and does not by itself extend to defined-benefit pension entitlements, annuities more generally, or wrapper-held non-equity claims.
+
+The paper also provides a conduit-disregard rule for pure holding conduits (Definition S11). Where a wrapper entity elects conduit status and satisfies the paper's strict restricted-account conditions, the wrapper's own residual claim is disregarded for the direct base and the underlying registered claims remain taxable in ordinary form (covered claims bear $\tau$; nominal claims remain outside the direct base). This treatment enlarges the neutrality domain (Proposition S4) but does not apply to wrappers generally. Many retirement, trust, annuity, and mixed-purpose vehicles are not automatically pure holding conduits under the paper's definitions, so the appendix does not assume conduit treatment for omitted wrapper wealth.
+
+The correct inference is therefore narrower. The 47.9 percent baseline is a conservative floor on direct household-level claims that approximate the direct base. Some additional excluded wealth is plausibly connected to reachable underlying claims — most clearly on the listed-equity margin — but this appendix does not quantify a wrapper-adjusted covered share.
+
+## B.5 Macro Reconciliation
+
+Table: Table B3. Macro reconciliation: SCF vs. Z.1 B.101.h (2022 Q4)
+
+| Item | SCF | Z.1 | Ratio |
+|:--------------------------|:----------|:----------|:------|
+| Total assets | \$155.77T | \$154.10T | 1.01 |
+| Net worth | \$139.11T | \$135.49T | 1.03 |
+| Real estate (gross) | \$49.69T | \$41.96T | 1.18 |
+| Equities and mutual funds | \$25.50T | \$34.19T | 0.75 |
+| Other equity (benchmark) | \$30.77T | \$15.96T | 1.93 |
+| Residential mortgages | \$13.16T | \$12.65T | 1.04 |
+
+SCF = weighted population totals from the 2022 summary extract. Z.1 = Financial Accounts table B.101.h, households only, 2022 Q4. Broad aggregates reconcile within 1–3%. Component-level ratios range from 0.75 (equities and mutual funds, where the SCF is known to undercount indirect holdings) to 1.93 (other equity, where the SCF BUS concept is broader than the Z.1 line item). No rescaling is applied.
+
+# References
+
+Advani, A. and Tarrant, H., 2021. Behavioural responses to a wealth tax. *Fiscal Studies*, 42(3–4), pp. 509–537.
+
+Allingham, M.G. and Sandmo, A., 1972. Income tax evasion: A theoretical analysis. *Journal of Public Economics*, 1(3–4), pp. 323–338.
+
+Alstadsæter, A., Johannesen, N. and Zucman, G., 2019. Tax evasion and inequality. *American Economic Review*, 109(6), pp. 2073–2103.
+
+Arruñada, B., 2003. Property enforcement as organized consent. *Journal of Law, Economics, and Organization*, 19(2), pp. 401–444.
+
+Arruñada, B., 2012. *Institutional Foundations of Impersonal Exchange: Theory and Policy of Contractual Registries*. Chicago: University of Chicago Press.
+
+Besley, T. and Persson, T., 2009. The origins of state capacity: Property rights, taxation, and politics. *American Economic Review*, 99(4), pp. 1218–1244.
+
+Besley, T. and Persson, T., 2011. *Pillars of Prosperity: The Political Economics of Development Clusters*. Princeton University Press.
+
+Brülhart, M., Gruber, J., Krapf, M. and Schmidheiny, K., 2022. Behavioral responses to wealth taxes: Evidence from Switzerland. *American Economic Journal: Economic Policy*, 14(4), pp. 111–150.
+
+de Soto, H., 2000. *The Mystery of Capital*. Basic Books.
+
+Demsetz, H., 1967. Toward a theory of property rights. *American Economic Review*, 57(2), pp. 347–359.
+
+Demyanov, S., 2026a. Valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685778.
+
+Demyanov, S., 2026b. Assessment without appraisal: Implementing valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685803.
+
+Fennell, L.A., 2016. Fee simple obsolete. *New York University Law Review*, 91(6), pp. 1457–1516.
+
+Gordon, R.H. and Slemrod, J., 1988. Do we collect any revenue from taxing capital income? In *Tax Policy and the Economy*, Vol. 2, pp. 89–130.
+
+Guvenen, F., Kambourov, G., Kuruscu, B., Ocampo-Diaz, S. and Chen, D., 2023. Use it or lose it: Efficiency and redistributional effects of wealth taxation. *Quarterly Journal of Economics*, 138(2), pp. 835–894.
+
+Harberger, A.C., 1965. Issues of tax reform for Latin America. In *Fiscal Policy for Economic Growth in Latin America*, pp. 110–121.
+
+Jakobsen, K., Jakobsen, K., Kleven, H. and Zucman, G., 2020. Wealth taxation and wealth accumulation: Theory and evidence from Denmark. *Quarterly Journal of Economics*, 135(1), pp. 329–388.
+
+Jensen, A., 2022. Employment structure and the rise of the modern tax system. *American Economic Review*, 112(1), pp. 213–234.
+
+Kleven, H.J., Knudsen, M.B., Kreiner, C.T., Pedersen, S. and Saez, E., 2011. Unwilling or unable to cheat? Evidence from a tax audit experiment in Denmark. *Econometrica*, 79(3), pp. 651–692.
+
+Kleven, H.J., Kreiner, C.T. and Saez, E., 2016. Why can modern governments tax so much? An agency model of firms as fiscal intermediaries. *Economica*, 83(330), pp. 219–246.
+
+Kopczuk, W., 2019. Comment on "Progressive Wealth Taxation" by Saez and Zucman. *Brookings Papers on Economic Activity*, Fall 2019, pp. 512–526.
+
+Kumler, T., Verhoogen, E. and Frías, J., 2020. Enlisting employees in improving payroll tax compliance: Evidence from Mexico. *Review of Economics and Statistics*, 102(5), pp. 881–896.
+
+Levmore, S., 1982. Self-assessed valuation systems for tort and other law. *Virginia Law Review*, 68(4), pp. 771–861.
+
+Londoño-Vélez, J. and Ávila-Mahecha, J., 2021. Enforcing wealth taxes in the developing world: Quasi-experimental evidence from Colombia. *American Economic Review: Insights*, 3(2), pp. 131–148.
+
+Mas-Montserrat, M., Durán-Cabré, J.M. and Esteller-Moré, A., 2025. Avoidance responses to the wealth tax. *Journal of Public Economics*, 246: 105351.
+
+Naritomi, J., 2019. Consumers as tax auditors. *American Economic Review*, 109(9), pp. 3031–3072.
+
+Pomeranz, D., 2015. No taxation without information: Deterrence and self-enforcement in the value added tax. *American Economic Review*, 105(8), pp. 2539–2569.
+
+Posner, E.A. and Weyl, E.G., 2018. *Radical Markets*. Princeton University Press.
+
+Saez, E. and Seim, D., 2025. Wealth tax enforcement in Sweden: Filing requirements and pre-populated returns. *Journal of Public Economics*, 249: 105440.
+
+Saez, E. and Zucman, G., 2019. Progressive wealth taxation. *Brookings Papers on Economic Activity*, Fall 2019, pp. 437–511.
+
+Saez, E. and Zucman, G., 2022. A wealth tax on corporations' stock. *Economic Policy*, 37(110), pp. 213–227.
+
+Scheuer, F. and Slemrod, J., 2021. Taxing our wealth. *Journal of Economic Perspectives*, 35(1), pp. 207–230.
+
+Scott, J.C., 1998. *Seeing Like a State*. Yale University Press.
+
+Seim, D., 2017. Behavioral responses to wealth taxes: Evidence from Sweden. *American Economic Journal: Economic Policy*, 9(4), pp. 395–421.
+
+Slemrod, J., 2019. Tax compliance and enforcement. *Journal of Economic Literature*, 57(4), pp. 904–954.
+
+Slemrod, J. and Kopczuk, W., 2002. The optimal elasticity of taxable income. *Journal of Public Economics*, 84(1), pp. 91–112.
+
+Straub, L. and Werning, I., 2020. Positive long-run capital taxation: Chamley-Judd revisited. *American Economic Review*, 110(1), pp. 86–119.
+
+**Legal authorities.** Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting.
+
+[^1]: For commercial real property, the title-independent share should not be read as "rent collected regardless of title" in a literal sense. Rather, it is the expected value that can be sustained through possession, repeated interaction, or other non-registry mechanisms. For highly title-dependent property claims, this share may be small, because lease enforcement, eviction, refinancing, and resale depend heavily on legally verifiable ownership.
+
+[^2]: For equity claims, legally verifiable ownership matters not only for dividends and saleability but also for the integrity of the residual fraction itself. Without reliable registration or cap-table verification, investors face the risk of hidden dilution, undisclosed senior or competing claims, or uncertain ownership percentages. In the model, these risks reduce the value of non-covered form through a lower realization rate $\Gamma_N(q)$.
