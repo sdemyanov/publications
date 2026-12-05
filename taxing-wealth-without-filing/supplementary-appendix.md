@@ -8,6 +8,8 @@ This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-R
 
 Labels that begin with S (Definitions S0–S16, Propositions S1–S4, Tables S1–S2) are defined here. All other section, definition, proposition, theorem, corollary, and rule numbers refer to the paper.
 
+Two terms are longer here than in the paper. The paper's *direct base* (Definition 1) appears here as the "benchmark direct base" or "direct $\tau$-base," and the paper's *attached senior claim* as an "attached senior covered non-nominal claim" (Definition S2). "The benchmark" and "the architecture" both refer to the paper's design.
+
 # S1. Implementation Conventions for the Registered Tax Base
 
 The main theorems require only that some claims are held in qualifying registers, admit third-party-verifiable valuation, and can be taxed through recorded-tax-unit or intermediary remittance. Section 6 of the paper establishes that these conditions suffice for intermediary collection; this section records one streamlined implementation showing that they can be maintained continuously under common organizational events.
