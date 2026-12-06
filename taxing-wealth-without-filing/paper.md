@@ -63,6 +63,8 @@ Three features of the definition matter below. Attached senior claims are deduct
 
 *Fixed nominal claims.* The exclusion of fixed nominal claims is a boundary of the paper, not a result. Two statements concern the combined burden on nominal and other positions: Proposition 5 and the leverage remark in Section 5.3. Both assume that fixed nominal positions lose real value at an annual rate $\pi$ equal to the statutory rate. We call $\pi = \tau$ the *maintained benchmark*, and the loss of real value the *inflation leg* of the combined burden. The benchmark can be read as a policy environment in which inflation is aligned with the wealth tax rate. The paper does not model the monetary arrangements that would produce this alignment, so results that invoke $\pi = \tau$ are conditional. None of the results on participation, coverage, the revenue-maximizing rate, or collection uses it.
 
+*Example (a mortgaged house).* A house is worth 100 and carries an ordinary fixed-dollar mortgage of 60. The mortgage is a fixed nominal claim, so the direct base is 100 and the tax is collected on 100. Under the maintained benchmark, inflation erodes the debt by $\tau$ times 60 a year. The owner's combined burden is then $\tau$ times 40, the value of the house net of the mortgage, and the lender bears $\tau$ times 60 (Section 5.3). If the loan is instead an indexed claim that the register records as senior, it is an attached senior claim: the owner's direct base is 40, and the lender's claim of 60 is itself in the base.
+
 *Claim by claim.* The design taxes each covered claim separately, following two principles. First, a covered claim bears the same rate $\tau$ whoever holds it: an individual, a corporation, or any other entity. Second, owning and renting are treated alike: for a titled asset with a competitive rental or licensing market, the title is taxed whether the user owns the asset or obtains it from a separately taxed lessor or licensor. It follows that when an entity holds covered claims of its own, such as recorded real property, those claims bear $\tau$ in addition to the tax on the entity's equity. Relative to a tax on consolidated net worth, this is a layered burden. The alternative is worse: if covered claims held by entities were exempt, moving an asset into an entity would shelter it from the tax and erode the base. Two rules that a register can verify limit the duplication. A *pure holding conduit*, an entity whose value comes only from registered claims it holds, has its own equity disregarded (Definition S11). And attached senior claims are netted as in Definition 1. Section 6.6 summarizes this design, and the Supplementary Appendix develops it in full.
 
 *Six properties.* The paper organizes its results around six properties of the design. They are labeled P1–P6, and later sections cite each by name and label.
@@ -432,6 +434,21 @@ Table: Table 1. Prices and collections at different statutory rates
 
 The row at 2.5 percent corresponds to the maintained benchmark of Section 2 with inflation at 2.5 percent. At that rate prices fall by 26 percent, and the tax collects 1.84 percent of pre-tax value, about \$1.2 trillion a year or 4.8 percent of GDP. Collections rise with the rate throughout, more slowly as the rate rises, and are bounded by the return itself. Capitalization alone produces no interior revenue peak. The price change is a one-time loss to those who own the assets when the tax is introduced, about \$17.5 trillion on this base at 2.5 percent; later buyers earn the same after-tax return as before.
 
+Table 2 divides the base and the collection at 2.5 percent among the three claim classes of Appendix B.
+
+Table: Table 2. Base and collections at a 2.5 percent rate, by claim class
+
+| Claim class | Pre-tax value (\$ trillion) | Share of base (%) | Collection (\$ trillion per year) |
+|:------------------------------|:------------|:------------|:------------|
+| Real property, net of mortgage debt | 40.16 | 60 | 0.74 |
+| Directly held listed stock | 11.04 | 17 | 0.20 |
+| Private business, half of reported value | 15.38 | 23 | 0.28 |
+| Total | 66.58 | 100 | 1.23 |
+
+*Note:* Class values are from Appendix B.2. Collection is 1.84 percent of pre-tax value.
+
+Real property is 60 percent of the base and yields \$0.74 trillion of the \$1.23 trillion. It cannot leave the register, so the exit margin of Section 7.2 concerns only the two equity rows. Real property is measured here net of mortgage debt, which corresponds to the burden on owners under the maintained benchmark (Section 2). The tax itself is collected on the full value of a mortgaged property. With household mortgage debt of \$13.16 trillion (Table B3), collections are about \$0.24 trillion higher, and under the benchmark mortgage lenders bear that part through inflation. For scale, local property taxes, which are also assessed and collected without a return, raised \$627 billion in 2022 (Lincoln Institute of Land Policy n.d.).
+
 Three qualifications apply. If part of the 7 percent return is real growth of the cash flow, the rate that enters the formula is the current yield: with a yield of 5 percent, the price falls by 33 percent at a rate of 2.5 percent, and the tax collects 1.67 percent of pre-tax value. The base covers direct household holdings only; it leaves out stock held by foreign investors, who owned about 40 percent of U.S. corporate equity in 2019 (Rosenthal and Burke 2020), and stock held through funds and retirement accounts, all of which bear a tax collected at the issuer. And the calculation is partial equilibrium: over time investment and construction respond, and part of the burden moves from owners to others.
 
 ## 7.2 Where Collections Stop Rising: Issuer Exit
@@ -553,6 +570,8 @@ Table: Table B1. Aggregate covered-base accounting exercise
 
 Implied total net worth: \$139.1T. Implied total assets: \$155.8T. Both consistent with Z.1 B.101.h (Table B3).
 
+The components behind the scenarios are RE \$40.16T, EQ \$11.04T, BUS \$30.77T, and FUND \$14.46T. They are derived from the scenario totals in Table B1 and from the SCF total of \$25.50T for directly held equities and mutual funds in Table B3, and are accurate to rounding.
+
 *Convention-specific interpretation.* The real-estate block should be read differently under the two implementation conventions. Under the integrated-parcel convention, the RE component is a conservative lower-bound approximation to the direct real-property base (conservative because mortgage debt is netted, which is stricter than Definition 1). Under the site-right convention (Rule 1-S), the RE component overstates the direct real-property base because it includes improvement value; the site-value component is not separately identified in the SCF. The baseline figures should therefore be understood as bracketed: the integrated-parcel reading yields a lower bound on the non-property components plus an approximate property-leg estimate; the site-right reading yields the same non-property components but an upper bound on the property leg.
 
 *Listed-equity look-through margin.* The direct equity block (STOCKS) captures only directly held listed stocks. Z.1 reports total household equity and mutual fund holdings of \$34.19T, compared to the SCF's \$25.50T in directly held equities and mutual funds. The difference reflects equity held through retirement accounts, trusts, and other intermediated vehicles. For listed equity collected at issuer level through dilution, this intermediated equity is still reachable: dilution operates at the firm level and reduces share value regardless of where the shares are custodied (Sections 6.2 and B.4). This margin is not added to the baseline scenarios because it would require assumptions about the non-nominal share of wrapper-held assets, but it suggests that the effective reach of issuer-level collection on the listed-equity margin substantially exceeds the direct-holdings measure.
@@ -656,6 +675,8 @@ Kopczuk, W., 2019. Comment on "Progressive Wealth Taxation" by Saez and Zucman. 
 Kumler, T., Verhoogen, E. and Frías, J., 2020. Enlisting employees in improving payroll tax compliance: Evidence from Mexico. *Review of Economics and Statistics*, 102(5), pp. 881–896.
 
 Levmore, S., 1982. Self-assessed valuation systems for tort and other law. *Virginia Law Review*, 68(4), pp. 771–861.
+
+Lincoln Institute of Land Policy, n.d. *Significant Features of the Property Tax*: Summary of local property tax revenue by state, 2022. Data table based on the U.S. Census Bureau's Annual Survey of State and Local Government Finances.
 
 Londoño-Vélez, J. and Ávila-Mahecha, J., 2021. Enforcing wealth taxes in the developing world: Quasi-experimental evidence from Colombia. *American Economic Review: Insights*, 3(2), pp. 131–148.
 
