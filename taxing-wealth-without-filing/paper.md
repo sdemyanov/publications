@@ -446,7 +446,7 @@ Table: Table 3. Base and collections at a 2.5 percent rate, by claim class
 |:------------------------------|:------------|:------------|:------------|
 | Real property, net of mortgage debt | 40.16 | 60 | 0.74 |
 | Directly held listed stock | 11.04 | 17 | 0.20 |
-| Private business, half of reported value | 15.38 | 23 | 0.28 |
+| Private business, incorporated share (one-half) | 15.38 | 23 | 0.28 |
 | Total | 66.58 | 100 | 1.23 |
 
 *Note:* Class values are from Appendix B.2. Collection is 1.84 percent of pre-tax value.
@@ -561,8 +561,10 @@ Three scenarios:
 | Scenario | Formula | Interpretation |
 |:------------|:----------------------|:--------------------------------------|
 | Lower bound | RE + EQ | Cleanest claim classes only |
-| Baseline | RE + EQ + 0.5 × BUS | Adds conservative private business haircut |
+| Baseline | RE + EQ + 0.5 × BUS | Adds incorporated private business, taken as one-half of private business equity |
 | Sensitivity | Baseline + FUND | Adds pooled investment funds |
+
+The factor 0.5 stands for the share of private business equity held in corporations. A corporation keeps a share register and so fits the design directly; sole proprietorships and partnerships are left out, and with them limited liability companies, most of which are taxed as partnerships. Campbell and Robbins (2023) estimate private business wealth of \$13.6 trillion in 2017, of which \$4.7 trillion is in S corporations and \$2.0 trillion in private C corporations, or 49 percent. The share is not computed from the SCF itself, so the factor is an approximation.
 
 The real-estate block nets residential mortgage debt for conservatism. This is stricter than the paper's Definition 1, under which fixed nominal claims are outside the direct base and do not reduce it for non-equity claims. The appendix should therefore be read as a lower-bound approximation to the direct base under the integrated-parcel convention. Under the site-right convention, the real-estate block overstates the direct real-property base because it includes improvement value; the figures should then be read as an upper bound for the real-property leg.
 
@@ -647,6 +649,8 @@ Besley, T. and Persson, T., 2011. *Pillars of Prosperity: The Political Economic
 Brülhart, M., Gruber, J., Krapf, M. and Schmidheiny, K., 2022. Behavioral responses to wealth taxes: Evidence from Switzerland. *American Economic Journal: Economic Policy*, 14(4), pp. 111–150.
 
 Bureau of Economic Analysis, 2023. Updated summary of NIPA methodologies. *Survey of Current Business*, December 2023.
+
+Campbell, C. and Robbins, J.A., 2023. The value of private business in the United States. Working paper, University of Illinois at Chicago, January 2023.
 
 Congressional Budget Office, 2023. *Revenues in Fiscal Year 2022: An Infographic*. Washington, DC: Congressional Budget Office.
 
