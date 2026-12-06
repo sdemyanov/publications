@@ -345,7 +345,7 @@ For both listed and private equity, the tax is collected at the issuer level on 
 
 *Listed equity.* The issuer transfers value equal to $\tau$ times the pre-dilution equity value to the government through share issuance, and the government sells the received shares on the open market. No cash payment from the company; no valuation dispute; no compliance decision by the firm. The assessment is the market price. Saez and Zucman (2019, 2022) proposed this mechanism for listed stock; the present paper embeds it in a framework in which the listed-equity base is itself endogenous.
 
-*Private equity.* The company pays $\tau$ on its assessed equity value in cash from its own accounts. Where the entity lacks sufficient cash, liability is recorded as a cap-table-attached charge; persistent delinquency triggers dilution or registry-supervised sale.
+*Private equity.* The company pays $\tau$ on its assessed equity value in cash from its own accounts. Where the entity lacks sufficient cash, liability is recorded as a cap-table-attached charge; persistent delinquency triggers dilution or registry-supervised sale. A share in the profits or value of a business is enforceable only if it is recorded in the register. Who holds such a share is settled by existing partnership law, under which a person who receives a share of the profits is presumed to be a co-owner (Uniform Partnership Act §202).
 
 Because netting is performed by market pricing rather than by the tax administration, no entity-level inspection, balance-sheet computation, or deduction schedule is required, and no shareholder files anything.
 
@@ -564,7 +564,7 @@ Three scenarios:
 | Baseline | RE + EQ + 0.5 × BUS | Adds incorporated private business, taken as one-half of private business equity |
 | Sensitivity | Baseline + FUND | Adds pooled investment funds |
 
-The factor 0.5 stands for the share of private business equity held in corporations. A corporation keeps a share register and so fits the design directly; sole proprietorships and partnerships are left out, and with them limited liability companies, most of which are taxed as partnerships. Campbell and Robbins (2023) estimate private business wealth of \$13.6 trillion in 2017, of which \$4.7 trillion is in S corporations and \$2.0 trillion in private C corporations, or 49 percent. The share is not computed from the SCF itself, so the factor is an approximation.
+The factor 0.5 stands for the share of private business equity held in corporations. A corporation keeps a share register and so fits the design directly; sole proprietorships and partnerships are left out, and with them limited liability companies, most of which are taxed as partnerships. Partnerships enter the base once their interests are recorded (Section 6.2); the baseline does not count them, so it understates the base on this count. Campbell and Robbins (2023) estimate private business wealth of \$13.6 trillion in 2017, of which \$4.7 trillion is in S corporations and \$2.0 trillion in private C corporations, or 49 percent. The share is not computed from the SCF itself, so the factor is an approximation.
 
 The real-estate block nets residential mortgage debt for conservatism. This is stricter than the paper's Definition 1, under which fixed nominal claims are outside the direct base and do not reduce it for non-equity claims. The appendix should therefore be read as a lower-bound approximation to the direct base under the integrated-parcel convention. Under the site-right convention, the real-estate block overstates the direct real-property base because it includes improvement value; the figures should then be read as an upper bound for the real-property leg.
 
@@ -726,7 +726,7 @@ de Soto, H., 2000. *The Mystery of Capital*. Basic Books.
 
 Straub, L. and Werning, I., 2020. Positive long-run capital taxation: Chamley-Judd revisited. *American Economic Review*, 110(1), pp. 86–119.
 
-**Legal authorities.** Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting; Internal Revenue Code, 26 U.S.C. §11(b), on the corporate income tax rate.
+**Legal authorities.** Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting; Internal Revenue Code, 26 U.S.C. §11(b), on the corporate income tax rate; Uniform Partnership Act (1997), §202, Uniform Law Commission, on the formation of a partnership.
 
 [^1]: For commercial real property, the title-independent share should not be read as "rent collected regardless of title" in a literal sense. Rather, it is the expected value that can be sustained through possession, repeated interaction, or other non-registry mechanisms. For highly title-dependent property claims, this share may be small, because lease enforcement, eviction, refinancing, and resale depend heavily on legally verifiable ownership.
 
