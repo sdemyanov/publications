@@ -17,6 +17,7 @@ The paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*, 
 - **S2. Non-consolidation** — why the tax is levied claim by claim and not on consolidated net worth, and what that costs: Propositions S1–S4, including the restricted neutrality property P6.
 - **S3. Additional remarks on Sections 3 and 6 of the paper** — title dependence and the participation margin; implementation detail for the valuation rule (Rule 1), including the site-right convention for real property; collection and the recorded holder.
 - **S4. Comparison with existing approaches** — Table S2.
+- **S5. The participation margin: a stylized simulation** — the revenue curve when owners choose whether to register, with assumed parameters (Table S3).
 
 Labels that begin with S are defined in the appendix. All other section, definition, proposition, theorem, corollary, and rule numbers refer to the paper.
 

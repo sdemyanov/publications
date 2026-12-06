@@ -4,9 +4,9 @@
 
 Sergey Demyanov · December 2026
 
-This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for Sections 3 and 6 of the paper. Section S4 compares the design with existing approaches.
+This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for Sections 3 and 6 of the paper. Section S4 compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin.
 
-Labels that begin with S (Definitions S0–S16, Propositions S1–S4, Tables S1–S2) are defined here. All other section, definition, proposition, theorem, corollary, and rule numbers refer to the paper.
+Labels that begin with S (Definitions S0–S16, Propositions S1–S4, Tables S1–S3) are defined here. All other section, definition, proposition, theorem, corollary, and rule numbers refer to the paper.
 
 Two terms are longer here than in the paper. The paper's *direct base* (Definition 1) appears here as the "benchmark direct base" or "direct $\tau$-base," and the paper's *attached senior claim* as an "attached senior covered non-nominal claim" (Definition S2). "The benchmark" and "the architecture" both refer to the paper's design.
 
@@ -233,6 +233,42 @@ Table: Table S2. Benchmark comparison of existing approaches
 | This paper | Yes | Yes | Yes, under Rule 1 | Yes, under claim-attached enforcement | Compliance-driven (flat statutory; effective increasing via bounded reserve and third-party verification) | Yes (Proposition S4 core); conditional (extensions) |
 
 *Note:* Entries are coded relative to the paper's definitions of P1–P6. P5 is coded as statutory / compliance-driven progressivity. "Conditional" indicates dependence on the maintained benchmark $\pi = \tau$.
+
+# S5. The Participation Margin: A Stylized Simulation
+
+Sections 7.1–7.3 of the paper concern claims that cannot change form. The model of Sections 3–5 concerns the margin where form is a choice: the wealth level at which a household begins to hold income-yielding registered assets instead of cash, durables, and similar stores of value; the decision of a private business to keep a formal cap table; and the issuer's choice of where to register. The simulation below illustrates the shape of that margin. Its parameters are not estimated, and its numbers should not be combined with those of Table 1 of the paper.
+
+**Setup.** Suppose the economy has a unit mass of agents with allocable wealth drawn from a Pareto distribution with tail parameter $\alpha_w = 1.5$ and minimum wealth $w_{\min} = 1$. All claims have identical title dependence and institutional quality, so the environment collapses to a single-parameter registration advantage: $\Delta(\tau) = \Delta_0 - \tau$, with $\Delta_0 = y \cdot z\,(\Gamma_R(q) - \Gamma_N(q)) = 0.03$, a registration premium of 3 percentage points of annual real return. With $y = 0.07$, as in Section 7.1, this corresponds to a fraction $z\,(\Gamma_R - \Gamma_N)$ of 0.43, and it lies at the upper end of the range that Section 7.2 infers for issuers. The fixed cost of registration is $K = 0.1$, and the reserve-opacity term is $\omega(n) = \gamma \sqrt{n}$ with $\gamma = 0.02$; both are assumptions. The premium is larger for claims where much of the value depends on enforcement against outsiders — listed equity, commercial real property, financial contracts — and smaller for claims with low title dependence, such as physical commodities and bearer assets.
+
+Because $\omega'(0^+) = +\infty > \Delta$, the optimal non-covered reserve is always interior:
+
+$$\bar{n}(\tau) = \frac{\gamma^2}{4\Delta(\tau)^2},$$
+
+where $\Delta(\tau) = \Delta_0 - \tau$ and $\tau < \Delta_0$. The registration threshold is available in closed form:
+
+$$w^*(\tau) = \left(\frac{\gamma + 2\sqrt{K\Delta(\tau)}}{2\Delta(\tau)}\right)^2.$$
+
+The aggregate covered base for the Pareto distribution is
+
+$$B(\tau) = 3\,[w^*(\tau)]^{-1/2} - \bar{n}(\tau)\,[w^*(\tau)]^{-3/2}.$$
+
+Revenue is $\mathcal{R}(\tau) = \tau\,B(\tau)$. Table S3 reports illustrative values; $\mathcal{R}^*$ denotes maximal revenue.
+
+Table: Table S3. Stylized simulation: reserve, threshold, base, and revenue
+
+| $\tau$ | $\Delta(\tau)$ | $\bar{n}(\tau)$ | $w^*(\tau)$ | $B(\tau)/B(0)$ | $\mathcal{R}(\tau)/\mathcal{R}^*$ |
+|:------|:------|:------|:------|:------|:------|
+| 0.005 | 0.025 | 0.16 | 5.76 | 0.90 | 0.43 |
+| 0.010 | 0.020 | 0.25 | 7.49 | 0.79 | 0.76 |
+| 0.015 | 0.015 | 0.44 | 10.55 | 0.66 | 0.96 |
+| 0.020 | 0.010 | 1.00 | 17.32 | 0.51 | 0.99 |
+| 0.025 | 0.005 | 4.00 | 41.89 | 0.33 | 0.79 |
+
+The revenue curve is single-peaked, with the maximum near $\tau \approx 0.018$ (about three-fifths of the registration premium $\Delta_0$), where the base is 56 percent of its zero-tax level. Below $\tau^{rev}$, the rate effect dominates. Above $\tau^{rev}$, the coverage effect dominates. Where the peak falls between zero and $\Delta_0$ depends on $K$ and $\gamma$: as both go to zero, every owner stays registered until the rate reaches the premium, and the peak approaches $\Delta_0$.
+
+*Institutional quality shift.* A higher $\Delta_0$ — from better courts, stronger registries, or higher holding returns — shifts $\tau^{rev}$ rightward. At $\Delta_0 = 0.042$ revenue peaks near $\tau \approx 0.026$; at $\Delta_0 = 0.06$, near $0.038$. In each case the peak lies at about three-fifths of the premium, where the base is about 56 percent of its zero-tax level. Stronger institutions support higher revenue-maximizing rates, which illustrates Proposition 8.
+
+For listed-equity-like claims with full capitalization, Proposition 7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
 
 # References
 
