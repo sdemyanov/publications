@@ -447,7 +447,11 @@ Table: Table 2. Base and collections at a 2.5 percent rate, by claim class
 
 *Note:* Class values are from Appendix B.2. Collection is 1.84 percent of pre-tax value.
 
-Real property is 60 percent of the base and yields \$0.74 trillion of the \$1.23 trillion. It cannot leave the register, so the exit margin of Section 7.2 concerns only the two equity rows. Real property is measured here net of mortgage debt, which corresponds to the burden on owners under the maintained benchmark (Section 2). The tax itself is collected on the full value of a mortgaged property. With household mortgage debt of \$13.16 trillion (Table B3), collections are about \$0.24 trillion higher, and under the benchmark mortgage lenders bear that part through inflation. For scale, local property taxes, which are also assessed and collected without a return, raised \$627 billion in 2022 (Lincoln Institute of Land Policy n.d.).
+Real property is 60 percent of the base and yields \$0.74 trillion of the \$1.23 trillion. It cannot leave the register, so the exit margin of Section 7.2 concerns only the two equity rows. Real property is measured here net of mortgage debt, which corresponds to the burden on owners under the maintained benchmark (Section 2). The tax itself is collected on the full value of a mortgaged property. With household mortgage debt of \$13.16 trillion (Table B3), collections are about \$0.24 trillion higher, and under the benchmark mortgage lenders bear that part through inflation.
+
+The property tax is an existing tax of this kind. It is assessed without a return from the owner, it attaches to the parcel, and it is enforced by a lien. Local property taxes raised \$627 billion in 2022, at effective rates on a median-value owner-occupied home that range across states from about 0.3 percent to more than 2 percent of value (Lincoln Institute of Land Policy n.d.). It differs from the design studied here in relying on a government appraisal where the design uses Rule 1.
+
+The one-time loss is proportional to covered wealth, not to total wealth. In Table B2, covered claims are 69.7 percent of net worth for the bottom half of households, whose wealth is mostly home equity, and 46.2 percent for the top 1 percent. A 26 percent fall in price is then about 18 percent of net worth for the first group and 12 percent for the second. The gap is overstated, because stock held through funds and retirement accounts bears a tax collected at the issuer and is not counted in Table B2. It shows, even so, that the within-class result of Corollary 2 does not by itself make the burden rise with household wealth.
 
 Three qualifications apply. If part of the 7 percent return is real growth of the cash flow, the rate that enters the formula is the current yield: with a yield of 5 percent, the price falls by 33 percent at a rate of 2.5 percent, and the tax collects 1.67 percent of pre-tax value. The base covers direct household holdings only; it leaves out stock held by foreign investors, who owned about 40 percent of U.S. corporate equity in 2019 (Rosenthal and Burke 2020), and stock held through funds and retirement accounts, all of which bear a tax collected at the issuer. And the calculation is partial equilibrium: over time investment and construction respond, and part of the burden moves from owners to others.
 
@@ -676,7 +680,7 @@ Kumler, T., Verhoogen, E. and Frías, J., 2020. Enlisting employees in improving
 
 Levmore, S., 1982. Self-assessed valuation systems for tort and other law. *Virginia Law Review*, 68(4), pp. 771–861.
 
-Lincoln Institute of Land Policy, n.d. *Significant Features of the Property Tax*: Summary of local property tax revenue by state, 2022. Data table based on the U.S. Census Bureau's Annual Survey of State and Local Government Finances.
+Lincoln Institute of Land Policy, n.d. *Significant Features of the Property Tax*: Summary of local property tax revenue by state, 2022, and State-by-State Property Tax at a Glance. Database maintained with the George Washington Institute of Public Policy; revenue figures from the U.S. Census Bureau's Annual Survey of State and Local Government Finances.
 
 Londoño-Vélez, J. and Ávila-Mahecha, J., 2021. Enforcing wealth taxes in the developing world: Quasi-experimental evidence from Colombia. *American Economic Review: Insights*, 3(2), pp. 131–148.
 
