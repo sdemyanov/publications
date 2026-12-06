@@ -4,9 +4,9 @@
 
 Sergey Demyanov · December 2026
 
-This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for Sections 3 and 6 of the paper. Section S4 compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin.
+This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for Sections 3 and 6 of the paper. Section S4 compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin. Section S6 computes how much of private business value the register captures under open-refusal assessment.
 
-Labels that begin with S (Definitions S0–S16, Propositions S1–S4, Tables S1–S3) are defined here. All other section, definition, proposition, theorem, and corollary numbers refer to the paper.
+Labels that begin with S (Definitions S0–S16, Propositions S1–S4, Tables S1–S7) are defined here. All other section, definition, proposition, theorem, and corollary numbers refer to the paper.
 
 Two terms are longer here than in the paper. The paper's *direct base* (Definition 1) appears here as the "benchmark direct base" or "direct $\tau$-base," and the paper's *attached senior claim* as an "attached senior covered non-nominal claim" (Definition S2). "The benchmark" and "the architecture" both refer to the paper's design.
 
@@ -272,7 +272,141 @@ The revenue curve is single-peaked, with the maximum near $\tau \approx 0.018$ (
 
 For listed-equity-like claims with full capitalization, Proposition 7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
 
+# S6. How Much Private Business Value the Register Captures
+
+Section 7.1 of the paper takes private business at its full value. This section computes how far the values that open-refusal assessment puts on the register can lie from that, for private firms taken together. The result is a band, and the section gives its width. It is an illustration. It combines the calibration of the companion papers with tax data on firm size, and each input is stated so that a reader can change it. The code is posted with this supplement (`code/private_business_band.py`).
+
+## S6.1 What Is Measured
+
+The companion papers do not assume that a private firm has a true value. They work with the *clearing level*: the price per unit that continuous open testing would print. A value on the register can lie on either side of it.
+
+*Below.* An understated value is corrected by an outsider who studies the firm and escrows a bid. If the owner refuses, the register value rises to the bid, and the owner pays the bidder a finder's charge at rate $\rho$ a year on the correction for as long as it lasts. An outsider bids only if the expected charge covers the cost of studying and bidding, $c + \ell$. A gap smaller than
+
+$$\Delta^* = \frac{c + \ell}{\rho\,D_e}$$
+
+therefore survives, where $D_e$ is the number of years the bidder expects to collect the charge (Demyanov 2026a, Proposition 10). The gap is a dollar amount.
+
+*Above.* An overstated value is corrected by the owner, who runs an open offer below the register value; if no one buys, the value falls to the offer price. If the offer costs $\kappa$ per dollar of value, the owner tolerates an excess of up to $\kappa r/\theta$ of value, where $\theta$ is the tax rate and $r$ the discount rate (Demyanov 2026b, Section 7.1, where the bound is stated in logs as $u^* = \ln(1 + \kappa r/\theta)$). An owner who will not offer a block for sale cannot use this remedy and carries the excess.
+
+The band for a firm with clearing level $V$ is therefore $[\,V - \Delta^*,\; V(1 + \kappa r/\theta)\,]$.
+
+## S6.2 The Lower Gap by Firm Size
+
+The companion reports the gap at $\rho = 0.6$ percent a year and $c + \ell \approx \$0.3$ million: 12 to 21 percent of a \$100 million asset, 2 to 4 percent of \$1 billion, and 0.2 to 0.5 percent of \$10 billion. It also reports how long a bidder expects to collect: one to two years on a correction 1 percent of value thick, and three to six years on one 30 percent thick. We interpolate between the midpoints of these two ranges, $D_e(x) = 6.64\,x^{0.323}$ with $x = \Delta^*/V$, and solve for $\Delta^*$ at each firm value $V$. Table S4 gives the result. The interpolation reproduces the three reported ranges. Below about \$7.5 million the whole value is less than the gap. No bid pays, and the firm draws none. The companion says the same of de minimis assets, which sit below the charge's entry threshold (Demyanov 2026b).
+
+Table: Table S4. Lower gap by firm value
+
+| Firm value (\$ million) | Gap (\$ million) | Gap (% of value) |
+|:------------|:------------|:------------|
+| Under 7.5 | whole value | 100 |
+| 10 | 8.1 | 81 |
+| 20 | 9.6 | 48 |
+| 50 | 12.0 | 24 |
+| 100 | 14.2 | 14 |
+| 1,000 | 24.8 | 2.5 |
+| 10,000 | 43.6 | 0.4 |
+
+*Note:* $c + \ell = \$0.3$ million and $\rho = 0.6$ percent a year, as in the companion's calibration.
+
+## S6.3 Firm Size and Value
+
+Firm size comes from the Integrated Business Data of the Internal Revenue Service, which report, for each legal form, the number of returns, business receipts, and net income by size of business receipts (Luttrell, Treubert, and Parisi 2006). The classification by size of receipts is published for tax years 1998 to 2003, and we use the last. Table S5 gives the rows for S corporations and partnerships.
+
+Table: Table S5. S corporations and partnerships by size of business receipts, tax year 2003
+
+| Business receipts | S corp.: returns | S corp.: receipts | S corp.: net income | Partn.: returns | Partn.: receipts | Partn.: net income |
+|:------------------|:----------|:----------|:----------|:----------|:----------|:----------|
+| Under \$25,000 | 829,112 | 3.6 | 10.4 | 1,284,396 | 1.8 | −36.7 |
+| \$25,000–\$100,000 | 561,043 | 33.2 | 3.3 | 397,461 | 10.5 | 1.9 |
+| \$100,000–\$250,000 | 601,851 | 98.3 | 9.2 | 262,423 | 26.2 | 11.6 |
+| \$250,000–\$500,000 | 451,424 | 161.8 | 12.2 | 147,948 | 38.7 | 11.8 |
+| \$500,000–\$1 million | 375,165 | 266.1 | 16.3 | 110,698 | 63.2 | 14.2 |
+| \$1–\$2.5 million | 291,775 | 447.1 | 25.7 | 89,675 | 122.9 | 21.2 |
+| \$2.5–\$5 million | 107,685 | 374.8 | 21.8 | 36,829 | 111.0 | 19.9 |
+| \$5–\$10 million | 60,895 | 417.7 | 17.6 | 20,925 | 126.0 | 25.0 |
+| \$10–\$50 million | 52,898 | 1,097.0 | 45.8 | 19,416 | 352.6 | 58.9 |
+| \$50 million or more | 9,757 | 1,252.7 | 51.4 | 5,603 | 1,692.7 | 173.6 |
+| Total | 3,341,606 | 4,152.4 | 213.7 | 2,375,375 | 2,545.6 | 301.4 |
+
+*Source:* Luttrell, Treubert, and Parisi (2006), Table 1, all industries. Receipts and net income are in billions of dollars. Net income is net income less deficit.
+
+Five steps turn the table into a distribution of firm values.
+
+1. Within a class, receipts follow a power law fitted to the class mean. The top class is capped at \$100 billion of receipts. A firm's net income is its receipts times the ratio of net income to receipts in its class, and a class with negative net income is given zero value.
+2. Value is 8 times annual net income. Eight is the ratio of partnership value in Campbell and Robbins (2023), \$6.5 trillion in 2017, to partnership net income in tax data for the same year, \$810 billion (DeCarlo and Shumofsky 2019).
+3. Dollar amounts are scaled from 2003 to 2022 by the growth of nominal GDP, a factor of 2.25 (Bureau of Economic Analysis n.d.).
+4. Campbell and Robbins treat C corporations with sales above \$50 million as likely public. Private C corporations are therefore given the distribution of S corporations with sales under \$50 million in 2022 dollars.
+5. Legal forms are weighted by their shares of private business value in Campbell and Robbins (2023): partnerships 47.8 percent, S corporations 34.5 percent, private C corporations 14.7 percent, and sole proprietorships 3.0 percent. A sole proprietorship has no share to record (Section 6.2 of the paper) and is left out. Shares below are of the value of the other three forms.
+
+## S6.4 Results
+
+Table S6 gives the lower gap by firm value in the worst case: no firm has a recorded sale, issuance, or pledge, and every owner keeps the register value at the bottom of the band.
+
+Table: Table S6. Lower gap in the worst case, by firm value
+
+| Firm value | Share of value (%) | Gap within group (%) | Contribution to the aggregate gap (points) |
+|:------------------|:------------|:------------|:------------|
+| Under \$7.5 million | 41.1 | 100.0 | 41.1 |
+| \$7.5–\$20 million | 11.3 | 71.9 | 8.1 |
+| \$20–\$63 million | 12.6 | 32.0 | 4.0 |
+| \$63 million–\$1 billion | 18.6 | 9.8 | 1.8 |
+| Over \$1 billion | 16.4 | 0.7 | 0.1 |
+| All registered private firms | 100.0 | 55.2 | 55.2 |
+
+The aggregate lower gap is 55 percent: in the worst case the register carries 45 percent of the value of registered private firms. Three-quarters of the gap comes from firms too small to draw a bid. Each of them is small, but together they hold 41 percent of the value. Among firms that draw a bid the register carries 76 percent of value, and among firms worth more than \$63 million, where the gap is at most 20 percent of value, 94 percent.
+
+The result differs by legal form, because the forms differ in size. In the worst case the register carries 68 percent of the value of partnerships, 30 percent of the value of S corporations, and 4 percent of the value of private C corporations as proxied here, or 22 percent for corporations together. Firms worth more than \$63 million are 0.45 percent of partnerships and 0.12 percent of S corporations, and they hold 59 percent and 17 percent of the value of their forms. Firms that draw a bid are 3.5 percent of partnerships and 1.9 percent of S corporations.
+
+The upper edge is narrow. With $\theta = 0.025$, $\kappa = 0.01$, and $r$ between 0.05 and 0.07, $\kappa r/\theta$ is between 2.0 and 2.8 percent.
+
+Register values for private business therefore sum to between about 45 and 103 percent of their value. Private business equity is \$30.77 trillion in Appendix B of the paper, and the three registered forms hold 97 percent of it. At a rate of 2.5 percent, which collects 1.84 percent of pre-tax value (Section 7.1), collections from private business lie between \$0.25 trillion and \$0.57 trillion a year, with \$0.55 trillion at full value.
+
+The paper's baseline counts one-half of private business equity at full value, which is the share held in corporations, and collects \$0.28 trillion. The worst case here puts 0.43 of private business equity on the register when every firm with more than one owner is registered. The two numbers are close for different reasons. If only corporations were registered, the worst case would put 22 percent of their value on the register, because corporations are smaller than partnerships.
+
+## S6.5 Sensitivity
+
+Table: Table S7. Aggregate lower gap under other assumptions
+
+| Assumption changed | Aggregate lower gap (%) |
+|:------------------------------|:------------|
+| None (baseline) | 55 |
+| Value is 6 times net income | 58 |
+| Value is 14.3 times net income (a 7 percent return) | 49 |
+| Cost of a bid is \$0.1 million | 43 |
+| Finder's charge is 1.2 percent a year | 48 |
+
+The result moves most with the cost of a bid, because that cost decides how small a firm can be and still draw one.
+
+## S6.6 Checks Against Other Data
+
+Three sources that play no part in the calculation give the same order of magnitude.
+
+- In the Distributional Financial Accounts, the wealthiest 0.1 percent of households held 28 percent of equity in noncorporate business in 2024, and the wealthiest 1 percent held 53 percent (Board of Governors of the Federal Reserve System n.d.). In Table S6, firms worth more than \$63 million hold 35 percent of value and firms worth more than \$20 million hold 48 percent.
+- In tax data for 2017, 33,231 partnerships, 0.9 percent of all, had assets of \$100 million or more (DeCarlo and Shumofsky 2019). Here 0.45 percent of partnerships are worth more than \$63 million.
+- In Treasury data for 2010, businesses with more than \$10 million of total income earned 59 percent of the net income of S corporations and 90 percent of the net income of partnerships (Prisinzano et al. 2016, Table 2b). In the 2003 data used here, firms with receipts of \$10 million or more earned 45 percent and 77 percent. The later data are more concentrated in large firms, so Table S6 is likely to overstate the share of small firms and the gap.
+
+## S6.7 Limits
+
+- The size data are for 2003.
+- One ratio of value to net income is applied to every firm, and net income in tax data depends on how owners pay themselves.
+- The worst case has no events. A sale, an issuance, or a pledge puts a value on the register for a firm of any size.
+- The cost of a bid is \$0.3 million for every firm. If it is lower for small firms, the gap is smaller (Table S7).
+- The upper edge assumes that a markdown costs 1 percent of value. For a small firm it costs more, and the edge is wider.
+- The lower gap here is the cost part only. The companion adds an information part, the distance between an outsider's best estimate and the level a test would print, and it is left out.
+
+The band describes how wide the range of register values can be. It does not forecast where in that range values will fall.
+
 # References
+
+Board of Governors of the Federal Reserve System, n.d. Distributional Financial Accounts: share of equity in noncorporate business held by the top 0.1 percent and by the top 1 percent of households by wealth. Retrieved from FRED, Federal Reserve Bank of St. Louis, series WFRBSTP1290 and WFRBST01125.
+
+Bureau of Economic Analysis, n.d. Gross domestic product, annual, current dollars (National Income and Product Accounts, Table 1.1.5). Retrieved from FRED, Federal Reserve Bank of St. Louis, series GDPA.
+
+Campbell, C. and Robbins, J.A., 2023. The value of private business in the United States. Working paper, University of Illinois at Chicago, January 2023.
+
+DeCarlo, R. and Shumofsky, N., 2019. Partnership returns, tax year 2017. *Statistics of Income Bulletin*, Fall 2019. Internal Revenue Service.
+
+Demyanov, S., 2026a. Valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685778.
 
 Demyanov, S., 2026b. Assessment without appraisal: Implementing valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685803.
 
@@ -280,7 +414,11 @@ Fennell, L.A., 2016. Fee simple obsolete. *New York University Law Review*, 91(6
 
 George, H., 1879. *Progress and Poverty*. New York: D. Appleton and Company.
 
+Luttrell, K., Treubert, P. and Parisi, M., 2006. Integrated business data, 2003. *Statistics of Income Bulletin*, Fall 2006. Internal Revenue Service.
+
 Posner, E.A. and Weyl, E.G., 2018. *Radical Markets*. Princeton University Press.
+
+Prisinzano, R., DeBacker, J., Kitchen, J., Knittel, M., Nelson, S. and Pearce, J., 2016. Methodology to identify small businesses. Office of Tax Analysis Technical Paper 4 (Update), U.S. Department of the Treasury, November 2016.
 
 Saez, E. and Zucman, G., 2019. Progressive wealth taxation. *Brookings Papers on Economic Activity*, Fall 2019, pp. 437–511.
 
