@@ -6,7 +6,7 @@ Sergey Demyanov (Independent Researcher, sergey@demyanov.net) · December 2026 �
 
 ## Abstract
 
-Wealth taxes have failed where they relied on taxpayers to report what they own. This paper studies a wealth tax that requires no return: liability is assessed from registries and collected by intermediaries, so the owner's only decision is whether to hold wealth in registered form at all. Owners register claims because registration makes them enforceable, transferable, and pledgeable; a tax on registered claims lowers that private gain. The paper models this participation margin. Registration follows a wealth threshold, the unregistered reserve is bounded, and the registered share converges to one for large claims whose value depends on title. Because owners choose the base, a higher rate shrinks coverage, and the revenue-maximizing rate is interior: in an illustration with a 4.2 percent annual registration premium, revenue peaks at a rate near 2.6 percent. Claim classes that fit the design directly hold 37 to 48 percent of U.S. household net worth.
+Wealth taxes have failed where they relied on taxpayers to report what they own. This paper studies a wealth tax that requires no return: liability is assessed from registries and collected by intermediaries, so the owner's only decision is whether to hold wealth in registered form at all. Owners register claims because registration makes them enforceable, transferable, and pledgeable; a tax on registered claims lowers that private gain. The paper models this participation margin. Registration follows a wealth threshold, the unregistered reserve is bounded, and the registered share converges to one for large claims whose value depends on title. Because owners choose the base, a higher rate shrinks coverage, and the revenue-maximizing rate is interior: in an illustration with a 3 percent annual registration premium, revenue peaks at a rate near 1.8 percent. Claim classes that fit the design directly hold 37 to 48 percent of U.S. household net worth.
 
 **JEL codes:** H21, H24, H26, D82
 
@@ -24,7 +24,7 @@ Owners have a private reason to do so. Registration makes a claim enforceable ag
 
 The paper models that choice. A claim earns an annual return $y$; a share $z$ of its value depends on legally verifiable title; and registration raises the fraction of that share the owner can realize. The registration advantage is the resulting return premium minus the tax rate $\tau$ (Section 3). Section 4 derives three results. Claims whose value depends little on title stay outside the base at any positive rate (Corollary 1). Where the advantage is positive, an owner registers once wealth passes a threshold and keeps only a bounded reserve outside the registry (Proposition 2, Theorem 2), so the registered share of wealth converges to one as claims grow (Theorem 1). And the threshold rises with the tax rate, so the aggregate registered base falls as the rate rises (Propositions 3 and 4). A flat statutory rate then yields an effective rate on wealth that rises toward the statutory rate with claim size (Corollary 2). Because every claim in the base is verified by a third party, the decline in effective rates at the top that evasion produces under self-reporting does not arise on this base.
 
-The government therefore trades rate against coverage. The revenue-maximizing rate is interior (Theorem 3) and satisfies the usual unit-elasticity condition (Proposition 6). The condition is standard; what the model adds is where the elasticity comes from. Slemrod and Kopczuk (2002) show that the elasticity of a tax base is partly chosen by the government, through the definition of the base and its enforcement. Here it is set by the registration premium, the cost of entering a registry, and the owner's motive for keeping a reserve outside it, and better registries and courts raise both the base and the revenue-maximizing rate (Proposition 8). In an illustration with a registration premium of 4.2 percent of claim value per year, revenue peaks at a rate near 2.6 percent, at which more than two-fifths of the base registered at a zero rate has left the registries (Section 7).
+The government therefore trades rate against coverage. The revenue-maximizing rate is interior (Theorem 3) and satisfies the usual unit-elasticity condition (Proposition 6). The condition is standard; what the model adds is where the elasticity comes from. Slemrod and Kopczuk (2002) show that the elasticity of a tax base is partly chosen by the government, through the definition of the base and its enforcement. Here it is set by the registration premium, the cost of entering a registry, and the owner's motive for keeping a reserve outside it, and better registries and courts raise both the base and the revenue-maximizing rate (Proposition 8). In a stylized simulation with a registration premium of 3 percent of claim value per year, revenue peaks at a rate near 1.8 percent, at which more than two-fifths of the base registered at a zero rate has left the registries (Section 7.4). For listed stock and recorded real property, where the owner has no unregistered form to move to, the tax is instead capitalized into prices: at a rate of 2.5 percent, prices fall by about a quarter and the tax collects about 1.8 percent of pre-tax value a year (Section 7.1).
 
 Section 6 constructs the collection side. Equity is taxed at the issuer on its market or assessed value. Other registered claims need a value that a third party can verify. The paper uses the open-refusal rule of Demyanov (2026a, 2026b): an owner can raise an assessed value by declaring it, but can lower it only by offering the asset to the market and finding no buyer. Liability attaches to the recorded holder, so assessment does not require reconstructing who ultimately owns each entity (Corollary 4). The tax is levied claim by claim and is not a tax on consolidated net worth; a Supplementary Appendix sets out what that choice costs in neutrality across legal forms.
 
@@ -40,7 +40,7 @@ Finally, the valuation of claims that rarely trade places the paper in the tradi
 
 *Scope.* The paper does not construct a general equilibrium model; the rate-versus-coverage trade-off is a partial-equilibrium characterization. It does not study a full anti-avoidance equilibrium over all financial-engineering margins, and it does not solve a welfare problem or determine the optimal rate. Fixed nominal claims — bank deposits, bonds, and other claims denominated in fixed dollar amounts — are outside the tax base; Section 2 explains how the paper treats them.
 
-The remainder of the paper proceeds as follows. Section 2 defines the tax object. Section 3 derives the registration advantage and the set of claims for which it is positive. Section 4 derives the registration threshold, the bounded reserve, and the aggregate base. Section 5 characterizes the revenue-maximizing rate. Section 6 constructs assessment and collection without filing. Section 7 illustrates the trade-off numerically. Section 8 compares the design with existing approaches and states its empirical predictions. Section 9 concludes. Appendix A contains the proofs omitted from the text, and Appendix B reports the household accounting exercise. A Supplementary Appendix, available at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>, collects the implementation conventions and the analysis of the claim-by-claim design across legal layers; labels that begin with S refer to it.
+The remainder of the paper proceeds as follows. Section 2 defines the tax object. Section 3 derives the registration advantage and the set of claims for which it is positive. Section 4 derives the registration threshold, the bounded reserve, and the aggregate base. Section 5 characterizes the revenue-maximizing rate. Section 6 constructs assessment and collection without filing. Section 7 gives two numerical illustrations. Section 8 compares the design with existing approaches and states its empirical predictions. Section 9 concludes. Appendix A contains the proofs omitted from the text, and Appendix B reports the household accounting exercise. A Supplementary Appendix, available at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>, collects the implementation conventions and the analysis of the claim-by-claim design across legal layers; labels that begin with S refer to it.
 
 # 2. The Tax Object
 
@@ -405,13 +405,54 @@ The design thus distinguishes two parties. The liable record holder is the perso
 
 The design taxes each covered claim at $\tau$, whoever holds it. Equity in an entity is a claim on the entity's residual value. A separately titled asset inside the entity is a distinct covered claim: it carries its own registered right to sell, pledge, or enforce priority over that asset. When both exist, both bear $\tau$, because the tax falls on covered claims one by one and not on consolidated net worth (Proposition S1). Two results limit the cost of this choice. For titled assets with competitive rental or licensing markets, owning and renting are taxed alike: the tax on the title is borne in equilibrium whether the user owns the asset or rents it (Proposition S3). For passive financial holdings, pure holding conduits are disregarded, which removes duplicate layers. Liability is unchanged by any rearrangement that leaves the vector of covered claim values unchanged; this is restricted neutrality, P6 (Proposition S4). Section S2 of the Supplementary Appendix states these results, their proofs, and the cases in which a layered burden remains.
 
-# 7. Illustrative Simulation
+# 7. Illustrations
 
-This section provides a numerical illustration of the rate-versus-coverage trade-off and the revenue curve. The example is illustrative, not an empirical calibration.
+This section gives two illustrations. The first follows the tax through asset prices, for claims whose owner has no non-covered form to move to. The second is a stylized simulation of the participation margin of Sections 3–5. Neither is an estimate; the sources of the numbers are stated as they enter.
 
-**Setup.** Suppose the economy has a unit mass of agents with allocable wealth drawn from a Pareto distribution with tail parameter $\alpha_w = 1.5$ and minimum wealth $w_{\min} = 1$. All claims have identical title dependence and institutional quality, so the environment collapses to a single-parameter registration advantage: $\Delta(\tau) = \Delta_0 - \tau$, with $\Delta_0 = y \cdot z\,(\Gamma_R(q) - \Gamma_N(q)) = 0.042$, a registration premium of 4.2 percentage points of annual real return. The premium is the product of two numbers. The first is the real pre-tax holding return, $y = 0.07$. Across 16 advanced economies from 1870 to 2015, real total returns on equity and on housing both averaged about 7 percent a year (Jordà et al. 2019), and these are the two classes that make up the baseline covered base in Appendix B. The second is the fraction of that return that registration secures, $z\,(\Gamma_R - \Gamma_N) = 0.6$. This fraction is an assumption, not an estimate; measuring it is the empirical task described in Section 8.4. The fixed cost of registration is $K = 0.1$, and the reserve-opacity term is $\omega(n) = \gamma \sqrt{n}$ with $\gamma = 0.02$.
+## 7.1 Prices and Collections at Different Rates
 
-A fraction of 0.6 requires that registration secures 60 percent more of a claim's value through dividend rights, transfer value, collateral eligibility, and recovery priority. For claims where a substantial share of value depends on enforcement against outsiders — listed equity, commercial real property, financial contracts — this is plausible. For claims with low title dependence — physical commodities, bearer assets — the premium would be smaller.
+For listed stock, which is taxed at the issuer, and for recorded U.S. real property, the owner has no non-covered form of the same asset. A share exists only in the issuer's register, and an unrecorded deed loses to any later purchaser or creditor. An owner can leave such an asset only by selling it, and the buyer then holds a claim that carries the tax. What adjusts is the price. By Proposition 7, a claim with constant real cash flow is worth $V(\tau) = V(0)\,y/(y+\tau)$, and the tax collects $\tau V(\tau) = V(0)\,\tau y/(y+\tau)$ a year.
+
+Three numbers enter Table 1. The real return is $y = 0.07$: across 16 advanced economies from 1870 to 2015, real total returns on equity and on housing both averaged about 7 percent a year (Jordà et al. 2019). The base is the baseline covered base of Appendix B, \$66.58 trillion in the 2022 Survey of Consumer Finances. Gross domestic product in 2022 was \$25.74 trillion (Bureau of Economic Analysis 2023).
+
+That a tax on asset value is capitalized into the price is documented for the property tax. Oates (1969) estimated capitalization of about two-thirds; Palmon and Smith (1998), using differences in tax rates among districts with the same public services, cannot reject full capitalization. For listed equity the formula applies the same present-value arithmetic and is not an estimate.
+
+Table: Table 1. Prices and collections at different statutory rates
+
+| Rate $\tau$ (%) | Price change (%) | Collection (% of pre-tax value) | Collection (\$ trillion per year) | Collection (% of GDP) |
+|:------|:------|:------|:------|:------|
+| 0.5 | −6.7 | 0.47 | 0.31 | 1.2 |
+| 1.0 | −12.5 | 0.88 | 0.58 | 2.3 |
+| 1.5 | −17.6 | 1.24 | 0.82 | 3.2 |
+| 2.0 | −22.2 | 1.56 | 1.04 | 4.0 |
+| 2.5 | −26.3 | 1.84 | 1.23 | 4.8 |
+| 3.0 | −30.0 | 2.10 | 1.40 | 5.4 |
+
+*Note:* Price change is $-\tau/(y+\tau)$ and collection is $\tau y/(y+\tau)$, with $y = 0.07$. Dollar amounts apply the collection rate to \$66.58 trillion.
+
+The row at 2.5 percent corresponds to the maintained benchmark of Section 2 with inflation at 2.5 percent. At that rate prices fall by 26 percent, and the tax collects 1.84 percent of pre-tax value, about \$1.2 trillion a year or 4.8 percent of GDP. Collections rise with the rate throughout, more slowly as the rate rises, and are bounded by the return itself. Capitalization alone produces no interior revenue peak. The price change is a one-time loss to those who own the assets when the tax is introduced, about \$17.5 trillion on this base at 2.5 percent; later buyers earn the same after-tax return as before.
+
+Three qualifications apply. First, if part of the 7 percent return is real growth of the cash flow, the rate that enters the formula is the current yield. With a yield of 5 percent, the price falls by 33 percent at a rate of 2.5 percent, and the tax collects 1.67 percent of pre-tax value. Second, the base covers direct household holdings only. It leaves out stock held by foreign investors, who owned about 40 percent of U.S. corporate equity in 2019 (Rosenthal and Burke 2020), and stock held through funds and retirement accounts; a tax collected at the issuer falls on all of these. Third, the calculation is partial equilibrium. Over time investment and construction respond, and part of the burden moves from owners to others.
+
+## 7.2 Where Collections Stop Rising: Issuer Exit
+
+Real property cannot leave the register. An issuer can: it can move its registration and listing to another country. It gains by doing so once the tax exceeds what registration in the country adds to its value. Suppose registration raises the value of a firm by a proportion $p$. The firm stays if $(1+p)\,y/(y+\tau) > 1$, that is, if $\tau < p\,y$. This is the participation margin of Sections 3–5 at the level of the issuer, with $p\,y$ as the registration premium.
+
+Two measures bear on $p$. Among foreign firms, those listed in the United States at the end of 1997 had a Tobin's q 16.5 percent above that of firms from the same country that were not, and 37 percent above for those listed on a U.S. exchange (Doidge, Karolyi, and Stulz 2004). At $y = 0.07$ these premia correspond to rates of 1.2 and 2.6 percent a year. Among investors, portfolio shares imply behavior as if domestic equity returned several hundred basis points a year more than foreign equity (French and Poterba 1991). Both measures come from foreign firms that chose to list in the United States and from investor portfolios, not from U.S. firms deciding whether to leave, for which exit is probably more costly. With that caveat, they place the registration premium for issuers between about 1 and 3 percent of value a year. A rate of 2.5 percent lies inside this range, near its upper end.
+
+## 7.3 If the Tax Replaces the Corporate Income Tax
+
+Section 7.2 adds the tax to existing taxes. An issuer's incentive to leave depends on the change in its total burden. Suppose the tax replaced the corporate income tax, levied at 21 percent (26 U.S.C. §11(b)). Let a firm earn pre-tax profit $\Pi$ a year, all of which accrues to shareholders, and let the required return stay at $y$. The firm is worth $(1 - 0.21)\,\Pi/y$ under the profit tax and $\Pi/(y+\tau)$ under the value tax.
+
+Three implications follow. A value tax at rate $\tau$ takes the share $\tau/(y+\tau)$ of pre-tax profit: 26 percent at $\tau = 0.025$ and $y = 0.07$. The price of such a firm falls by about 7 percent, not 26. And the rate that leaves the price unchanged is $0.21\,y/0.79$, or 1.9 percent. For a firm with average profitability the replacement is therefore close to neutral, and the incentive to move is correspondingly small.
+
+The replacement is not neutral across firms. A tax on value is lighter than a tax on profit for a firm whose profit is high relative to its value, and heavier for a firm with a high valuation and little or no current profit. The incentive to leave is concentrated among the second group. For scale, corporate income tax receipts were \$425 billion in fiscal year 2022 (Congressional Budget Office 2023); collections in Table 1 at 2.5 percent, which include real property, are \$1.2 trillion. The paper takes no position on whether such a replacement is desirable.
+
+## 7.4 The Participation Margin: A Stylized Simulation
+
+Sections 7.1–7.3 concern claims that cannot change form. The model of Sections 3–5 concerns the margin where form is a choice: the wealth level at which a household begins to hold income-yielding registered assets instead of cash, durables, and similar stores of value; the decision of a private business to keep a formal cap table; and the issuer's choice of where to register. The simulation below illustrates the shape of that margin. Its parameters are not estimated, and its numbers should not be combined with those of Table 1.
+
+**Setup.** Suppose the economy has a unit mass of agents with allocable wealth drawn from a Pareto distribution with tail parameter $\alpha_w = 1.5$ and minimum wealth $w_{\min} = 1$. All claims have identical title dependence and institutional quality, so the environment collapses to a single-parameter registration advantage: $\Delta(\tau) = \Delta_0 - \tau$, with $\Delta_0 = y \cdot z\,(\Gamma_R(q) - \Gamma_N(q)) = 0.03$, a registration premium of 3 percentage points of annual real return. With $y = 0.07$ this corresponds to a fraction $z\,(\Gamma_R - \Gamma_N)$ of 0.43, and it lies at the upper end of the range that Section 7.2 infers for issuers. The fixed cost of registration is $K = 0.1$, and the reserve-opacity term is $\omega(n) = \gamma \sqrt{n}$ with $\gamma = 0.02$; both are assumptions. The premium is larger for claims where much of the value depends on enforcement against outsiders — listed equity, commercial real property, financial contracts — and smaller for claims with low title dependence, such as physical commodities and bearer assets.
 
 Because $\omega'(0^+) = +\infty > \Delta$, the optimal non-covered reserve is always interior:
 
@@ -425,21 +466,21 @@ The aggregate covered base for the Pareto distribution is
 
 $$B(\tau) = 3\,[w^*(\tau)]^{-1/2} - \bar{n}(\tau)\,[w^*(\tau)]^{-3/2}.$$
 
-Revenue is $\mathcal{R}(\tau) = \tau\,B(\tau)$. Table 1 reports illustrative values; $\mathcal{R}^*$ denotes maximal revenue.
+Revenue is $\mathcal{R}(\tau) = \tau\,B(\tau)$. Table 2 reports illustrative values; $\mathcal{R}^*$ denotes maximal revenue.
 
-Table: Table 1. Illustrative values of the reserve, threshold, base, and revenue
+Table: Table 2. Stylized simulation: reserve, threshold, base, and revenue
 
 | $\tau$ | $\Delta(\tau)$ | $\bar{n}(\tau)$ | $w^*(\tau)$ | $B(\tau)/B(0)$ | $\mathcal{R}(\tau)/\mathcal{R}^*$ |
 |:------|:------|:------|:------|:------|:------|
-| 0.007 | 0.035 | 0.08 | 3.90 | 0.90 | 0.43 |
-| 0.014 | 0.028 | 0.13 | 5.05 | 0.79 | 0.75 |
-| 0.021 | 0.021 | 0.23 | 7.07 | 0.67 | 0.95 |
-| 0.028 | 0.014 | 0.51 | 11.47 | 0.52 | 0.99 |
-| 0.035 | 0.007 | 2.04 | 27.13 | 0.34 | 0.80 |
+| 0.005 | 0.025 | 0.16 | 5.76 | 0.90 | 0.43 |
+| 0.010 | 0.020 | 0.25 | 7.49 | 0.79 | 0.76 |
+| 0.015 | 0.015 | 0.44 | 10.55 | 0.66 | 0.96 |
+| 0.020 | 0.010 | 1.00 | 17.32 | 0.51 | 0.99 |
+| 0.025 | 0.005 | 4.00 | 41.89 | 0.33 | 0.79 |
 
-The revenue curve is single-peaked, with the maximum near $\tau \approx 0.026$ (about three-fifths of the registration premium $\Delta_0$), where the base is 56 percent of its zero-tax level. Below $\tau^{rev}$, the rate effect dominates. Above $\tau^{rev}$, the coverage effect dominates.
+The revenue curve is single-peaked, with the maximum near $\tau \approx 0.018$ (about three-fifths of the registration premium $\Delta_0$), where the base is 56 percent of its zero-tax level. Below $\tau^{rev}$, the rate effect dominates. Above $\tau^{rev}$, the coverage effect dominates. Where the peak falls between zero and $\Delta_0$ depends on $K$ and $\gamma$: as both go to zero, every owner stays registered until the rate reaches the premium, and the peak approaches $\Delta_0$.
 
-*Institutional quality shift.* A higher $\Delta_0$ — from better courts, stronger registries, or higher holding returns — shifts $\tau^{rev}$ rightward. At $\Delta_0 = 0.06$ revenue peaks near $\tau \approx 0.038$; at $\Delta_0 = 0.03$, which corresponds to a real return of 5 percent, it peaks near $0.018$. In each case the peak lies at about three-fifths of the premium, where the base is about 56 percent of its zero-tax level. Stronger institutions support higher revenue-maximizing rates, which illustrates Proposition 8.
+*Institutional quality shift.* A higher $\Delta_0$ — from better courts, stronger registries, or higher holding returns — shifts $\tau^{rev}$ rightward. At $\Delta_0 = 0.042$ revenue peaks near $\tau \approx 0.026$; at $\Delta_0 = 0.06$, near $0.038$. In each case the peak lies at about three-fifths of the premium, where the base is about 56 percent of its zero-tax level. Stronger institutions support higher revenue-maximizing rates, which illustrates Proposition 8.
 
 For listed-equity-like claims with full capitalization, Proposition 7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
 
@@ -469,9 +510,9 @@ The paper generates five empirical predictions.
 
 ## 8.4 The Registration Premium and Measured Elasticities
 
-The quantitative content of the model rests on one object that the paper does not estimate: the registration premium $y \cdot z\,(\Gamma_R - \Gamma_N)$, in annual return terms, by claim class. Section 7 assumes 4.2 percent: a measured real return of 7 percent times an assumed fraction of 0.6. Whether the premium exceeds the rates at which wealth taxes are levied or proposed, and for which assets, is the first empirical question the model raises.
+The quantitative content of the model rests on one object that the paper does not estimate: the registration premium $y \cdot z\,(\Gamma_R - \Gamma_N)$, in annual return terms, by claim class. The simulation of Section 7.4 uses 3 percent, at the upper end of the range of about 1 to 3 percent a year that Section 7.2 infers for issuers from listing premia. Whether the premium exceeds the rates at which wealth taxes are levied or proposed, and for which assets, is the first empirical question the model raises.
 
-Existing estimates of how taxable wealth responds to the tax rate bear on it indirectly. Reviewing them, Advani and Tarrant (2021) find that estimated elasticities differ by a factor of 800 across studies and attribute the differences to tax design, context, and method; they conclude that a well-designed wealth tax levied at 1 percent would reduce the base by 7 to 17 percent. In Swiss cantons, where financial wealth is not third-party reported, a one-percentage-point cut in the wealth tax rate raises reported taxable wealth by at least 43 percent after six years (Brülhart et al. 2022). Responses identified from bunching at exemption thresholds are far smaller (Seim 2017; Londoño-Vélez and Ávila-Mahecha 2021), and Jakobsen et al. (2020) find sizable long-run responses at the top of the Danish distribution. For scale, in the illustration of Section 7 a 1 percent rate lowers the covered base by about 15 percent relative to a zero rate, which lies within the range of 7 to 17 percent given by Advani and Tarrant (2021). The comparison is loose: the return is taken from long-run data, but the fraction and the cost parameters are assumptions. These estimates come from taxes that rely on taxpayer reports for at least part of the base, so they combine the participation margin studied here with the misreporting margin that the design removes. Separating the two, by comparing responses across asset classes that differ in title dependence (Prediction 5), would measure the premium.
+Existing estimates of how taxable wealth responds to the tax rate bear on it indirectly. Reviewing them, Advani and Tarrant (2021) find that estimated elasticities differ by a factor of 800 across studies and attribute the differences to tax design, context, and method; they conclude that a well-designed wealth tax levied at 1 percent would reduce the base by 7 to 17 percent. In Swiss cantons, where financial wealth is not third-party reported, a one-percentage-point cut in the wealth tax rate raises reported taxable wealth by at least 43 percent after six years (Brülhart et al. 2022). Responses identified from bunching at exemption thresholds are far smaller (Seim 2017; Londoño-Vélez and Ávila-Mahecha 2021), and Jakobsen et al. (2020) find sizable long-run responses at the top of the Danish distribution. For scale, in the simulation of Section 7.4 a 1 percent rate lowers the covered base by 21 percent relative to a zero rate, above the range of 7 to 17 percent given by Advani and Tarrant (2021). The comparison is loose, because the cost parameters of the simulation are assumptions. These estimates come from taxes that rely on taxpayer reports for at least part of the base, so they combine the participation margin studied here with the misreporting margin that the design removes. Separating the two, by comparing responses across asset classes that differ in title dependence (Prediction 5), would measure the premium.
 
 # 9. Conclusion
 
@@ -616,7 +657,9 @@ Besley, T. and Persson, T., 2011. *Pillars of Prosperity: The Political Economic
 
 Brülhart, M., Gruber, J., Krapf, M. and Schmidheiny, K., 2022. Behavioral responses to wealth taxes: Evidence from Switzerland. *American Economic Journal: Economic Policy*, 14(4), pp. 111–150.
 
-de Soto, H., 2000. *The Mystery of Capital*. Basic Books.
+Bureau of Economic Analysis, 2023. Updated summary of NIPA methodologies. *Survey of Current Business*, December 2023.
+
+Congressional Budget Office, 2023. *Revenues in Fiscal Year 2022: An Infographic*. Washington, DC: Congressional Budget Office.
 
 Demsetz, H., 1967. Toward a theory of property rights. *American Economic Review*, 57(2), pp. 347–359.
 
@@ -624,7 +667,11 @@ Demyanov, S., 2026a. Valuation by open refusal. Working paper. Available at SSRN
 
 Demyanov, S., 2026b. Assessment without appraisal: Implementing valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685803.
 
+Doidge, C., Karolyi, G.A. and Stulz, R.M., 2004. Why are foreign firms listed in the U.S. worth more? *Journal of Financial Economics*, 71(2), pp. 205–238.
+
 Fennell, L.A., 2016. Fee simple obsolete. *New York University Law Review*, 91(6), pp. 1457–1516.
+
+French, K.R. and Poterba, J.M., 1991. Investor diversification and international equity markets. *American Economic Review*, 81(2), pp. 222–226.
 
 Gordon, R.H. and Slemrod, J., 1988. Do we collect any revenue from taxing capital income? In *Tax Policy and the Economy*, Vol. 2, pp. 89–130.
 
@@ -654,9 +701,15 @@ Mas-Montserrat, M., Durán-Cabré, J.M. and Esteller-Moré, A., 2025. Avoidance 
 
 Naritomi, J., 2019. Consumers as tax auditors. *American Economic Review*, 109(9), pp. 3031–3072.
 
+Oates, W.E., 1969. The effects of property taxes and local public spending on property values: An empirical study of tax capitalization and the Tiebout hypothesis. *Journal of Political Economy*, 77(6), pp. 957–971.
+
+Palmon, O. and Smith, B.A., 1998. New evidence on property tax capitalization. *Journal of Political Economy*, 106(5), pp. 1099–1128.
+
 Pomeranz, D., 2015. No taxation without information: Deterrence and self-enforcement in the value added tax. *American Economic Review*, 105(8), pp. 2539–2569.
 
 Posner, E.A. and Weyl, E.G., 2018. *Radical Markets*. Princeton University Press.
+
+Rosenthal, S.M. and Burke, T., 2020. Who's left to tax? US taxation of corporations and their shareholders. Working paper, Urban-Brookings Tax Policy Center, October 2020.
 
 Saez, E. and Seim, D., 2025. Wealth tax enforcement in Sweden: Filing requirements and pre-populated returns. *Journal of Public Economics*, 249: 105440.
 
@@ -670,13 +723,15 @@ Scott, J.C., 1998. *Seeing Like a State*. Yale University Press.
 
 Seim, D., 2017. Behavioral responses to wealth taxes: Evidence from Sweden. *American Economic Journal: Economic Policy*, 9(4), pp. 395–421.
 
+Slemrod, J. and Kopczuk, W., 2002. The optimal elasticity of taxable income. *Journal of Public Economics*, 84(1), pp. 91–112.
+
 Slemrod, J., 2019. Tax compliance and enforcement. *Journal of Economic Literature*, 57(4), pp. 904–954.
 
-Slemrod, J. and Kopczuk, W., 2002. The optimal elasticity of taxable income. *Journal of Public Economics*, 84(1), pp. 91–112.
+de Soto, H., 2000. *The Mystery of Capital*. Basic Books.
 
 Straub, L. and Werning, I., 2020. Positive long-run capital taxation: Chamley-Judd revisited. *American Economic Review*, 110(1), pp. 86–119.
 
-**Legal authorities.** Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting.
+**Legal authorities.** Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting; Internal Revenue Code, 26 U.S.C. §11(b), on the corporate income tax rate.
 
 [^1]: For commercial real property, the title-independent share should not be read as "rent collected regardless of title" in a literal sense. Rather, it is the expected value that can be sustained through possession, repeated interaction, or other non-registry mechanisms. For highly title-dependent property claims, this share may be small, because lease enforcement, eviction, refinancing, and resale depend heavily on legally verifiable ownership.
 
