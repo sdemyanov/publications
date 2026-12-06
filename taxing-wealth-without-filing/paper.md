@@ -446,16 +446,16 @@ Table: Table 3. Base and collections at a 2.5 percent rate, by claim class
 |:------------------------------|:------------|:------------|:------------|
 | Real property, net of mortgage debt | 40.16 | 60 | 0.74 |
 | Directly held listed stock | 11.04 | 17 | 0.20 |
-| Private business, incorporated share (one-half) | 15.38 | 23 | 0.28 |
+| Private business (one-half of equity) | 15.38 | 23 | 0.28 |
 | Total | 66.58 | 100 | 1.23 |
 
 *Note:* Class values are from Appendix B.2. Collection is 1.84 percent of pre-tax value.
 
 Real property is 60 percent of the base and yields \$0.74 trillion of the \$1.23 trillion. It cannot leave the register, so the exit margin of Section 7.2 concerns only the two equity rows. Real property is measured here net of mortgage debt, which corresponds to the burden on owners under the maintained benchmark (Section 2). The tax itself is collected on the full value of a mortgaged property. With household mortgage debt of \$13.16 trillion (Table B3), collections are about \$0.24 trillion higher, and under the benchmark mortgage lenders bear that part through inflation.
 
-The private business row takes those firms at full value, which open-refusal assessment does not guarantee. A value on the register can sit below the level that outside bids would enforce, by up to what it costs an outsider to study the firm and bid, and above it, by up to what it costs the owner to mark the value down (Demyanov 2026a, 2026b). The first gap is a dollar amount, so it is small for a large firm and large for a small one: in the companion's calibration, 12 to 21 percent of value for a firm worth \$100 million and 2 to 4 percent for a firm worth \$1 billion, and, extended downward, the whole value of a firm worth less than about \$8 million, which draws no bid. Supplementary Appendix S6 applies these gaps to the size distribution of S corporations and partnerships in tax data. Firms too small to draw a bid hold about 41 percent of the value of private corporations and partnerships. In the worst case, in which no firm has a recorded sale or issuance and every owner keeps the value at the bottom of its band, the register carries about 45 percent of that value: 76 percent for firms that draw a bid, and 94 percent for firms worth more than about \$60 million.
+The private business row takes those firms at full value, which open-refusal assessment does not guarantee. A value on the register can sit below the level that outside bids would enforce, by up to what it costs an outsider to study the firm and bid, and above it, by up to what it costs the owner to mark the value down (Demyanov 2026a, 2026b). The first gap is a dollar amount, so it is small for a large firm and large for a small one: in the companion's calibration, 12 to 21 percent of value for a firm worth \$100 million and 2 to 4 percent for a firm worth \$1 billion, and, extended downward, the whole value of a firm worth less than about \$8 million, which draws no bid. Supplementary Appendix S6 applies these gaps to the size distribution of S corporations and partnerships in tax data. Firms too small to draw a bid hold about 33 percent of the value of private corporations and partnerships. In the worst case, in which no firm has a recorded sale or issuance and every owner keeps the value at the bottom of its band, the register carries about 53 percent of that value: 79 percent for firms that draw a bid, and 95 percent for firms worth more than about \$60 million.
 
-The second gap is about 3 percent, because an owner knows when value has fallen and pays tax on the excess until he corrects it. Register values for private business therefore sum to between about 45 and 103 percent of their value. With partnerships on the register as well as corporations (Section 6.2), collections from private business at 2.5 percent lie between about \$0.25 trillion and \$0.57 trillion a year, and the baseline of \$0.28 trillion is near the lower end. The bounds rest on size data for 2003, a single ratio of value to profit, and the companion's calibration. They give the width of the band and do not forecast where in it values will fall.
+The second gap is about 3 percent, because an owner knows when value has fallen and pays tax on the excess until he corrects it. Register values for private business therefore sum to between about 53 and 103 percent of their value. With partnerships on the register as well as corporations (Section 6.2), collections from private business at 2.5 percent lie between about \$0.28 trillion and \$0.54 trillion a year. The baseline of \$0.28 trillion, which counts one-half of private business equity, is the lower end of that range (Appendix B.1). The bounds rest on size data for 2003, a single ratio of value to profit, and the companion's calibration. They give the width of the band and do not forecast where in it values will fall.
 
 The property tax is an existing tax of this kind. It is assessed without a return from the owner, it attaches to the parcel, and it is enforced by a lien. Local property taxes raised \$627 billion in 2022, at effective rates on a median-value owner-occupied home that range across states from about 0.3 percent to more than 2 percent of value (Lincoln Institute of Land Policy n.d.). It differs from the design studied here in relying on a government appraisal where the design uses open-refusal assessment (Section 6.3).
 
@@ -565,10 +565,12 @@ Three scenarios:
 | Scenario | Formula | Interpretation |
 |:------------|:----------------------|:--------------------------------------|
 | Lower bound | RE + EQ | Cleanest claim classes only |
-| Baseline | RE + EQ + 0.5 × BUS | Adds incorporated private business, taken as one-half of private business equity |
+| Baseline | RE + EQ + 0.5 × BUS | Adds one-half of private business equity |
 | Sensitivity | Baseline + FUND | Adds pooled investment funds |
 
-The factor 0.5 stands for the share of private business equity held in corporations. A corporation keeps a share register and so fits the design directly; sole proprietorships and partnerships are left out, and with them limited liability companies, most of which are taxed as partnerships. Partnerships enter the base once their interests are recorded (Section 6.2); the baseline does not count them, so it understates the base on this count. Campbell and Robbins (2023) estimate private business wealth of \$13.6 trillion in 2017, of which \$4.7 trillion is in S corporations and \$2.0 trillion in private C corporations, or 49 percent. The share is not computed from the SCF itself, so the factor is an approximation.
+The factor 0.5 is not the share of a legal form. It is the share of private business value that the register carries in the worst case of Supplementary Appendix S6, in which corporations and partnerships are registered (Section 6.2), no firm has a recorded sale or issuance, and every owner keeps the value at the bottom of the assessment band. That share is 0.49, and between 0.47 and 0.51 as the assumed share of sole proprietorships varies. Corporations alone hold less. In the SCF, S corporations are worth \$5.3 trillion and private C corporations \$3.0 trillion in 2017, and noncorporate business \$20.2 trillion in 2018, so corporations hold about 29 percent (Campbell and Robbins 2022, Section 5). Counting only corporations would give a baseline of \$60.2 trillion, or 43.2 percent of net worth. A higher corporate share, 49 percent, follows from Campbell and Robbins (2023), who put private business wealth at \$13.6 trillion in 2017, with \$4.7 trillion in S corporations and \$2.0 trillion in private C corporations. That estimate covers operating businesses and leaves out the real estate and financial assets that noncorporate businesses hold. BUS includes them.
+
+The SCF total is close to an independent estimate on the same concept. Campbell and Robbins (2022) value noncorporate business, including its real estate, financial assets, and debt, at \$21.9 trillion in 2018, against \$20.2 trillion in the SCF. Whether the SCF overstates private business is disputed. Bhandari et al. (2020) find that it reports more business income than tax data do. Bricker, Moore, and Volz (2025) find that the two do not differ significantly when the tax measure covers the same kinds of income.
 
 The real-estate block nets residential mortgage debt for conservatism. This is stricter than the paper's Definition 1, under which fixed nominal claims are outside the direct base and do not reduce it for non-equity claims. The appendix should therefore be read as a lower-bound approximation to the direct base under the integrated-parcel convention. Under the site-right convention, the real-estate block overstates the direct real-property base because it includes improvement value; the figures should then be read as an upper bound for the real-property leg.
 
@@ -650,11 +652,17 @@ Besley, T. and Persson, T., 2009. The origins of state capacity: Property rights
 
 Besley, T. and Persson, T., 2011. *Pillars of Prosperity: The Political Economics of Development Clusters*. Princeton University Press.
 
+Bhandari, A., Birinci, S., McGrattan, E.R. and See, K., 2020. What do survey data tell us about US businesses? *American Economic Review: Insights*, 2(4), pp. 443–458.
+
+Bricker, J., Moore, K.B. and Volz, A.H., 2025. Rates of return on private and public businesses. Finance and Economics Discussion Series 2025-107. Washington: Board of Governors of the Federal Reserve System.
+
 Brülhart, M., Gruber, J., Krapf, M. and Schmidheiny, K., 2022. Behavioral responses to wealth taxes: Evidence from Switzerland. *American Economic Journal: Economic Policy*, 14(4), pp. 111–150.
 
 Bureau of Economic Analysis, 2023. Updated summary of NIPA methodologies. *Survey of Current Business*, December 2023.
 
-Campbell, C. and Robbins, J.A., 2023. The value of private business in the United States. Working paper, University of Illinois at Chicago, January 2023.
+Campbell, C. and Robbins, J.A., 2022. The value of private business in the United States. Working paper, University of Illinois at Chicago, draft of August 31, 2022.
+
+Campbell, C. and Robbins, J.A., 2023. The value of private business in the United States. Working paper, University of Illinois at Chicago, January 2023. A revised version appeared in the *Journal of Public Economics*, 249, 2025.
 
 Congressional Budget Office, 2023. *Revenues in Fiscal Year 2022: An Infographic*. Washington, DC: Congressional Budget Office.
 

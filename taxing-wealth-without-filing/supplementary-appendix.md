@@ -335,8 +335,8 @@ Five steps turn the table into a distribution of firm values.
 1. Within a class, receipts follow a power law fitted to the class mean. The top class is capped at \$100 billion of receipts. A firm's net income is its receipts times the ratio of net income to receipts in its class, and a class with negative net income is given zero value.
 2. Value is 8 times annual net income. Eight is the ratio of partnership value in Campbell and Robbins (2023), \$6.5 trillion in 2017, to partnership net income in tax data for the same year, \$810 billion (DeCarlo and Shumofsky 2019).
 3. Dollar amounts are scaled from 2003 to 2022 by the growth of nominal GDP, a factor of 2.25 (Bureau of Economic Analysis n.d.).
-4. Campbell and Robbins treat C corporations with sales above \$50 million as likely public. Private C corporations are therefore given the distribution of S corporations with sales under \$50 million in 2022 dollars.
-5. Legal forms are weighted by their shares of private business value in Campbell and Robbins (2023): partnerships 47.8 percent, S corporations 34.5 percent, private C corporations 14.7 percent, and sole proprietorships 3.0 percent. A sole proprietorship has no share to record (Section 6.2 of the paper) and is left out. Shares below are of the value of the other three forms.
+4. Campbell and Robbins (2022) treat C corporations with sales above \$50 million as likely public. Private C corporations are therefore given the distribution of S corporations with sales under \$50 million in 2022 dollars.
+5. Legal forms are weighted by their shares of private business equity as the Survey of Consumer Finances measures it, because that is the measure in Appendix B of the paper. It includes the real estate and financial assets that a business holds. In the SCF, S corporations are worth \$5.3 trillion and private C corporations \$3.0 trillion in 2017, and noncorporate business \$20.2 trillion in 2018 (Campbell and Robbins 2022, Section 5). Noncorporate business includes sole proprietorships, whose SCF value is not reported separately there; we take 7 percent of the total and vary it between 5 and 10 percent in Table S7. The weights are then partnerships 63.9 percent, S corporations 18.6 percent, private C corporations 10.5 percent, and sole proprietorships 7.0 percent. A sole proprietorship has no share to record (Section 6.2 of the paper) and is left out. Shares below are of the value of the other three forms.
 
 ## S6.4 Results
 
@@ -346,22 +346,22 @@ Table: Table S6. Lower gap in the worst case, by firm value
 
 | Firm value | Share of value (%) | Gap within group (%) | Contribution to the aggregate gap (points) |
 |:------------------|:------------|:------------|:------------|
-| Under \$7.5 million | 41.1 | 100.0 | 41.1 |
-| \$7.5–\$20 million | 11.3 | 71.9 | 8.1 |
-| \$20–\$63 million | 12.6 | 32.0 | 4.0 |
-| \$63 million–\$1 billion | 18.6 | 9.8 | 1.8 |
-| Over \$1 billion | 16.4 | 0.7 | 0.1 |
-| All registered private firms | 100.0 | 55.2 | 55.2 |
+| Under \$7.5 million | 32.9 | 100.0 | 32.9 |
+| \$7.5–\$20 million | 10.4 | 72.0 | 7.5 |
+| \$20–\$63 million | 12.9 | 32.0 | 4.1 |
+| \$63 million–\$1 billion | 21.7 | 9.6 | 2.1 |
+| Over \$1 billion | 22.1 | 0.7 | 0.2 |
+| All registered private firms | 100.0 | 46.8 | 46.8 |
 
-The aggregate lower gap is 55 percent: in the worst case the register carries 45 percent of the value of registered private firms. Three-quarters of the gap comes from firms too small to draw a bid. Each of them is small, but together they hold 41 percent of the value. Among firms that draw a bid the register carries 76 percent of value, and among firms worth more than \$63 million, where the gap is at most 20 percent of value, 94 percent.
+The aggregate lower gap is 47 percent: in the worst case the register carries 53 percent of the value of registered private firms. About 70 percent of the gap comes from firms too small to draw a bid. Each of them is small, but together they hold 33 percent of the value. Among firms that draw a bid the register carries 79 percent of value, and among firms worth more than \$63 million, where the gap is at most 20 percent of value, 95 percent.
 
-The result differs by legal form, because the forms differ in size. In the worst case the register carries 68 percent of the value of partnerships, 30 percent of the value of S corporations, and 4 percent of the value of private C corporations as proxied here, or 22 percent for corporations together. Firms worth more than \$63 million are 0.45 percent of partnerships and 0.12 percent of S corporations, and they hold 59 percent and 17 percent of the value of their forms. Firms that draw a bid are 3.5 percent of partnerships and 1.9 percent of S corporations.
+The result differs by legal form, because the forms differ in size. In the worst case the register carries 68 percent of the value of partnerships, 30 percent of the value of S corporations, and 4 percent of the value of private C corporations as proxied here, or 21 percent for corporations together. Firms worth more than \$63 million are 0.45 percent of partnerships and 0.12 percent of S corporations, and they hold 59 percent and 17 percent of the value of their forms. Firms that draw a bid are 3.5 percent of partnerships and 1.9 percent of S corporations.
 
 The upper edge is narrow. With $\theta = 0.025$, $\kappa = 0.01$, and $r$ between 0.05 and 0.07, $\kappa r/\theta$ is between 2.0 and 2.8 percent.
 
-Register values for private business therefore sum to between about 45 and 103 percent of their value. Private business equity is \$30.77 trillion in Appendix B of the paper, and the three registered forms hold 97 percent of it. At a rate of 2.5 percent, which collects 1.84 percent of pre-tax value (Section 7.1), collections from private business lie between \$0.25 trillion and \$0.57 trillion a year, with \$0.55 trillion at full value.
+Register values for private business therefore sum to between about 53 and 103 percent of their value. Private business equity is \$30.77 trillion in Appendix B of the paper, and the three registered forms hold 93 percent of it. At a rate of 2.5 percent, which collects 1.84 percent of pre-tax value (Section 7.1), collections from private business lie between \$0.28 trillion and \$0.54 trillion a year, with \$0.53 trillion at full value.
 
-The paper's baseline counts one-half of private business equity at full value, which is the share held in corporations, and collects \$0.28 trillion. The worst case here puts 0.43 of private business equity on the register when every firm with more than one owner is registered. The two numbers are close for different reasons. If only corporations were registered, the worst case would put 22 percent of their value on the register, because corporations are smaller than partnerships.
+The paper's baseline counts one-half of private business equity and collects \$0.28 trillion. The worst case here puts 0.49 of private business equity on the register, so the baseline is the lower end of the range. Corporations alone would give less. They hold about 29 percent of private business equity, and in the worst case the register would carry 21 percent of their value, because corporations are smaller than partnerships.
 
 ## S6.5 Sensitivity
 
@@ -369,25 +369,30 @@ Table: Table S7. Aggregate lower gap under other assumptions
 
 | Assumption changed | Aggregate lower gap (%) |
 |:------------------------------|:------------|
-| None (baseline) | 55 |
-| Value is 6 times net income | 58 |
-| Value is 14.3 times net income (a 7 percent return) | 49 |
-| Cost of a bid is \$0.1 million | 43 |
-| Finder's charge is 1.2 percent a year | 48 |
+| None (baseline) | 47 |
+| Value is 6 times net income | 50 |
+| Value is 14.3 times net income (a 7 percent return) | 41 |
+| Cost of a bid is \$0.1 million | 35 |
+| Finder's charge is 1.2 percent a year | 40 |
+| Sole proprietorships are 5 percent of the total | 46 |
+| Sole proprietorships are 10 percent of the total | 47 |
+| Legal-form weights for operating businesses only | 55 |
 
-The result moves most with the cost of a bid, because that cost decides how small a firm can be and still draw one.
+The result moves most with the cost of a bid, because that cost decides how small a firm can be and still draw one. It also depends on the weights. The last row uses the shares of Campbell and Robbins (2023), which leave out the real estate and financial assets held by noncorporate businesses and so give partnerships a weight of 48 percent in place of 64.
 
 ## S6.6 Checks Against Other Data
 
 Three sources that play no part in the calculation give the same order of magnitude.
 
-- In the Distributional Financial Accounts, the wealthiest 0.1 percent of households held 28 percent of equity in noncorporate business in 2024, and the wealthiest 1 percent held 53 percent (Board of Governors of the Federal Reserve System n.d.). In Table S6, firms worth more than \$63 million hold 35 percent of value and firms worth more than \$20 million hold 48 percent.
+- In the Distributional Financial Accounts, the wealthiest 0.1 percent of households held 28 percent of equity in noncorporate business in 2024, and the wealthiest 1 percent held 53 percent (Board of Governors of the Federal Reserve System n.d.). In Table S6, firms worth more than \$63 million hold 44 percent of value and firms worth more than \$20 million hold 57 percent.
 - In tax data for 2017, 33,231 partnerships, 0.9 percent of all, had assets of \$100 million or more (DeCarlo and Shumofsky 2019). Here 0.45 percent of partnerships are worth more than \$63 million.
 - In Treasury data for 2010, businesses with more than \$10 million of total income earned 59 percent of the net income of S corporations and 90 percent of the net income of partnerships (Prisinzano et al. 2016, Table 2b). In the 2003 data used here, firms with receipts of \$10 million or more earned 45 percent and 77 percent. The later data are more concentrated in large firms, so Table S6 is likely to overstate the share of small firms and the gap.
 
 ## S6.7 Limits
 
 - The size data are for 2003.
+- The legal-form weights are SCF values for 2017 and 2018, and the share of sole proprietorships is assumed.
+- Firm size is measured by business receipts. A partnership that mainly holds real estate has few receipts and is counted as small, although its main asset has a register value of its own, which makes the firm cheap to value. The calculation does not use this, and on this count it overstates the gap.
 - One ratio of value to net income is applied to every firm, and net income in tax data depends on how owners pay themselves.
 - The worst case has no events. A sale, an issuance, or a pledge puts a value on the register for a firm of any size.
 - The cost of a bid is \$0.3 million for every firm. If it is lower for small firms, the gap is smaller (Table S7).
@@ -402,7 +407,9 @@ Board of Governors of the Federal Reserve System, n.d. Distributional Financial 
 
 Bureau of Economic Analysis, n.d. Gross domestic product, annual, current dollars (National Income and Product Accounts, Table 1.1.5). Retrieved from FRED, Federal Reserve Bank of St. Louis, series GDPA.
 
-Campbell, C. and Robbins, J.A., 2023. The value of private business in the United States. Working paper, University of Illinois at Chicago, January 2023.
+Campbell, C. and Robbins, J.A., 2022. The value of private business in the United States. Working paper, University of Illinois at Chicago, draft of August 31, 2022.
+
+Campbell, C. and Robbins, J.A., 2023. The value of private business in the United States. Working paper, University of Illinois at Chicago, January 2023. A revised version appeared in the *Journal of Public Economics*, 249, 2025.
 
 DeCarlo, R. and Shumofsky, N., 2019. Partnership returns, tax year 2017. *Statistics of Income Bulletin*, Fall 2019. Internal Revenue Service.
 

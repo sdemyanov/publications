@@ -15,7 +15,11 @@ Inputs
   Value       8 x annual net income: partnership value in Campbell and Robbins (2023),
               $6.5 trillion in 2017, over partnership net income in IRS data, $810 billion.
   Dollars     2003 amounts scaled to 2022 by nominal GDP (BEA): 25.74 / 11.46.
-  Weights     shares of private business value by legal form, Campbell and Robbins (2023).
+  Weights     shares of private business equity by legal form on the Survey of Consumer
+              Finances' concept, which includes real estate and financial assets held by the
+              business: S corporations $5.3 trillion and private C corporations $3.0 trillion
+              (2017), noncorporate business $20.2 trillion (2018), as reported in Campbell and
+              Robbins (2022, Section 5). Sole proprietorships are taken as 7 percent of the total.
 """
 import numpy as np
 
@@ -38,7 +42,15 @@ DATA = {
 }
 SCALE = 25.74 / 11.46          # nominal GDP, 2022 over 2003
 RMAX = 100e9                   # cap on receipts in the open top class, 2003 dollars
-WEIGHTS = dict(P=0.478, S=0.345, C=0.147)   # sole proprietorships (0.030) are not registered
+SCF_TOTAL = 5.3 + 3.0 + 20.2
+SOLE = 0.07                    # sole proprietorships: not registered; assumed share of the total
+
+
+def weights(sole=SOLE):
+    return dict(P=20.2 / SCF_TOTAL - sole, S=5.3 / SCF_TOTAL, C=3.0 / SCF_TOTAL)
+
+
+WEIGHTS = weights()
 GROUPS = [(0, 7.5), (7.5, 20), (20, 63), (63, 1000), (1000, 1e12)]   # firm value, $ million
 
 
@@ -93,7 +105,8 @@ def firms(form, multiple, cap_sales=None):
     return np.concatenate(values), np.concatenate(counts)
 
 
-def run(multiple=8.0, cost=0.3, rho=0.006):
+def run(multiple=8.0, cost=0.3, rho=0.006, w=None):
+    WEIGHTS = w or globals()["WEIGHTS"]
     forms = {}
     for key, form, cap in (("P", "Partnerships", None), ("S", "S corporations", None),
                            ("C", "S corporations", 50e6)):   # C: private C corporations, proxied
@@ -151,7 +164,10 @@ if __name__ == "__main__":
     for label, kw in (("baseline", {}), ("value = 6 x net income", dict(multiple=6.0)),
                       ("value = 14.3 x net income", dict(multiple=14.3)),
                       ("cost of a bid $0.1 million", dict(cost=0.1)),
-                      ("finder's charge 1.2 percent", dict(rho=0.012))):
+                      ("finder's charge 1.2 percent", dict(rho=0.012)),
+                      ("sole proprietorships 5 percent", dict(w=weights(0.05))),
+                      ("sole proprietorships 10 percent", dict(w=weights(0.10))),
+                      ("weights for operating businesses only", dict(w=dict(P=0.478, S=0.345, C=0.147)))):
         print(f"  {label:30s} {100 * run(**kw)[1]:.0f}%")
 
     bus, rate = 30.77, 0.025 * 0.07 / (0.07 + 0.025)      # SCF business equity ($ trillion); collection per dollar
