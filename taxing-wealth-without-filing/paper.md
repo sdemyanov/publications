@@ -442,14 +442,14 @@ Table 3 divides the base and the collection at 2.5 percent among the three claim
 
 Table: Table 3. Base and collections at a 2.5 percent rate, by claim class
 
-| Claim class | Pre-tax value (\$ trillion) | Share of base (%) | Collection (\$ trillion per year) |
-|:------------------------------|:------------|:------------|:------------|
-| Real property, net of mortgage debt | 40.16 | 60 | 0.74 |
-| Directly held listed stock | 11.04 | 17 | 0.20 |
-| Private business (one-half of equity) | 15.38 | 23 | 0.28 |
-| Total | 66.58 | 100 | 1.23 |
+| Claim class | Pre-tax value (\$ trillion) | Share of base (%) | Collection (\$ trillion per year) | Collection, all holders (\$ trillion per year) |
+|:----------------------------|:----------|:----------|:----------|:----------|
+| Real property, net of mortgage debt | 40.16 | 60 | 0.74 | 0.98 |
+| Directly held listed stock | 11.04 | 17 | 0.20 | 0.74 |
+| Private business (one-half of equity) | 15.38 | 23 | 0.28 | 0.28–0.54 |
+| Total | 66.58 | 100 | 1.23 | 2.00–2.26 |
 
-*Note:* Class values are from Appendix B.2. Collection is 1.84 percent of pre-tax value.
+*Note:* Class values are from Appendix B.2. Collection is 1.84 percent of pre-tax value. The last column takes real property at full value, listed stock as all listed domestic companies, and private business as the range derived in the text.
 
 Real property is 60 percent of the base and yields \$0.74 trillion of the \$1.23 trillion. It cannot leave the register, so the exit margin of Section 7.2 concerns only the two equity rows. Real property is measured here net of mortgage debt, which corresponds to the burden on owners under the maintained benchmark (Section 2). The tax itself is collected on the full value of a mortgaged property. With household mortgage debt of \$13.16 trillion (Table B3), collections are about \$0.24 trillion higher, and under the benchmark mortgage lenders bear that part through inflation.
 
@@ -457,11 +457,13 @@ The private business row takes those firms at full value, which open-refusal ass
 
 The second gap is about 3 percent, because an owner knows when value has fallen and pays tax on the excess until he corrects it. Register values for private business therefore sum to between about 53 and 103 percent of their value. With partnerships on the register as well as corporations (Section 6.2), collections from private business at 2.5 percent lie between about \$0.28 trillion and \$0.54 trillion a year. The baseline of \$0.28 trillion, which counts one-half of private business equity, is the lower end of that range (Appendix B.1). The bounds rest on size data for 2003, a single ratio of value to profit, and the companion's calibration. They give the width of the band and do not forecast where in it values will fall.
 
+The last column of Table 3 counts the same three classes more widely. Real property is taken at full value, which adds the \$0.24 trillion on the mortgaged part. Listed stock is all listed domestic companies, worth \$40.3 trillion at the end of 2022 (World Bank n.d.). The tax is collected at the issuer, so it falls on shares held through funds and retirement accounts and by foreign investors as well as on shares that households hold directly. Private business is the range just derived. Counted this way, collections at 2.5 percent are \$2.0 to \$2.3 trillion a year, about 8 to 9 percent of GDP. The baseline of \$1.23 trillion is the part that falls on claims that households hold directly, with private business at the lower end of its range.
+
 The property tax is an existing tax of this kind. It is assessed without a return from the owner, it attaches to the parcel, and it is enforced by a lien. Local property taxes raised \$627 billion in 2022, at effective rates on a median-value owner-occupied home that range across states from about 0.3 percent to more than 2 percent of value (Lincoln Institute of Land Policy n.d.). It differs from the design studied here in relying on a government appraisal where the design uses open-refusal assessment (Section 6.3).
 
 The one-time loss is proportional to covered wealth, not to total wealth. In Table B2, covered claims are 69.7 percent of net worth for the bottom half of households, whose wealth is mostly home equity, and 46.2 percent for the top 1 percent. A 26 percent fall in price is then about 18 percent of net worth for the first group and 12 percent for the second. The gap is overstated, because stock held through funds and retirement accounts bears a tax collected at the issuer and is not counted in Table B2. It shows, even so, that the within-class result of Corollary 2 does not by itself make the burden rise with household wealth.
 
-Three qualifications apply. If part of the 7 percent return is real growth of the cash flow, the rate that enters the formula is the current yield: with a yield of 5 percent, the price falls by 33 percent at a rate of 2.5 percent, and the tax collects 1.67 percent of pre-tax value. The base covers direct household holdings only; it leaves out stock held by foreign investors, who owned about 40 percent of U.S. corporate equity in 2019 (Rosenthal and Burke 2020), and stock held through funds and retirement accounts, all of which bear a tax collected at the issuer. And the calculation is partial equilibrium: over time investment and construction respond, and part of the burden moves from owners to others.
+Three qualifications apply. If part of the 7 percent return is real growth of the cash flow, the rate that enters the formula is the current yield: with a yield of 5 percent, the price falls by 33 percent at a rate of 2.5 percent, and the tax collects 1.67 percent of pre-tax value. The base covers direct household holdings only; it leaves out stock held by foreign investors, who owned about 40 percent of U.S. corporate equity in 2019 (Rosenthal and Burke 2020), and stock held through funds and retirement accounts, all of which bear a tax collected at the issuer and are counted in the last column of Table 3. And the calculation is partial equilibrium: over time investment and construction respond, and part of the burden moves from owners to others.
 
 ## 7.2 Where Collections Stop Rising: Issuer Exit
 
@@ -469,11 +471,17 @@ Real property cannot leave the register. An issuer can: it can move its registra
 
 Two measures bear on $p$. Among foreign firms, those listed in the United States at the end of 1997 had a Tobin's q 16.5 percent above that of firms from the same country that were not, and 37 percent above for those listed on a U.S. exchange (Doidge, Karolyi, and Stulz 2004). At $y = 0.07$ these premia correspond to rates of 1.2 and 2.6 percent a year. Among investors, portfolio shares imply behavior as if domestic equity returned several hundred basis points a year more than foreign equity (French and Poterba 1991). Both measures come from foreign firms that chose to list in the United States and from investor portfolios, not from U.S. firms deciding whether to leave, for which exit is probably more costly. With that caveat, they place the registration premium for issuers between about 1 and 3 percent of value a year. A rate of 2.5 percent lies inside this range, near its upper end. Where between zero and the premium the revenue from mobile claims peaks depends on how owners differ; Section S5 of the Supplementary Appendix gives a stylized simulation.
 
-## 7.3 If the Tax Replaces the Corporate Income Tax
+## 7.3 If the Tax Replaces Taxes on Business Profit
 
-Section 7.2 adds the tax to existing taxes, but an issuer's incentive to leave depends on the change in its total burden. Suppose the tax replaced the corporate income tax, levied at 21 percent (26 U.S.C. §11(b)). Let a firm earn pre-tax profit $\Pi$ a year, growing at a real rate $g < y$ and accruing to shareholders, and let the required return stay at $y$. The firm is worth $(1 - 0.21)\,\Pi/(y-g)$ under the profit tax and $\Pi/(y-g+\tau)$ under the value tax. Without growth, a value tax at 2.5 percent takes the share $\tau/(y+\tau)$, or 26 percent, of pre-tax profit; the price falls by about 7 percent instead of 26; and the rate that leaves the price unchanged is 1.9 percent. For a firm with average profitability the replacement is close to neutral, and the incentive to move is small.
+Section 7.2 adds the tax to existing taxes, but an issuer's incentive to leave depends on the change in its total burden. Suppose the tax replaced the corporate income tax, levied at 21 percent (26 U.S.C. §11(b)). Let a firm earn pre-tax profit $\Pi$ a year, growing at a real rate $g < y$ and accruing to shareholders, and let the required return stay at $y$. The firm is worth $(1 - 0.21)\,\Pi/(y-g)$ under the profit tax and $\Pi/(y-g+\tau)$ under the value tax. Without growth, a value tax at 2.5 percent takes the share $\tau/(y+\tau)$, or 26 percent, of pre-tax profit; the price falls by about 7 percent instead of 26; and the rate that leaves the price unchanged is 1.9 percent. These figures use the statutory rate, and corporations pay less than that on average. Receipts of \$425 billion in fiscal year 2022 (Congressional Budget Office 2023) are about 13 percent of the pre-tax profit that the \$40.3 trillion value of listed companies implies at a 7 percent return. For a firm that pays 13 percent, the price falls by about 15 percent. The receipts include those of private corporations, so for listed firms the rate is, if anything, lower and the fall larger.
 
-The replacement is not neutral across firms. A profit tax takes the same share of profit whenever it is earned. A value tax is paid every year on the present value of all future profit, so it takes more from profit that arrives later. At $\tau = 0.025$ the price falls by 22 percent with $g = 0.03$ and by 44 percent with $g = 0.05$; without the replacement the falls are 38 and 56 percent. The loss falls on those who own the firm when the tax is introduced, and a firm that moves to another register avoids it, so the incentive to leave is strongest for firms whose value rests on distant profit. For scale, corporate income tax receipts were \$425 billion in fiscal year 2022 (Congressional Budget Office 2023); collections in Table 2 at 2.5 percent, which include real property, are \$1.2 trillion. The paper takes no position on whether such a replacement is desirable.
+The replacement is not neutral across firms. A profit tax takes the same share of profit whenever it is earned. A value tax is paid every year on the present value of all future profit, so it takes more from profit that arrives later. At $\tau = 0.025$ the price falls by 22 percent with $g = 0.03$ and by 44 percent with $g = 0.05$; without the replacement the falls are 38 and 56 percent. The loss falls on those who own the firm when the tax is introduced, and a firm that moves to another register avoids it, so the incentive to leave is strongest for firms whose value rests on distant profit.
+
+The replacement also changes what the value tax collects, because a firm that keeps its whole profit is worth more. Take all listed companies. Added to the profit tax, a value tax at 2.5 percent collects \$0.74 trillion a year (Table 3) and the profit tax \$0.43 trillion, \$1.17 trillion together. As a replacement it collects \$0.94 trillion if firms pay the statutory rate and \$0.85 trillion if they pay 13 percent, about twice what the profit tax raises now. The higher value recovers \$0.1 to \$0.2 trillion of the \$0.43 trillion given up, so replacing the profit tax brings in \$0.2 to \$0.3 trillion a year less than adding the value tax to it.
+
+Most private business pays no corporate income tax. The profit of a partnership or an S corporation is taxed on its owners' individual returns at rates from 10 to 37 percent, and a deduction of 20 percent of qualified business income brings the top rate to 29.6 percent (26 U.S.C. §§1 and 199A; Congressional Research Service 2026). The average federal rate on pass-through income was 19 percent in 2011 (Cooper et al. 2016). Replacing this tax for owners of registered firms works in the same way. For a firm whose profit does not grow, a value tax at 2.5 percent takes 26 percent of profit, which is more than the average owner pays now and less than an owner at the top rate pays. With the replacement the price of the firm falls by 9 percent for the first and rises by 5 percent for the second. Owners reported \$1.02 trillion of net income from partnerships and S corporations in 2022 (Parisi 2024), so the income tax given up is about \$0.19 trillion a year. On that profit the value tax collects \$0.27 trillion at full value and \$0.16 trillion in the worst case of Section 7.1. On the equity values of Appendix B, which include real estate and financial assets whose return is not part of that profit, it collects more: \$0.28 to \$0.48 trillion. Two limits apply. A sole proprietor has no share to record and stays under the income tax. And if profit is exempt while wages are taxed, owners have a reason to take their pay as profit, so the replacement needs a rule that separates the two.
+
+The paper takes no position on whether either replacement is desirable.
 
 # 8. Existing Approaches and Empirical Implications
 
@@ -666,6 +674,10 @@ Campbell, C. and Robbins, J.A., 2023. The value of private business in the Unite
 
 Congressional Budget Office, 2023. *Revenues in Fiscal Year 2022: An Infographic*. Washington, DC: Congressional Budget Office.
 
+Congressional Research Service, 2026. Estimated effects on effective tax rates and revenues of increasing the 199A deduction for pass-through businesses. In Focus IF13321, September 24, 2026.
+
+Cooper, M., McClelland, J., Pearce, J., Prisinzano, R., Sullivan, J., Yagan, D., Zidar, O. and Zwick, E., 2016. Business in the United States: Who owns it, and how much tax do they pay? *Tax Policy and the Economy*, 30(1), pp. 91–128.
+
 Demsetz, H., 1967. Toward a theory of property rights. *American Economic Review*, 57(2), pp. 347–359.
 
 Demyanov, S., 2026a. Valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685778.
@@ -712,6 +724,8 @@ Oates, W.E., 1969. The effects of property taxes and local public spending on pr
 
 Palmon, O. and Smith, B.A., 1998. New evidence on property tax capitalization. *Journal of Political Economy*, 106(5), pp. 1099–1128.
 
+Parisi, M., 2024. Individual income tax returns, preliminary data, tax year 2022. *Statistics of Income Bulletin*, Spring 2024. Internal Revenue Service.
+
 Pomeranz, D., 2015. No taxation without information: Deterrence and self-enforcement in the value added tax. *American Economic Review*, 105(8), pp. 2539–2569.
 
 Posner, E.A. and Weyl, E.G., 2018. *Radical Markets*. Princeton University Press.
@@ -738,7 +752,9 @@ de Soto, H., 2000. *The Mystery of Capital*. Basic Books.
 
 Straub, L. and Werning, I., 2020. Positive long-run capital taxation: Chamley-Judd revisited. *American Economic Review*, 110(1), pp. 86–119.
 
-**Legal authorities.** Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting; Internal Revenue Code, 26 U.S.C. §11(b), on the corporate income tax rate; Uniform Partnership Act (1997), §202, Uniform Law Commission, on the formation of a partnership.
+World Bank, n.d. Market capitalization of listed domestic companies (current US\$), United States. World Development Indicators, series CM.MKT.LCAP.CD.
+
+**Legal authorities.** Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting; Internal Revenue Code, 26 U.S.C. §11(b), on the corporate income tax rate, §1, on individual income tax rates, and §199A, on the deduction for qualified business income; Uniform Partnership Act (1997), §202, Uniform Law Commission, on the formation of a partnership.
 
 [^1]: For commercial real property, the title-independent share should not be read as "rent collected regardless of title" in a literal sense. Rather, it is the expected value that can be sustained through possession, repeated interaction, or other non-registry mechanisms. For highly title-dependent property claims, this share may be small, because lease enforcement, eviction, refinancing, and resale depend heavily on legally verifiable ownership.
 
