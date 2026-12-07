@@ -1,15 +1,21 @@
-# Numbers for the design in which the value tax covers real property, listed issuers and unlisted
-# corporations, and replaces the corporate income tax for corporations.
+# Numbers for the design in which the value tax covers real property and the equity of corporations
+# that pay the corporate income tax, listed or unlisted, and replaces that tax for them.
+# Listed real estate investment trusts and publicly traded partnerships pay no corporate income tax
+# and are outside the base.
 y, t = 0.07, 0.025
 c = t * y / (y + t)                      # collection per dollar of pre-tax value when the tax is added
 RE, EQ, BUS, FUND, MORT = 40.16, 11.04, 30.77, 14.46, 13.16
 NW, ASSETS, GDP = 139.11, 155.77, 25.74
 share_C = 3.0 / (5.3 + 3.0 + 20.2)       # private C corporations in SCF private business equity
 UC = share_C * BUS
-M, T = 40.3, 0.425                       # listed domestic companies; corporate income tax receipts
+M_ALL, T = 40.3, 0.425                   # listed domestic companies, end of 2022 (World Bank); corporate income tax receipts, FY2022 (CBO)
+REIT = 1.271                             # listed real estate investment trusts, end of 2022 (Nareit 2023)
+PTP = 0.35 * 0.56                        # energy infrastructure partnerships, end of 2023 (Morris 2024)
+M = M_ALL - REIT - PTP                   # listed corporations that pay the corporate income tax
 k_stat = 0.21
 k_eff = T / (y * M + T)
-print(f"private C share {share_C:.4f}; unlisted corporations ${UC:.2f}T; effective corporate rate {k_eff:.3f}")
+print(f"private C share {share_C:.4f}; unlisted corporations ${UC:.2f}T; effective corporate rate {k_eff:.4f}")
+print(f"listed corporations ${M:.2f}T = ${M_ALL}T - REITs ${REIT}T - partnerships ${PTP:.3f}T; left out {100*(REIT+PTP)/M_ALL:.1f}% of listed value, REITs alone {100*REIT/M_ALL:.1f}%; collection forgone if added ${(REIT+PTP)*c:.3f}T; household EQ share ${EQ*(REIT+PTP)/M_ALL:.2f}T = {100*EQ*(REIT+PTP)/M_ALL/NW:.2f}% of net worth")
 base = RE + EQ + UC
 print(f"baseline base ${base:.2f}T = {100*base/NW:.1f}% of net worth, {100*base/ASSETS:.1f}% of assets; lower bound {100*(RE+EQ)/NW:.1f}%; with funds ${base+FUND:.2f}T = {100*(base+FUND)/NW:.1f}% / {100*(base+FUND)/ASSETS:.1f}%")
 print("\nTable 2 (tax added): rate, price change, collection % of value, $T on base, % GDP")
