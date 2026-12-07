@@ -1,4 +1,4 @@
-"""How much private business value the register captures: the aggregate band.
+"""How much of the value of private firms a register would carry: the aggregate band.
 
 Reproduces Tables S4, S6 and S7 of the Supplementary Appendix to
 "Taxing Wealth Without Filing" (Section S6). Requires numpy.
@@ -175,6 +175,8 @@ if __name__ == "__main__":
     for r in (0.05, 0.07):
         print(f"\nupper edge at theta = 2.5%, kappa = 1%, r = {r:.0%}: {100 * np.log(1 + 0.01 * r / 0.025):.1f}%")
     up = np.log(1 + 0.01 * 0.07 / 0.025)
-    print(f"collection from private business at 2.5%: lower ${reg * (1 - tot) * bus * rate:.3f}T,"
-          f" full value ${reg * bus * rate:.3f}T, upper ${reg * (1 + up) * bus * rate:.3f}T, paper's baseline ${0.5 * bus * rate:.3f}T")
+    print(f"if all three forms were in the base, a tax of 2.5% added to the income tax would collect:"
+          f" lower ${reg * (1 - tot) * bus * rate:.3f}T, full value ${reg * bus * rate:.3f}T, upper ${reg * (1 + up) * bus * rate:.3f}T")
     print(f"register share of all private business equity in the worst case: {reg * (1 - tot):.2f}")
+    print(f"unlisted corporations in the paper's base: {100 * WEIGHTS['C']:.1f}% of private business equity,"
+          f" ${WEIGHTS['C'] * bus:.2f}T; worst-case register share under the proxy {100 * by_form['C']['register']:.0f}%")

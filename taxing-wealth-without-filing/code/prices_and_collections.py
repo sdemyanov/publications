@@ -1,0 +1,38 @@
+# Numbers for the design in which the value tax covers real property, listed issuers and unlisted
+# corporations, and replaces the corporate income tax for corporations.
+y, t = 0.07, 0.025
+c = t * y / (y + t)                      # collection per dollar of pre-tax value when the tax is added
+RE, EQ, BUS, FUND, MORT = 40.16, 11.04, 30.77, 14.46, 13.16
+NW, ASSETS, GDP = 139.11, 155.77, 25.74
+share_C = 3.0 / (5.3 + 3.0 + 20.2)       # private C corporations in SCF private business equity
+UC = share_C * BUS
+M, T = 40.3, 0.425                       # listed domestic companies; corporate income tax receipts
+k_stat = 0.21
+k_eff = T / (y * M + T)
+print(f"private C share {share_C:.4f}; unlisted corporations ${UC:.2f}T; effective corporate rate {k_eff:.3f}")
+base = RE + EQ + UC
+print(f"baseline base ${base:.2f}T = {100*base/NW:.1f}% of net worth, {100*base/ASSETS:.1f}% of assets; lower bound {100*(RE+EQ)/NW:.1f}%; with funds ${base+FUND:.2f}T = {100*(base+FUND)/NW:.1f}% / {100*(base+FUND)/ASSETS:.1f}%")
+print("\nTable 2 (tax added): rate, price change, collection % of value, $T on base, % GDP")
+for r in (0.005, 0.01, 0.015, 0.02, 0.025, 0.03):
+    cr = r * y / (y + r)
+    print(f"  {100*r:.1f}  {-100*r/(y+r):6.1f}  {100*cr:.2f}  {cr*base:.2f}  {100*cr*base/GDP:.1f}")
+lift = lambda k: 1 / (1 - k)
+price = lambda k: y / ((1 - k) * (y + t)) - 1
+print(f"\nprice change under replacement: statutory {100*price(k_stat):.1f}%, effective {100*price(k_eff):.1f}%; added {100*(y/(y+t)-1):.1f}%")
+rows = {
+ "Real property":          (RE * c, RE * c, (RE + MORT) * c, (RE + MORT) * c),
+ "Listed corporations":    (EQ * c * lift(k_eff), EQ * c * lift(k_stat), M * c * lift(k_eff), M * c * lift(k_stat)),
+ "Unlisted corporations":  (0.0, UC * c * lift(k_stat), 0.0, UC * c * lift(k_stat)),
+}
+tot = [0, 0, 0, 0]
+for n, v in rows.items():
+    print(f"  {n:22s} household {v[0]:.3f}-{v[1]:.3f}   all holders {v[2]:.3f}-{v[3]:.3f}")
+    tot = [a + b for a, b in zip(tot, v)]
+print(f"  {'Total':22s} household {tot[0]:.3f}-{tot[1]:.3f}   all holders {tot[2]:.3f}-{tot[3]:.3f}")
+print(f"  net of corporate tax replaced: {tot[2]-T:.3f}-{tot[3]-T:.3f}; % GDP household {100*tot[0]/GDP:.1f}-{100*tot[1]/GDP:.1f}, all {100*tot[2]/GDP:.1f}-{100*tot[3]/GDP:.1f}, net {100*(tot[2]-T)/GDP:.1f}-{100*(tot[3]-T)/GDP:.1f}")
+print(f"  unlisted corporations at effective rate: {UC*c*lift(k_eff):.3f}; without lift {UC*c:.3f}")
+loss_re = (t / (y + t)) * RE
+print(f"\none-time loss: real property ${loss_re:.1f}T (gross of mortgages ${(t/(y+t))*(RE+MORT):.1f}T); listed household ${-price(k_stat)*EQ:.1f}-{-price(k_eff)*EQ:.1f}T; unlisted ${-price(k_stat)*UC:.1f}-{-price(k_eff)*UC:.1f}T; total ${loss_re - price(k_stat)*(EQ+UC):.1f}-{loss_re - price(k_eff)*(EQ+UC):.1f}T; all listed ${-price(k_stat)*M:.1f}-{-price(k_eff)*M:.1f}T")
+print(f"added to the profit tax, all listed: value tax {M*c:.3f} + profit tax {T} = {M*c+T:.3f}")
+for g in (0.03, 0.05):
+    print(f"growth {g}: replaced {100*((y-g)/((1-k_stat)*(y-g+t))-1):.0f}%, added {100*((y-g)/(y-g+t)-1):.0f}%, share of profit {100*t/(y-g+t):.0f}%")

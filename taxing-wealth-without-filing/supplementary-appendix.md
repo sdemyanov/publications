@@ -4,7 +4,7 @@
 
 Sergey Demyanov · December 2026
 
-This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for Sections 3 and 6 of the paper. Section S4 compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin. Section S6 computes how much of private business value the register captures under open-refusal assessment.
+This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for Sections 3 and 6 of the paper. Section S4 compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin. Section S6 computes how much of the value of private firms a register would carry under open-refusal assessment, which bears on the choice to leave partnerships and S corporations outside the base.
 
 Labels that begin with S (Definitions S0–S16, Propositions S1–S4, Tables S1–S7) are defined here. All other section, definition, proposition, theorem, and corollary numbers refer to the paper.
 
@@ -272,9 +272,9 @@ The revenue curve is single-peaked, with the maximum near $\tau \approx 0.018$ (
 
 For listed-equity-like claims with full capitalization, Proposition 7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
 
-# S6. How Much Private Business Value the Register Captures
+# S6. How Much of the Value of Private Firms a Register Would Carry
 
-Section 7.1 of the paper takes private business at its full value. This section computes how far the values that open-refusal assessment puts on the register can lie from that, for private firms taken together. The result is a band, and the section gives its width. It is an illustration. It combines the calibration of the companion papers with tax data on firm size, and each input is stated so that a reader can change it. The code is posted with this supplement (`code/private_business_band.py`).
+The design taxes the equity of corporations by value and leaves partnerships, S corporations, and sole proprietorships under the income tax (Sections 2 and 7.3 of the paper). This section asks what would happen if all private firms with more than one owner were in the base: how far the values that open-refusal assessment puts on the register could lie from their value, for these firms taken together. The result is a band, and the section gives its width. It supports the choice to leave pass-through firms out, and it explains the range that Table 3 of the paper reports for unlisted corporations. It is an illustration. It combines the calibration of the companion papers with tax data on firm size, and each input is stated so that a reader can change it. The code is posted with this supplement (`code/private_business_band.py`).
 
 ## S6.1 What Is Measured
 
@@ -336,7 +336,7 @@ Five steps turn the table into a distribution of firm values.
 2. Value is 8 times annual net income. Eight is the ratio of partnership value in Campbell and Robbins (2023), \$6.5 trillion in 2017, to partnership net income in tax data for the same year, \$810 billion (DeCarlo and Shumofsky 2019).
 3. Dollar amounts are scaled from 2003 to 2022 by the growth of nominal GDP, a factor of 2.25 (Bureau of Economic Analysis n.d.).
 4. Campbell and Robbins (2022) treat C corporations with sales above \$50 million as likely public. Private C corporations are therefore given the distribution of S corporations with sales under \$50 million in 2022 dollars.
-5. Legal forms are weighted by their shares of private business equity as the Survey of Consumer Finances measures it, because that is the measure in Appendix B of the paper. It includes the real estate and financial assets that a business holds. In the SCF, S corporations are worth \$5.3 trillion and private C corporations \$3.0 trillion in 2017, and noncorporate business \$20.2 trillion in 2018 (Campbell and Robbins 2022, Section 5). Noncorporate business includes sole proprietorships, whose SCF value is not reported separately there; we take 7 percent of the total and vary it between 5 and 10 percent in Table S7. The weights are then partnerships 63.9 percent, S corporations 18.6 percent, private C corporations 10.5 percent, and sole proprietorships 7.0 percent. A sole proprietorship has no share to record (Section 6.2 of the paper) and is left out. Shares below are of the value of the other three forms.
+5. Legal forms are weighted by their shares of private business equity as the Survey of Consumer Finances measures it, because that is the measure in Appendix B of the paper. It includes the real estate and financial assets that a business holds. In the SCF, S corporations are worth \$5.3 trillion and private C corporations \$3.0 trillion in 2017, and noncorporate business \$20.2 trillion in 2018 (Campbell and Robbins 2022, Section 5). Noncorporate business includes sole proprietorships, whose SCF value is not reported separately there; we take 7 percent of the total and vary it between 5 and 10 percent in Table S7. The weights are then partnerships 63.9 percent, S corporations 18.6 percent, private C corporations 10.5 percent, and sole proprietorships 7.0 percent. A sole proprietorship has a single owner and no share that an outsider could bid for, and is left out. Shares below are of the value of the other three forms.
 
 ## S6.4 Results
 
@@ -351,17 +351,17 @@ Table: Table S6. Lower gap in the worst case, by firm value
 | \$20–\$63 million | 12.9 | 32.0 | 4.1 |
 | \$63 million–\$1 billion | 21.7 | 9.6 | 2.1 |
 | Over \$1 billion | 22.1 | 0.7 | 0.2 |
-| All registered private firms | 100.0 | 46.8 | 46.8 |
+| All private corporations and partnerships | 100.0 | 46.8 | 46.8 |
 
-The aggregate lower gap is 47 percent: in the worst case the register carries 53 percent of the value of registered private firms. About 70 percent of the gap comes from firms too small to draw a bid. Each of them is small, but together they hold 33 percent of the value. Among firms that draw a bid the register carries 79 percent of value, and among firms worth more than \$63 million, where the gap is at most 20 percent of value, 95 percent.
+The aggregate lower gap is 47 percent: in the worst case the register carries 53 percent of the value of these firms. About 70 percent of the gap comes from firms too small to draw a bid. Each of them is small, but together they hold 33 percent of the value. Among firms that draw a bid the register carries 79 percent of value, and among firms worth more than \$63 million, where the gap is at most 20 percent of value, 95 percent.
 
 The result differs by legal form, because the forms differ in size. In the worst case the register carries 68 percent of the value of partnerships, 30 percent of the value of S corporations, and 4 percent of the value of private C corporations as proxied here, or 21 percent for corporations together. Firms worth more than \$63 million are 0.45 percent of partnerships and 0.12 percent of S corporations, and they hold 59 percent and 17 percent of the value of their forms. Firms that draw a bid are 3.5 percent of partnerships and 1.9 percent of S corporations.
 
 The upper edge is narrow. With $\theta = 0.025$, $\kappa = 0.01$, and $r$ between 0.05 and 0.07, $\kappa r/\theta$ is between 2.0 and 2.8 percent.
 
-Register values for private business therefore sum to between about 53 and 103 percent of their value. Private business equity is \$30.77 trillion in Appendix B of the paper, and the three registered forms hold 93 percent of it. At a rate of 2.5 percent, which collects 1.84 percent of pre-tax value (Section 7.1), collections from private business lie between \$0.28 trillion and \$0.54 trillion a year, with \$0.53 trillion at full value.
+If these firms were all in the base, register values would therefore sum to between about 53 and 103 percent of their value. Private business equity is \$30.77 trillion in Appendix B of the paper, and the three forms hold 93 percent of it. A tax of 2.5 percent added to the income tax, which collects 1.84 percent of pre-tax value (Section 7.1 of the paper), would then collect between \$0.28 trillion and \$0.54 trillion a year, with \$0.53 trillion at full value.
 
-The paper's baseline counts one-half of private business equity and collects \$0.28 trillion. The worst case here puts 0.49 of private business equity on the register, so the baseline is the lower end of the range. Corporations alone would give less. They hold about 29 percent of private business equity, and in the worst case the register would carry 21 percent of their value, because corporations are smaller than partnerships.
+The paper leaves partnerships and S corporations out. The firms in its base are unlisted corporations that pay the corporate income tax, about 10.5 percent of private business equity. The proxy used here for them, the size distribution of S corporations with sales under \$50 million, puts 4 percent of their value on the register in the worst case. That proxy leaves out large unlisted corporations, which have recorded financing rounds and are large enough to draw bids. Table 3 of the paper therefore reports the collection from unlisted corporations as a range from zero to full value.
 
 ## S6.5 Sensitivity
 

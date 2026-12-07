@@ -10,6 +10,7 @@ The paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*, 
 | `paper.md` | The same text in Markdown |
 | `supplementary-appendix.pdf` | The Supplementary Appendix, typeset |
 | `supplementary-appendix.md` | The same text in Markdown |
+| `code/prices_and_collections.py` | The arithmetic behind Tables 2 and 3 of the paper: prices and collections by claim class when the tax replaces the corporate income tax. Plain Python; run `python prices_and_collections.py` |
 | `code/private_business_band.py` | The calculation behind Section S6 of the appendix (Tables S4, S6, and S7). Needs Python with numpy; run `python private_business_band.py` |
 
 ## What the appendix contains
@@ -19,7 +20,7 @@ The paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*, 
 - **S3. Additional remarks on Sections 3 and 6 of the paper** — title dependence and the participation margin; how the paper applies open-refusal assessment, including the site-right convention for real property; collection and the recorded holder.
 - **S4. Comparison with existing approaches** — Table S2.
 - **S5. The participation margin: a stylized simulation** — the revenue curve when owners choose whether to register, with assumed parameters (Table S3).
-- **S6. How much private business value the register captures** — the band of register values around the level that outside bids enforce, for private firms taken together, from IRS data on firm size and the companion papers' calibration (Tables S4–S7).
+- **S6. How much of the value of private firms a register would carry** — the band of register values around the level that outside bids enforce if all private firms with more than one owner were in the base, from IRS data on firm size and the companion papers' calibration (Tables S4–S7). It supports the paper's choice to tax corporations by value and leave partnerships and S corporations under the income tax.
 
 Labels that begin with S are defined in the appendix. All other section, definition, proposition, theorem, corollary, and rule numbers refer to the paper.
 
