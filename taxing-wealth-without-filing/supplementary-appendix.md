@@ -54,8 +54,9 @@ Table: Table S1. Collection method by claim class
 
 | Claim class | Inside $\tau$ base? | Collection method |
 |:----------------------|:------------------|:--------------------------------------------------|
-| Listed equity | Yes | Automatic dilution |
-| Private equity | Yes | Issuer-level cash remittance; cap-table-attached charge on delinquency |
+| Listed equity of corporations subject to the corporate income tax | Yes | Automatic dilution |
+| Unlisted equity of corporations subject to the corporate income tax | Yes | Issuer-level cash remittance; cap-table-attached charge on delinquency |
+| Interests in partnerships, S corporations, and sole proprietorships; shares of listed real estate investment trusts and publicly traded partnerships | No | Owners' income tax stays in place; real property these firms hold is taxed as registered real property |
 | Registered real property | Yes | Assessed-value charge; title-attached enforcement |
 | Other registered non-equity claims | Yes | Assessed-value charge; claim-attached enforcement |
 | Pure holding conduit | No (entity residual disregarded) | Underlying registered claims treated in ordinary form (covered non-nominal claims bear $\tau$; registered nominal financial claims remain outside the direct $\tau$-base) |
@@ -196,7 +197,7 @@ The assessment system itself is specified in Demyanov (2026a, 2026b). This subse
 
 The taxable value of the covered claim recorded for tax unit $u$ is the positive part of the gross assessed value minus the current assessed values of senior covered non-nominal claims attached to the same asset or registered collateral pool and visible in the same or linked register (Definition 1). Fixed nominal claims do not reduce the direct $\tau$-base.
 
-*Private company equity.* Tax is assessed at the issuer level on the company's full residual equity value. The issuer-level assessed equity value equals the assessed per-share price of a standardized benchmark common-equity class multiplied by the total number of benchmark-share equivalents. For an issuer with several share classes, converting the other classes into benchmark-share equivalents takes a valuation model with stated assumptions (Demyanov 2026b, Section 3).
+*Equity of unlisted corporations.* Tax is assessed at the issuer level on the company's full residual equity value. The issuer-level assessed equity value equals the assessed per-share price of a standardized benchmark common-equity class multiplied by the total number of benchmark-share equivalents. For an issuer with several share classes, converting the other classes into benchmark-share equivalents takes a valuation model with stated assumptions (Demyanov 2026b, Section 3).
 
 *Admissibility conditions.* A bid is qualified if it satisfies asset-class-specific admissibility conditions, including proof of funds or binding financing commitment, a standardized escrow deposit or bid bond, and irrevocability for the duration of the response period. Bids with side payments, off-registry consideration, or bundled governance rights, board seats, or liquidation terms beyond the benchmark class are not qualified.
 

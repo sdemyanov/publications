@@ -11,6 +11,7 @@ The paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*, 
 | `supplementary-appendix.pdf` | The Supplementary Appendix, typeset |
 | `supplementary-appendix.md` | The same text in Markdown |
 | `code/prices_and_collections.py` | The arithmetic behind Tables 2 and 3 of the paper: prices and collections by claim class when the tax replaces the corporate income tax. Plain Python; run `python prices_and_collections.py` |
+| `code/household_assets_by_treatment.py` | The arithmetic behind Table 4 of the paper: what share of household assets bears the tax, inflation, or neither, from the Financial Accounts of the United States. Plain Python; run `python household_assets_by_treatment.py` |
 | `code/private_business_band.py` | The calculation behind Section S6 of the appendix (Tables S4, S6, and S7). Needs Python with numpy; run `python private_business_band.py` |
 
 ## What the appendix contains
