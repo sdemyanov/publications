@@ -10,13 +10,13 @@ The paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*, 
 | `paper.md` | The same text in Markdown |
 | `supplementary-appendix.pdf` | The Supplementary Appendix, typeset |
 | `supplementary-appendix.md` | The same text in Markdown |
-| `code/prices_and_collections.py` | The arithmetic behind Tables 2, 3, and 5 of the paper: prices and collections by claim class when the tax replaces the corporate income tax, and the premium at which an issuer would leave. Plain Python; run `python prices_and_collections.py` |
+| `code/prices_and_collections.py` | The arithmetic behind Tables 2, 3, and 5 of the paper: prices and collections by claim class when the tax replaces the corporate income tax, and the premium at which an issuer would leave, for a firm that can move all of its value and for one that can move part of it. Plain Python; run `python prices_and_collections.py` |
 | `code/household_assets_by_treatment.py` | The arithmetic behind Table 4 of the paper: what share of household assets bears the tax, inflation, or neither, from the Financial Accounts of the United States, with the shares of S corporations and foreign issuers removed. Plain Python; run `python household_assets_by_treatment.py` |
 | `code/private_business_band.py` | The calculation behind Section S6 of the appendix (Tables S4, S6, and S7). Needs Python with numpy; run `python private_business_band.py` |
 
 ## What the appendix contains
 
-- **S1. Implementation conventions for the registered tax base** — Definitions S0–S16 (recognized value, tax unit, qualifying register, control, pure holding conduit, site-right real-property claim, and others), the collection method for each claim class (Table S1), continuity under organizational events, boundary conventions, and the business forms that are outside the base.
+- **S1. Implementation conventions for the registered tax base** — Definitions S0–S16 (recognized value, tax unit, qualifying register, control, pure holding conduit, site-right real-property claim, and others), the collection method for each claim class (Table S1), continuity under organizational events, boundary conventions, the business forms that are outside the base, which corporations count as domestic, and the rule that a foreign company carries on a U.S. business through a U.S. corporation.
 - **S2. Non-consolidation** — why the tax is levied claim by claim and not on consolidated net worth, and what that costs: Propositions S1–S4, including the restricted neutrality property P6.
 - **S3. Additional remarks and formal statements** — title dependence and the participation margin; how the paper applies open-refusal assessment, with a worked example, the components of the system (Table S8), and the site-right convention for real property; the formal statements on collection (Propositions S5–S6, Corollaries S1–S2); four further empirical predictions; the direct-claims baseline and wrappers.
 - **S4. Comparison with existing approaches** — the six properties P1–P6 around which earlier versions organized the results, and Table S2.

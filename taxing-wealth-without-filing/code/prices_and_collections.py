@@ -56,3 +56,11 @@ UC_FA = 1.9484
 print(f"\nunlisted corporations, Financial Accounts ${UC_FA:.2f}T: upper end {UC_FA*c*lift(k_stat):.3f} (survey value {UC*c*lift(k_stat):.3f});"
       f" baseline with it ${RE+EQ+UC_FA:.2f}T = {100*(RE+EQ+UC_FA)/NW:.1f}% of net worth")
 print(f"real property share of the net addition: {100*(RE+MORT)*c/(tot[3]-T):.0f}-{100*(RE+MORT)*c/(tot[2]-T):.0f}%")
+
+# partial exit: only the share m of the firm's value changes tax regime, the premium is lost on the whole firm
+print("\npartial exit, growth 3%: premium that keeps the firm = m x full threshold")
+full = (1 - k_stat) * (y - 0.03 + t) / (y - 0.03) - 1
+for m_ in (1.0, 0.5, 0.25):
+    print(f"  m={m_:.2f}: {100*m_*full:.1f}%")
+print(f"  at a premium of 16.5% the firm leaves only if m > {100*0.165/full:.1f}%")
+print(f"  share of profit taken by the value tax: level {100*t/(y+t):.0f}%, growth 3% {100*t/(y-0.03+t):.0f}%")
