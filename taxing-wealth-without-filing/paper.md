@@ -353,6 +353,8 @@ The equity in the base is that of corporations subject to the corporate income t
 
 Because netting is performed by market pricing rather than by the tax administration, no entity-level inspection, balance-sheet computation, or deduction schedule is required, and no shareholder files anything.
 
+Collection at the issuer also settles the treatment of derivatives. A derivative written on a share is in zero net supply. It moves exposure to the share from one party to another and leaves the share on the issuer's register, where it is diluted like every other share. Derivatives therefore change who bears the tax, not how much is collected.
+
 ## 6.3 Valuation: Open-Refusal Assessment
 
 The results of Sections 3–5 require only that registered claims admit an assessed value that a third party can verify without a report from the owner. They do not depend on the system that supplies it. Collection needs three things from that system: a current value on the register for every covered claim; a value that the owner's word cannot lower and that no official sets; and no obligation to sell. The paper takes these from the open-refusal assessment system developed in two companion papers. Demyanov (2026a) gives the theory and Demyanov (2026b) the implementation. This subsection describes the system only as far as collection uses it.
@@ -373,7 +375,7 @@ Table: Table 1. Open-refusal assessment: components and where they are developed
 | Finder's charge | Payment from the owner to a bidder whose refused bid raised the value, for as long as the higher value stands; it gives outsiders a reason to look for undervalued claims | Demyanov (2026b), "The open-refusal mechanism"; Demyanov (2026a), "The participation constraint and the finder's charge" |
 | Disclosure floor | A short certified abstract of accounts for private companies above a size threshold, so that outsiders can form bids | Demyanov (2026b), "The open-refusal mechanism" |
 | Several share classes | Conversion into a benchmark common-equity class; the conversion model is left open | Demyanov (2026b), "The open-refusal mechanism" |
-| Settlement | Payment in cash, in shares for listed issuers, or by capped deferral | Demyanov (2026b), "Settlement interface for recurring levies" |
+| Settlement | Payment in cash, or in shares for listed issuers; an unpaid charge stays attached to the claim | Section 6.4 of this paper. The deferral facility of Demyanov (2026b) is not used |
 | Accuracy | A bound on the understatement that survives an open offer; the assessment error in equilibrium | Demyanov (2026a), "Frictional analysis"; Demyanov (2026b), "Equilibrium analysis" |
 | Open questions | The equilibrium of bidder entry; the conversion model | Demyanov (2026a, 2026b) |
 
