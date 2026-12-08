@@ -53,10 +53,20 @@ if __name__ == "__main__":
     taxed = REAL_ESTATE + nc_real_estate_net + stock
     print(f"\nreal estate {100 * (REAL_ESTATE + nc_real_estate_net) / TOTAL:.1f}%, stock {100 * stock / TOTAL:.1f}%,"
           f" tax reaches {100 * taxed / TOTAL:.1f}%")
-    # S corporations, $5.3 trillion in the Survey of Consumer Finances in 2017 (Campbell and Robbins 2022),
-    # and the 3.6 percent of listed value in real estate investment trusts and partnerships are outside the base
-    lower = REAL_ESTATE + nc_real_estate_net + (stock - 5300.0) * (1 - 0.036)
-    print(f"without S corporations and listed pass-throughs: {100 * lower / TOTAL:.1f}%")
+    # Three groups of shares in the stock row are outside the base (Financial Accounts, table L.224,
+    # release of January 9, 2026, end of 2022, $ billion):
+    #   closely held S corporations, line 52;
+    #   shares issued abroad, line 30, as a share of what U.S. residents hold, line 31 less line 49
+    #   (the accounts do not give the share for households alone; it is assumed equal);
+    #   listed real estate investment trusts and partnerships, 3.6 percent of listed value.
+    S_CORP, FOREIGN, ALL_HOLDINGS, HELD_BY_FOREIGNERS = 6253.8, 10132.0, 65308.6, 10801.2
+    foreign_share = FOREIGN / (ALL_HOLDINGS - HELD_BY_FOREIGNERS)
+    covered_stock = (stock - S_CORP - foreign_share * stock) * (1 - 0.036)
+    lower = REAL_ESTATE + nc_real_estate_net + covered_stock
+    print(f"shares issued abroad: {100 * foreign_share:.1f}% of ${(ALL_HOLDINGS - HELD_BY_FOREIGNERS) / 1000:.1f}T held by U.S. residents")
+    print(f"without S corporations, foreign issuers and listed pass-throughs: {100 * lower / TOTAL:.1f}%")
+    print(f"same with S corporations at $5.3T (Survey of Consumer Finances, 2017): "
+          f"{100 * (REAL_ESTATE + nc_real_estate_net + (stock - 5300.0 - foreign_share * stock) * (1 - 0.036)) / TOTAL:.1f}%")
     print(f"real estate share of noncorporate business assets: {100 * NC_REAL_ESTATE / NC_ASSETS:.1f}%"
           f" (${NC_REAL_ESTATE / 1000:.1f}T of ${NC_ASSETS / 1000:.1f}T); equity ${NONCORP_EQUITY / 1000:.1f}T")
 

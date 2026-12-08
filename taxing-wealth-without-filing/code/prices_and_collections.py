@@ -42,3 +42,17 @@ print(f"\none-time loss: real property ${loss_re:.1f}T (gross of mortgages ${(t/
 print(f"added to the profit tax, all listed: value tax {M*c:.3f} + profit tax {T} = {M*c+T:.3f}")
 for g in (0.03, 0.05):
     print(f"growth {g}: replaced {100*((y-g)/((1-k_stat)*(y-g+t))-1):.0f}%, added {100*((y-g)/(y-g+t)-1):.0f}%, share of profit {100*t/(y-g+t):.0f}%")
+
+# Table 5: issuer exit when the tax replaces the corporate income tax (foreign profit tax 21 percent)
+print("\nTable 5: growth, premium that keeps the firm at 2.5%, indifference rate at premium 16.5% and 37%; same if the tax is added")
+for g in (0.0, 0.03, 0.05):
+    need = (1 - k_stat) * (y - g + t) / (y - g) - 1
+    ind = [(y - g) * ((1 + p) / (1 - k_stat) - 1) for p in (0.165, 0.37)]
+    print(f"  g={g:.2f}: premium {100*need:.1f}%; indifferent at {100*ind[0]:.2f}% / {100*ind[1]:.2f}%;"
+          f" added: premium {100*t/(y-g):.1f}%, indifferent at {100*0.165*(y-g):.2f}% / {100*0.37*(y-g):.2f}%")
+
+# unlisted corporations on the Financial Accounts value (L.224, line 53, end of 2022)
+UC_FA = 1.9484
+print(f"\nunlisted corporations, Financial Accounts ${UC_FA:.2f}T: upper end {UC_FA*c*lift(k_stat):.3f} (survey value {UC*c*lift(k_stat):.3f});"
+      f" baseline with it ${RE+EQ+UC_FA:.2f}T = {100*(RE+EQ+UC_FA)/NW:.1f}% of net worth")
+print(f"real property share of the net addition: {100*(RE+MORT)*c/(tot[3]-T):.0f}-{100*(RE+MORT)*c/(tot[2]-T):.0f}%")
