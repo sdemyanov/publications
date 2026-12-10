@@ -1,4 +1,4 @@
-"""What each class of household assets bears (Table 4 of the paper), and the inflation record.
+"""What each class of household assets bears (Table 3 of the paper), and the inflation record.
 
 Sources, all for the end of 2022, $ billion:
   Financial Accounts of the United States (Z.1), Board of Governors of the Federal Reserve System

@@ -18,7 +18,7 @@ print(f"private C share {share_C:.4f}; unlisted corporations ${UC:.2f}T; effecti
 print(f"listed corporations ${M:.2f}T = ${M_ALL}T - REITs ${REIT}T - partnerships ${PTP:.3f}T; left out {100*(REIT+PTP)/M_ALL:.1f}% of listed value, REITs alone {100*REIT/M_ALL:.1f}%; collection forgone if added ${(REIT+PTP)*c:.3f}T; household EQ share ${EQ*(REIT+PTP)/M_ALL:.2f}T = {100*EQ*(REIT+PTP)/M_ALL/NW:.2f}% of net worth")
 base = RE + EQ + UC
 print(f"baseline base ${base:.2f}T = {100*base/NW:.1f}% of net worth, {100*base/ASSETS:.1f}% of assets; lower bound {100*(RE+EQ)/NW:.1f}%; with funds ${base+FUND:.2f}T = {100*(base+FUND)/NW:.1f}% / {100*(base+FUND)/ASSETS:.1f}%")
-print("\nTable 2 (tax added): rate, price change, collection % of value, $T on base, % GDP")
+print("\nTable B4 (tax added): rate, price change, collection % of value, $T on base, % GDP")
 for r in (0.005, 0.01, 0.015, 0.02, 0.025, 0.03):
     cr = r * y / (y + r)
     print(f"  {100*r:.1f}  {-100*r/(y+r):6.1f}  {100*cr:.2f}  {cr*base:.2f}  {100*cr*base/GDP:.1f}")
@@ -66,8 +66,8 @@ print(f"added to the profit tax, all listed: value tax {M*c:.3f} + profit tax {T
 for g in (0.03, 0.05):
     print(f"growth {g}: replaced {100*((y-g)/((1-k_stat)*(y-g+t))-1):.0f}%, added {100*((y-g)/(y-g+t)-1):.0f}%, share of profit {100*t/(y-g+t):.0f}%")
 
-# Table 5: issuer exit when the tax replaces the corporate income tax (foreign profit tax 21 percent)
-print("\nTable 5: growth, premium that keeps the firm at 2.5%, indifference rate at premium 16.5% and 37%; same if the tax is added")
+# Table 4: issuer exit when the tax replaces the corporate income tax (foreign profit tax 21 percent)
+print("\nTable 4: growth, premium that keeps the firm at 2.5%, indifference rate at premium 16.5% and 37%; same if the tax is added")
 for g in (0.0, 0.03, 0.05):
     need = (1 - k_stat) * (y - g + t) / (y - g) - 1
     ind = [(y - g) * ((1 + p) / (1 - k_stat) - 1) for p in (0.165, 0.37)]
