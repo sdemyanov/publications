@@ -22,7 +22,7 @@ This paper studies the limiting case of that logic: a wealth tax in which the ta
 
 Owners have a private reason to do so. Registration makes a claim enforceable against third parties, transferable at market value, and usable as collateral, and it protects priority in dispute or insolvency (de Soto 2000; Arruñada 2003, 2012). For income, Kleven, Kreiner, and Saez (2016) show that firms' own record-keeping makes wages visible to the state. Here owners' own demand for verified title makes wealth visible. A tax on registered claims lowers the net gain from registering, so the base is chosen by the people who are taxed.
 
-The paper asks how that base responds to the rate. There are two responses, and they differ by asset. A parcel of land cannot leave its register: an unrecorded deed loses to any later buyer or creditor, and a sale passes the tax to the buyer. A higher rate lowers the price of the parcel and leaves it in the base. A corporation can leave: it can move its registration and listing to another country, and its whole issue of shares goes with it. A higher rate then lowers the base itself. The same rate thus produces a price response for one asset and a participation response for another. The paper models the second, takes the first from existing estimates, and puts U.S. numbers on both.
+The paper asks how that base responds to the rate. There are two responses, and they differ by asset. A parcel of land cannot leave its register: an unrecorded deed loses to any later buyer or creditor, and a sale passes the tax to the buyer. A higher rate lowers the price of the parcel and leaves it in the base. A corporation can leave: it can move its registration and listing to another country, and whatever part of its value it can place outside its U.S. corporations goes with it. A higher rate then lowers the base itself. The same rate thus produces a price response for one asset and a participation response for another. The paper models the second, takes the first from existing estimates, and puts U.S. numbers on both.
 
 *The model.* A claim earns an annual return $y$; a share $z$ of its value depends on legally verifiable title; and registration raises the fraction of that share the owner can realize. The registration advantage is the resulting return premium minus the tax rate $\tau$ (Section 4). Claims whose value depends little on title stay outside the base at any positive rate (Corollary 1). Where the advantage is positive, an owner registers once wealth passes a threshold and keeps only a bounded reserve outside the registry (Theorem 2), so the registered share converges to one as claims grow (Theorem 1), and a flat statutory rate yields an effective rate that rises toward it with claim size (Corollary 2). The threshold rises with the tax rate, so the registered base falls as the rate rises (Propositions 3 and 4). The government therefore trades rate against coverage, and the revenue-maximizing rate is interior (Theorem 3). The first-order condition is the standard one. What the model adds is where the elasticity comes from: the registration premium, the cost of entering a registry, and the owner's motive for keeping a reserve outside it. In the sense of Slemrod and Kopczuk (2002) it is an object of policy, and better registries and courts raise both the base and the revenue-maximizing rate (Proposition 8).
 
@@ -59,15 +59,17 @@ The direct base of tax unit $u$ is $B(u) \equiv \sum_c [V_c - S_c]_+$, summed ov
 
 Three features of the definition matter below. Attached senior claims are deducted because they are themselves covered and would otherwise be counted twice. Fixed nominal claims do not enter the direct base as assets and, for non-equity claims, do not reduce it as liabilities; general unsecured liabilities are not deductible either. Corporate equity, listed or unlisted, is taxed at the issuer on its market-assessed value. That value already reflects the entity's liabilities, so the tax administration computes nothing. Throughout, "taxing wealth without filing" means taxing the direct base without taxpayer filing, self-reporting, calculation, or remittance. Table 1 summarizes the base.
 
+
 Table: Table 1. The base by claim class
 
-| Claim class | In the base | Value | Collection |
-|:---------------------------|:-------------------|:-----------------|:---------------------------|
-| Listed corporations that pay the corporate income tax | Yes, in place of that tax | Exchange price | Share issuance by the issuer |
-| Unlisted corporations that pay the corporate income tax | Yes, in place of that tax | Open-refusal assessment | Cash from the issuer, or a charge on its share register |
+| Claim class | In base | Value | Collection |
+|:--------------------------------------|:------|:----------------------|:--------------------------------------|
+| Listed corporations that pay the corporate income tax | Yes | Exchange price | Share issuance by the issuer, in place of that tax |
+| Unlisted corporations that pay the corporate income tax | Yes | Open-refusal assessment | Cash from the issuer, in place of that tax |
 | Real property | Yes | Open-refusal assessment | Charge attached to the title |
-| Other registered claims not fixed in dollars | Yes | Market price or open-refusal assessment | Intermediary, or a charge attached to the claim |
+| Registered debt claims not fixed in dollars | Yes | Market price or assessment | Intermediary, or a charge attached to the claim |
 | Partnerships, S corporations, sole proprietorships; listed real estate investment trusts and publicly traded partnerships | No |  | Owners' income tax stays; their real property is taxed as real property |
+| Shares of foreign corporations | No |  | Their U.S. business is taxed through a U.S. corporation |
 | Claims fixed in dollars | No |  | None; they lose value to inflation |
 | Claims in no qualifying register | No |  | None; they forgo the gain from registration |
 
@@ -75,15 +77,17 @@ Table: Table 1. The base by claim class
 
 *Fixed nominal claims.* Fixed nominal claims are outside the tax base. Two statements concern the combined burden on nominal and other positions: Proposition 5 and the leverage remark in Section 6.3. Both assume that fixed nominal positions lose real value at an annual rate $\pi$ equal to the statutory rate. We call $\pi = \tau$ the *maintained benchmark*, and the loss of real value the *inflation leg* of the combined burden. Inflation is existing policy and needs no new instrument. The Federal Open Market Committee has held a stated goal of 2 percent a year for the price index of personal consumption expenditures since January 2012 and reaffirmed it in January 2026 (Federal Open Market Committee 2026). From January 2012 to October 2026 that index rose by 2.4 percent a year on average: by 1.3 percent a year before 2020 and by 3.6 percent after (Bureau of Economic Analysis 2026). The rate of 2.5 percent used in Section 7 is close to this record. Part of the interest on a nominal claim compensates its holder for expected inflation, in the same way that the lower price of a covered claim compensates its buyer for the tax (Section 7.1); in both cases the levy is taken each year from the value of the claim. The paper takes inflation as given and does not model monetary policy. None of the results on participation, coverage, the revenue-maximizing rate, or collection uses the benchmark.
 
-*Claims not fixed in dollars.* A registered claim that is not fixed in dollars is in the base and bears $\tau$. This covers claims indexed to prices, such as Treasury inflation-protected securities, of which \$2.1 trillion were outstanding at the end of fiscal year 2025 (U.S. Department of the Treasury 2026). Left outside the base, they would be the one asset that the tax does not reach, that inflation does not erode, and that carries no default risk. It also covers claims fixed in another currency. The statute recognizes one currency, as the income tax does (26 U.S.C. §§985 and 988), so a bond or deposit in another currency that a U.S. register records is in the base, whatever the inflation of its own currency. Held in a foreign register, it is in non-covered form, like any other claim recorded there (Section 4). Section S1.4 of the Supplementary Appendix gives the detail.
+*Claims not fixed in dollars.* A registered debt claim that is not fixed in dollars is in the base and bears $\tau$. This covers claims indexed to prices, such as Treasury inflation-protected securities, of which \$2.1 trillion were outstanding at the end of fiscal year 2025 (U.S. Department of the Treasury 2026). Left outside the base, they would be the one asset that the tax does not reach, that inflation does not erode, and that carries no default risk. It also covers claims fixed in another currency. The statute recognizes one currency, as the income tax does (26 U.S.C. §§985 and 988), so a bond or deposit in another currency that a U.S. register records is in the base, whatever the inflation of its own currency. Held in a foreign register, it is in non-covered form, like any other claim recorded there (Section 4). Section S1.4 of the Supplementary Appendix gives the detail.
 
 *Example (a mortgaged house).* A house is worth 100 and carries an ordinary fixed-dollar mortgage of 60. The mortgage is a fixed nominal claim, so the direct base is 100 and the tax is collected on 100. Under the maintained benchmark, inflation erodes the debt by $\tau$ times 60 a year. The owner's combined burden is then $\tau$ times 40, the value of the house net of the mortgage, and the lender bears $\tau$ times 60 (Section 6.3). If the loan is instead an indexed claim that the register records as senior, it is an attached senior claim: the owner's direct base is 40, and the lender's claim of 60 is itself in the base.
 
 *Business claims.* Among claims on businesses, the statutory base contains the equity of corporations that are subject to the corporate income tax, listed or unlisted. For them the tax replaces the corporate income tax, so that a business is taxed at the level of the firm and not on its owners' returns (Section 7.3). A business that pays no corporate income tax is outside the statutory base, whether or not it is listed. This covers partnerships, S corporations, and the businesses of sole proprietors, and also listed real estate investment trusts and publicly traded partnerships. Their profit is taxed in the hands of their owners, and that tax stays in place. Real property that such a business holds is in the base as real property.
 
-*Which corporations.* A corporation is in the base if the income tax treats it as domestic: it is created or organized in the United States or under the law of a State, or it is a foreign parent that the rule on expatriated entities treats as domestic (26 U.S.C. §§7701(a)(4) and 7874). The design adds one rule. A foreign company may carry on a business in the United States only through a U.S. corporation. Every business there then has shares on a U.S. register, and none is left to be taxed on its profit as a branch, which would require a return (Section S1.5).
+*Which corporations.* A corporation is in the base if the income tax treats it as domestic: it is created or organized in the United States or under the law of a State, or it is a foreign parent that the rule on expatriated entities treats as domestic (26 U.S.C. §§7701(a)(4) and 7874). The design adds one rule. A foreign company may carry on a business in the United States only through a U.S. corporation. Every business there then has shares on a U.S. register, and none is left to be taxed on its profit as a branch, which would require a return (Section S1.5). Shares of a foreign corporation are themselves outside the base, even when a U.S. register records them. The tax on equity stands in place of the corporate income tax, and what a foreign corporation earns in the United States is taxed through the U.S. corporation that holds its business there.
 
-*Claim by claim.* The design taxes each covered claim separately. A covered claim bears the same rate $\tau$ whoever holds it, so when a corporation holds covered claims of its own, such as recorded real property, those claims bear $\tau$ in addition to the tax on the corporation's equity (Proposition S1). Relative to a tax on consolidated net worth, this is a layered burden. The alternative is worse: if covered claims held by entities were exempt, moving an asset into an entity would shelter it from the tax. Owning and renting are also treated alike, since the title is taxed whether the user owns the asset or rents it from a separately taxed lessor (Proposition S3). Two rules that a register can verify limit the duplication. A *pure holding conduit*, an entity whose value comes only from registered claims it holds, has its own equity disregarded (Definition S11), and attached senior claims are netted as in Definition 1. The same holds for a group of corporations. A parent that runs a business and holds an operating subsidiary bears $\tau$ on its own equity and on the subsidiary's. The income tax does not impose this second layer today on a group that files a consolidated return (26 U.S.C. §§243 and 1504). The design imposes it by intent. A layer that the owners keep must be worth $\tau$ a year to them, so a group keeps the layers it needs and drops the rest: it merges a subsidiary into its parent, or makes the parent a pure holding conduit. Chains of entities, a common means of obscuring who owns what, become costly to maintain. Where a subsidiary has other owners and cannot be merged, the second layer on the parent's stake remains as a cost. Liability is unchanged by any rearrangement of holders and legal containers that leaves the vector of covered claim values unchanged (Proposition S4; Section S2 of the Supplementary Appendix).
+*Claim by claim.* The design taxes each covered claim separately. A covered claim bears the same rate $\tau$ whoever holds it, so when a corporation holds covered claims of its own, such as recorded real property, those claims bear $\tau$ in addition to the tax on the corporation's equity (Proposition S1). Relative to a tax on consolidated net worth, this is a layered burden. The alternative is worse: if covered claims held by entities were exempt, moving an asset into an entity would shelter it from the tax. Owning and renting are also treated alike, since the title is taxed whether the user owns the asset or rents it from a separately taxed lessor (Proposition S3). Two rules that a register can verify limit the duplication. A *pure holding conduit*, an entity whose value comes only from registered claims it holds, has its own equity disregarded (Definition S11), and attached senior claims are netted as in Definition 1. Liability is unchanged by any rearrangement of holders and legal containers that leaves the vector of covered claim values unchanged (Proposition S4; Section S2 of the Supplementary Appendix).
+
+*Groups of corporations.* The layered burden extends to corporate groups. A parent that runs a business and holds an operating subsidiary bears $\tau$ on its own equity and on the subsidiary's. The income tax does not impose this second layer today on a group that files a consolidated return (26 U.S.C. §§243 and 1504). The design imposes it by intent. A layer that the owners keep must be worth $\tau$ a year to them, so a group keeps the layers it needs and drops the rest: it merges a subsidiary into its parent, or moves the parent's own business into a subsidiary so that the parent is a pure holding conduit. Chains of entities, a common means of obscuring who owns what, become costly to maintain. Where a subsidiary has other owners and cannot be merged, the second layer on the parent's stake remains as a cost.
 
 # 3. Collection and Valuation
 
@@ -95,11 +99,11 @@ One existing tax already works this way. The property tax is assessed without a 
 
 *Corporate equity.* The tax is collected at the issuer on the value of its equity. A listed issuer transfers value equal to $\tau$ times its pre-dilution equity value to the government by issuing shares, and the government sells them on the open market. The company pays no cash, disputes no valuation, and makes no compliance decision: the assessment is the market price. Saez and Zucman (2019, 2022) proposed this mechanism for listed stock. An unlisted corporation pays $\tau$ on its assessed equity value in cash. Where it lacks the cash, the liability is recorded as a charge on its share register, and persistent delinquency leads to dilution or to a sale supervised by the registry. In both cases the value of equity already reflects the firm's liabilities, so the administration inspects no balance sheet and no shareholder files anything.
 
-Collection at the issuer has three consequences that later sections use. First, it reaches shares wherever they are held: in funds, in retirement accounts, and by foreign investors (Section 7.1). Second, it settles the treatment of derivatives. A derivative written on a share is in zero net supply. It moves exposure to the share from one party to another and leaves the share on the issuer's register, where it is diluted like every other share. Derivatives therefore change who bears the tax, not how much is collected. Third, it separates the two responses to the rate. A shareholder who sells passes the tax to the buyer at a lower price, and the share stays in the base. An issuer that moves its registration to another country takes its whole issue out of the base (Section 7.2).
+Collection at the issuer has three consequences that later sections use. First, it reaches shares wherever they are held: in funds, in retirement accounts, and by foreign investors (Section 7.1). Second, it settles the treatment of derivatives. A derivative written on a share is in zero net supply. It moves exposure to the share from one party to another and leaves the share on the issuer's register, where it is diluted like every other share. Derivatives therefore change who bears the tax, not how much is collected. Third, it separates the two responses to the rate. A shareholder who sells passes the tax to the buyer at a lower price, and the share stays in the base. An issuer that moves its registration to another country takes out of the base whatever part of its value it can place outside its U.S. corporations (Section 7.2).
 
 *Other registered claims.* For real property and other covered claims, liability is computed from the register and remitted through linked payment systems where they exist. Where none exists, the liability is recorded as a charge attached to the claim, and the recorded holder has a statutory window in which to settle. Until the charge is paid, the claim cannot be transferred, refinanced, or deregistered free of it. After the window, the registry enforces the charge, in the last resort by sale.
 
-*The recorded holder.* Liability attaches to the holder that the register records, or to the issuer or intermediary that remits. Because the rate is uniform and fixed nominal debts are not deductible, the system needs to know neither how a loan was used nor who stands behind an entity. The tax therefore does not depend on reports of beneficial owners of the kind that the Corporate Transparency Act required of domestic companies until a rule of March 2025, made final in August 2026, removed the requirement. Ownership behind entities would become necessary only for household aggregation, progressive schedules, or exemptions tied to persons, and each of these would move beyond the flat tax on claims studied here. Section S3.3 of the Supplementary Appendix states the collection rules formally.
+*The recorded holder.* Liability attaches to the holder that the register records, or to the issuer or intermediary that remits. Because the rate is uniform and fixed nominal debts are not deductible, assessment and collection need neither the use to which a loan was put nor the identity of whoever stands behind an entity. The tax therefore does not depend on reports of beneficial owners of the kind that the Corporate Transparency Act required of domestic companies until a rule of March 2025, made final in August 2026, removed the requirement. Ownership behind entities would become necessary only for household aggregation, progressive schedules, or exemptions tied to persons, and each of these would move beyond the flat tax on claims studied here. Section S3.3 of the Supplementary Appendix states the collection rules formally.
 
 ## 3.2 Valuation
 
@@ -108,6 +112,7 @@ Listed securities are valued at the exchange price. Every other covered claim ne
 The asymmetry between the two directions is what replaces the taxpayer's report. An owner's word is enough to raise a value, because it costs the owner tax. To lower a value, the owner must offer the asset to the market at the lower price and find no buyer. Collection uses three properties of the rule: no report by the taxpayer can lower the tax, no official sets a value, and no one is obliged to sell. The last separates it from the declared-value designs of Harberger (1965) and Posner and Weyl (2018).
 
 The rule yields a value that can be verified, not one that is always right. A value on the register can sit below what outside bids would enforce, by up to what it costs an outsider to study the asset and bid. That gap is a dollar amount, so it is small for a large asset and large for a small one (Demyanov 2026a, 2026b). Price discovery is thickest for listed equity, well developed for real property, and thinnest for unlisted corporations, and Section 7.1 carries the resulting range into the revenue numbers. Section S3.2 of the Supplementary Appendix gives a worked example, the components of the system, and its application to real property.
+
 
 # 4. The Registration Advantage
 
@@ -299,6 +304,8 @@ This subsection is the first of the two places where the maintained benchmark $\
 *Proof.* Since $W(u) = B(u) + M(u) + E(u)$, dividing by $W(u)$ gives $T^{\mathrm{eff}}(u)/W(u) = \tau\,(1 - E(u)/W(u))$. $\square$
 
 *Interpretation.* Proposition 5 is conditional. Theorem 1 supports it: within verification-dominant claim classes, large claims are held overwhelmingly in covered form. But it also needs $E(u)/W(u) \to 0$ for households in the upper tail, which the claim-level model does not imply: wealth in excluded positions, and any gap between the claim-by-claim base and consolidated wealth, must be negligible there. The result does not extend to arbitrary levered portfolios. For households that borrow heavily against covered equity, the direct base can exceed net wealth, because borrowing by shareholders is not deducted under issuer-level collection (Section 3.1).
+
+
 # 6. The Covered Base and the Government's Problem
 
 This section takes the endogenous base $B(\tau)$ from Section 5 and characterizes the government's revenue-maximizing tax rate.
@@ -351,17 +358,19 @@ A uniform rate and continuous assessment have three further implications.
 
 The revenue-maximizing rate $\tau^{rev}$ need not coincide with expected inflation. When $\tau^{rev} \ne \pi$, the government faces a trade-off between revenue maximization (Theorem 3) and cross-asset neutrality.
 
+
 # 7. Prices, Collections, and the Ceiling on the Rate
 
 This section works through what a given rate collects and where collections stop rising. The numbers are accounting, not estimates of the model, and the source of each is stated as it enters.
 
-*Data.* The 2022 Survey of Consumer Finances gives what households hold in their own names, by claim class; the base built from it is \$54.44 trillion (Appendix B). The Financial Accounts of the United States for the end of 2022 give the whole household balance sheet, including what households hold through funds, retirement accounts, and unincorporated businesses (Board of Governors of the Federal Reserve System 2026). The market value of listed domestic companies and the receipts of the corporate income tax give the corporate base counted over all holders (World Bank n.d.; Congressional Budget Office 2023). The real return is $y = 0.07$: across 16 advanced economies from 1870 to 2015, real total returns on equity and on housing both averaged about 7 percent a year (Jordà et al. 2019). Gross domestic product in 2022 was \$25.74 trillion (Bureau of Economic Analysis 2023). Registration and investment are held fixed in Section 7.1; Sections 7.2 and 7.3 ask where that assumption fails.
+*Data.* The 2022 Survey of Consumer Finances gives what households hold in their own names, by claim class; the base built from it is \$54.44 trillion (Appendix B). The Financial Accounts of the United States for the end of 2022 give the whole household balance sheet, including what households hold through funds, retirement accounts, and unincorporated businesses (Board of Governors of the Federal Reserve System 2026). The market value of listed domestic companies and the receipts of the corporate income tax give the corporate base counted over all holders (World Bank n.d.; Congressional Budget Office 2023). The real return is $y = 0.07$: across 16 advanced economies from 1870 to 2015, real total returns on equity and on housing both averaged about 7 percent a year (Jordà et al. 2019). Gross domestic product in 2022 was \$25.74 trillion (Bureau of Economic Analysis 2023a). Registration and investment are held fixed in Section 7.1; Sections 7.2 and 7.3 ask where that assumption fails.
 
 ## 7.1 Prices and Collections at Different Rates
 
 For listed stock, which is taxed at the issuer, and for recorded U.S. real property, the owner has no non-covered form of the same asset. A share exists only in the issuer's register, and an unrecorded deed loses to any later purchaser or creditor. An owner can leave such an asset only by selling it, and the buyer then holds a claim that carries the tax. What adjusts is the price. By Proposition 7, a claim with constant real cash flow is worth $V(\tau) = V(0)\,y/(y+\tau)$, and the tax collects $\tau V(\tau) = V(0)\,\tau y/(y+\tau)$ a year.
 
 That a tax on asset value is capitalized into the price is documented for the property tax. Oates (1969) estimated capitalization of about two-thirds; Palmon and Smith (1998), using differences in tax rates among districts with the same public services, cannot reject full capitalization. For listed equity the formula applies the same present-value arithmetic and is not an estimate.
+
 
 Table: Table 2. Prices and collections at different statutory rates
 
@@ -380,6 +389,7 @@ The row at 2.5 percent corresponds to the maintained benchmark of Section 2 with
 
 The tax is added in this way for real property. For corporations it replaces the corporate income tax, so the price of their stock falls less, by 7 to 15 percent, and the tax collects more per dollar of pre-tax value (Section 7.3). Table 3 applies both cases to the claim classes of Appendix B at a rate of 2.5 percent.
 
+
 Table: Table 3. Base, prices, and collections at a 2.5 percent rate, by claim class
 
 | Claim class | Pre-tax value (\$ trillion) | Price change (%) | Collection, household holdings (\$ trillion per year) | Collection, all holders (\$ trillion per year) |
@@ -391,7 +401,7 @@ Table: Table 3. Base, prices, and collections at a 2.5 percent rate, by claim cl
 | Corporate income tax replaced |  |  |  | −0.43 |
 | Net addition to revenue |  |  |  | 1.38–1.54 |
 
-*Note:* Class values are from Appendix B.2. For real property the tax is added and collects 1.84 percent of pre-tax value. For corporations it replaces the corporate income tax; the two ends of each range take the rate that corporations pay as 13.5 and 21 percent (Section 7.3), and the lower end for unlisted corporations is the case in which no value is on the register. The last column takes real property at full value and listed stock as all listed domestic corporations. Directly held stock in the survey includes shares of listed real estate investment trusts and publicly traded partnerships, which are outside the base. They are about 4 percent of listed value and are not removed from the household column; the last column removes them. Totals are computed before rounding.
+*Note:* Class values are from Appendix B.2. For real property the tax is added and collects 1.84 percent of pre-tax value. For corporations it replaces the corporate income tax; the two ends of each range take the rate that corporations pay as 13.5 and 21 percent (Section 7.3), and the lower end for unlisted corporations is the case in which no value is on the register. The last column takes real property at full value and listed stock as all listed domestic corporations. Directly held stock in the survey includes shares of listed real estate investment trusts and publicly traded partnerships, which are outside the base. They are about 4 percent of listed value and are not removed from the household column; the last column removes them. The last column does not count unlisted U.S. corporations owned by foreign companies or by other holders that are not households. They are in the base, so the column understates collections; for scale, foreign direct investment in the United States stood at \$5.25 trillion at historical cost at the end of 2022 (Bureau of Economic Analysis 2023b). Totals are computed before rounding.
 
 Real property is 74 percent of the base and yields \$0.74 trillion of the roughly \$1.0 trillion collected on household holdings. It cannot leave the register, so the exit margin of Section 7.2 concerns only the two equity rows. Real property is measured here net of mortgage debt, which corresponds to the burden on owners under the maintained benchmark (Section 2). The tax itself is collected on the full value of a mortgaged property. With household mortgage debt of \$13.16 trillion (Table B3), collections are about \$0.24 trillion higher, and under the benchmark mortgage lenders bear that part through inflation.
 
@@ -402,6 +412,7 @@ The last column of Table 3 counts the same classes more widely. Real property is
 Tables 3 and 4 count the same design against different totals, and their shares should not be compared directly. Table 3 starts from what households hold in their own names, \$54.44 trillion, which is 39.1 percent of household net worth and 34.9 percent of household assets (Table B1). It leaves out stock held through funds and retirement accounts and the real property of unincorporated businesses, both of which the tax reaches. Table 4 counts those against all household assets in the Financial Accounts, \$154.1 trillion, with no debt deducted. The last column of Table 3 is wider again: it adds stock held by foreign investors, pension funds, and other holders that are not U.S. households.
 
 Table 4 shows what each class of household assets bears. Three adjustments are made to the household balance sheet in the Financial Accounts. Stock held through mutual funds, life insurers, and defined-contribution retirement accounts is counted with stock held directly, since the tax is collected at the issuer. Bonds held in the same way are counted with fixed-dollar claims. And household equity in noncorporate business, \$16.0 trillion, is divided according to what those businesses own. Real estate is \$17.3 trillion of their \$27.9 trillion of assets, and it bears the tax on the title.
+
 
 Table: Table 4. What each class of household assets bears, end of 2022
 
@@ -426,7 +437,7 @@ Owners as a group cannot leave the taxed classes. Every parcel and every share i
 
 The one-time loss falls mainly on real property. At 2.5 percent it is about \$10.6 trillion on household real property net of mortgage debt, against \$1.0 to \$2.1 trillion on the corporate stock that households hold directly, because for corporations the tax replaces a tax they already pay. Households whose wealth is mostly home equity therefore lose the largest share of their wealth. Table B2 shows how covered claims are distributed in a scenario that counts one-half of private business equity: they are 69.7 percent of net worth for the bottom half of households and 46.2 percent for the top 1 percent. Under the baseline the share at the top is lower, since private business is concentrated there. The within-class result of Corollary 2 does not by itself make the burden rise with household wealth.
 
-Three qualifications apply. If part of the 7 percent return is real growth of the cash flow, the rate that enters the formula is the current yield: with a yield of 5 percent, the price falls by 33 percent at a rate of 2.5 percent, and the tax collects 1.67 percent of pre-tax value. Foreign investors owned about 40 percent of U.S. corporate equity in 2019 (Rosenthal and Burke 2020); their shares bear a tax collected at the issuer and appear only in the last column of Table 3. And the calculation is partial equilibrium: over time investment and construction respond, and part of the burden moves from owners to others.
+Three qualifications apply. If part of the 7 percent return is real growth of the cash flow, the rate that enters the formula is the current yield: with a yield of 5 percent, the price falls by 33 percent at a rate of 2.5 percent, and the tax collects 1.67 percent of pre-tax value. Foreign investors owned about 40 percent of U.S. corporate equity in 2019, counting portfolio holdings and direct investment together (Rosenthal and Burke 2020). Their portfolio shares bear a tax collected at the issuer and appear only in the last column of Table 3. And the calculation is partial equilibrium: over time investment and construction respond, and part of the burden moves from owners to others.
 
 ## 7.2 Where Collections Stop Rising: Issuer Exit
 
@@ -435,6 +446,7 @@ Real property cannot leave the register. An issuer can: it can move its registra
 Two measures bear on $p$. Among foreign firms, those listed in the United States at the end of 1997 had a Tobin's q 16.5 percent above that of firms from the same country that were not, and 37 percent above for those listed on a U.S. exchange (Doidge, Karolyi, and Stulz 2004). At $y = 0.07$ these premia correspond to rates of 1.2 and 2.6 percent a year. Among investors, portfolio shares imply behavior as if domestic equity returned several hundred basis points a year more than foreign equity (French and Poterba 1991). Both measures come from foreign firms that chose to list in the United States and from investor portfolios, not from U.S. firms deciding whether to leave, for which exit is probably more costly. With that caveat, they place the registration premium for issuers between about 1 and 3 percent of value a year. A tax of 2.5 percent added to the corporate income tax would lie inside this range, near its upper end.
 
 The design replaces the corporate income tax, however, and a firm that leaves pays a profit tax elsewhere. Let profit $\Pi$ grow at a real rate $g$ in either place. The firm is worth $(1+p)\,\Pi/(y-g+\tau)$ if it stays and $0.79\,\Pi/(y-g)$ if it leaves for a country that taxes profit at 21 percent, close to the 21.2 percent at which statutory rates abroad average (OECD 2026). It stays if $1+p > 0.79\,(y-g+\tau)/(y-g)$. Table 5 gives both sides of that condition.
+
 
 Table: Table 5. Exit of a whole firm when the tax replaces the corporate income tax
 
@@ -504,6 +516,8 @@ A wealth tax assessed from registries and collected by intermediaries leaves the
 *Limits.* The numbers hold registration and investment fixed and are partial equilibrium: over time investment and construction respond, and part of the burden moves from owners to others. The paper does not study a full anti-avoidance equilibrium or solve a welfare problem. Assessment is strongest for listed equity, intermediate for real property, and thinnest for unlisted corporations. Where the tax is added, as for real property, its capitalization is a one-time loss to current owners, and households whose wealth is mostly home equity lose the largest share. The statements about the combined burden hold only while inflation stays near the statutory rate; the Federal Reserve's goal is 2 percent, and the average since 2012 is 2.4 percent. The registration premium, on which the quantitative content rests, is not estimated here. And the design does not reach sales into the United States by a firm that has no business there. A tax apportioned by the share of sales would need a number that the firm reports. A fee at the border, withheld by the payer's bank, would not, but it is a separate instrument outside this paper.
 
 The broader implication concerns how economists frame wealth-tax administration. The canonical model treats compliance as honest reporting within a declared base. For claims held in registers, the prior question is whether owners choose to hold wealth there. They do, because registration raises the value of a claim, and the same act makes the claim visible. The policy problem then shifts from enforcing honest reporting to choosing $\tau$ against a trade-off between rate and coverage that owners' choice to register creates.
+
+
 # Appendix A. Proofs
 
 This appendix contains the proofs omitted from Section 5.
@@ -535,6 +549,7 @@ So non-coverage strictly dominates.
 $$\frac{\partial w^*}{\partial z} = \frac{K_z - (w^* - \bar{n})\Delta_z}{\Delta - \omega'(w^*)}, \qquad \frac{\partial w^*}{\partial q} = \frac{K_q - (w^* - \bar{n})\Delta_q}{\Delta - \omega'(w^*)}.$$
 
 The denominator is positive. The numerator for $z$ is $K_z - (w^* - \bar{n})\Delta_z$: the first term captures the effect of $z$ on the fixed cost of registration, and the second captures the benefit through $\Delta$. If $K$ is independent of $(z, q)$, then $K_z = K_q = 0$ and the signs follow from $\Delta_z > 0$ and $\Delta_q \ge 0$ (Proposition 1). $\square$
+
 
 # Appendix B. U.S. Household Covered-Base Accounting Exercise
 
@@ -574,6 +589,7 @@ The real-estate block nets residential mortgage debt. This is stricter than Defi
 
 ## B.2 Aggregate Results
 
+
 Table: Table B1. Aggregate covered-base accounting exercise
 
 | Scenario | Covered base | % of net worth | SE | % of assets | SE |
@@ -588,6 +604,7 @@ Implied total net worth: \$139.1T. Implied total assets: \$155.8T. Both consiste
 The components behind the scenarios are RE \$40.16T, EQ \$11.04T, BUS \$30.77T, and FUND \$14.46T. They are derived from the totals for the lower bound and for the scenario with half of private business, both computed from the micro file, and from the SCF total of \$25.50T for directly held equities and mutual funds in Table B3, and are accurate to rounding.
 
 ## B.3 Distribution by Wealth Group
+
 
 Table: Table B2. Distribution of the covered base by wealth group, with half of private business
 
@@ -610,6 +627,7 @@ The 39.1 percent baseline measures claims that households hold in their own name
 
 ## B.5 Macro Reconciliation
 
+
 Table: Table B3. Macro reconciliation: SCF vs. Z.1 B.101.h (2022 Q4)
 
 | Item | SCF | Z.1 | Ratio |
@@ -622,6 +640,7 @@ Table: Table B3. Macro reconciliation: SCF vs. Z.1 B.101.h (2022 Q4)
 | Residential mortgages | \$13.16T | \$12.65T | 1.04 |
 
 SCF = weighted population totals from the 2022 summary extract. Z.1 = Financial Accounts table B.101.h, households only, 2022 Q4. Broad aggregates reconcile within 1–3%. Component-level ratios range from 0.75 (equities and mutual funds, where the SCF is known to undercount indirect holdings) to 1.93 (other equity, where the SCF BUS concept is broader than the Z.1 line item). No rescaling is applied.
+
 
 # References
 
@@ -648,7 +667,9 @@ Bricker, J., Moore, K.B. and Volz, A.H., 2025. Rates of return on private and pu
 
 Brülhart, M., Gruber, J., Krapf, M. and Schmidheiny, K., 2022. Behavioral responses to wealth taxes: Evidence from Switzerland. *American Economic Journal: Economic Policy*, 14(4), pp. 111–150.
 
-Bureau of Economic Analysis, 2023. Updated summary of NIPA methodologies. *Survey of Current Business*, December 2023.
+Bureau of Economic Analysis, 2023a. Updated summary of NIPA methodologies. *Survey of Current Business*, December 2023.
+
+Bureau of Economic Analysis, 2023b. Direct investment by country and industry, 2022. News release BEA 23–32, July 20, 2023.
 
 Bureau of Economic Analysis, 2026. Personal consumption expenditures: Chain-type price index, monthly, January 2012 to October 2026. Retrieved from FRED, Federal Reserve Bank of St. Louis, series PCEPI, as updated November 25, 2026.
 
@@ -763,3 +784,4 @@ U.S. Department of the Treasury, 2026. *Financial Report of the United States Go
 World Bank, n.d. Market capitalization of listed domestic companies (current US\$), United States. World Development Indicators, series CM.MKT.LCAP.CD.
 
 **Legal authorities.** Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting; Internal Revenue Code, 26 U.S.C. §11(b), on the corporate income tax rate, §1, on individual income tax rates, §199A, on the deduction for qualified business income, §243, on dividends received by corporations, §§856 and 857, on real estate investment trusts, §§985 and 988, on the functional currency and transactions in other currencies, §1361, on eligibility to be an S corporation, §1504, on affiliated groups of corporations, §7701(a)(4), on domestic corporations, §7704, on publicly traded partnerships, and §7874, on expatriated entities and their foreign parents.
+
