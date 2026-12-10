@@ -37,8 +37,31 @@ for n, v in rows.items():
 print(f"  {'Total':22s} household {tot[0]:.3f}-{tot[1]:.3f}   all holders {tot[2]:.3f}-{tot[3]:.3f}")
 print(f"  net of corporate tax replaced: {tot[2]-T:.3f}-{tot[3]-T:.3f}; % GDP household {100*tot[0]/GDP:.1f}-{100*tot[1]/GDP:.1f}, all {100*tot[2]/GDP:.1f}-{100*tot[3]/GDP:.1f}, net {100*(tot[2]-T)/GDP:.1f}-{100*(tot[3]-T)/GDP:.1f}")
 print(f"  unlisted corporations at effective rate: {UC*c*lift(k_eff):.3f}; without lift {UC*c:.3f}")
-loss_re = (t / (y + t)) * RE
-print(f"\none-time loss: real property ${loss_re:.1f}T (gross of mortgages ${(t/(y+t))*(RE+MORT):.1f}T); listed household ${-price(k_stat)*EQ:.1f}-{-price(k_eff)*EQ:.1f}T; unlisted ${-price(k_stat)*UC:.1f}-{-price(k_eff)*UC:.1f}T; total ${loss_re - price(k_stat)*(EQ+UC):.1f}-{loss_re - price(k_eff)*(EQ+UC):.1f}T; all listed ${-price(k_stat)*M:.1f}-{-price(k_eff)*M:.1f}T")
+loss_re = (t / (y + t)) * (RE + MORT)   # the price falls on the full value; mortgage debt is fixed in dollars
+print(f"\none-time loss: real property ${loss_re:.1f}T on full value ${RE+MORT:.2f}T = {100*loss_re/RE:.0f}% of owners' equity ${RE:.2f}T; listed household ${-price(k_stat)*EQ:.1f}-{-price(k_eff)*EQ:.1f}T; unlisted ${-price(k_stat)*UC:.1f}-{-price(k_eff)*UC:.1f}T; corporate stock held directly ${-price(k_stat)*(EQ+UC):.2f}-{-price(k_eff)*(EQ+UC):.2f}T; total ${loss_re - price(k_stat)*(EQ+UC):.1f}-{loss_re - price(k_eff)*(EQ+UC):.1f}T; all listed ${-price(k_stat)*M:.1f}-{-price(k_eff)*M:.1f}T")
+# Real property under the minimum: the existing property tax on a parcel counts toward 2.5 percent of its value.
+# With an existing rate t0 < t the value becomes V(0)(y+t0)/(y+t): the price falls by (t-t0)/(y+t) and the
+# addition to collections is V(0) y (t-t0)/(y+t), the share 1 - t0/t of what the tax collects when added in full.
+# 2023 American Community Survey: $352.3 billion of real estate taxes on owner-occupied homes worth $38.8 trillion (Wade 2024).
+t0 = 352.3 / 38800.0
+cf = y * (t - t0) / (y + t)
+fall_f = (t - t0) / (y + t)
+corp = [tot[2] - (RE + MORT) * c, tot[3] - (RE + MORT) * c]          # corporate rows, all holders
+corp_h = [tot[0] - RE * c, tot[1] - RE * c]                          # corporate rows, household holdings
+print(f"\nminimum on real property: existing rate {100*t0:.3f}%, price change -{100*fall_f:.1f}%, addition {100*cf:.3f}% of value (share {cf/c:.3f} of the added tax)")
+print(f"  real property: household {RE*cf:.3f}, all holders {(RE+MORT)*cf:.3f}, mortgaged part {MORT*cf:.3f}")
+print(f"  total: household {corp_h[0]+RE*cf:.3f}-{corp_h[1]+RE*cf:.3f}, all holders {corp[0]+(RE+MORT)*cf:.3f}-{corp[1]+(RE+MORT)*cf:.3f}")
+net_f = [corp[0] + (RE + MORT) * cf - T, corp[1] + (RE + MORT) * cf - T]
+print(f"  net addition {net_f[0]:.3f}-{net_f[1]:.3f}; corporate rows less the corporate tax replaced {corp[0]-T:.3f}-{corp[1]-T:.3f}; real property share {100*(RE+MORT)*cf/net_f[1]:.0f}-{100*(RE+MORT)*cf/net_f[0]:.0f}%")
+print(f"  % GDP: household {100*(corp_h[0]+RE*cf)/GDP:.1f}-{100*(corp_h[1]+RE*cf)/GDP:.1f}, all holders {100*(corp[0]+(RE+MORT)*cf)/GDP:.1f}-{100*(corp[1]+(RE+MORT)*cf)/GDP:.1f}, net {100*net_f[0]/GDP:.1f}-{100*net_f[1]/GDP:.1f}")
+print(f"  real property in the household total: {100*RE*cf/(corp_h[1]+RE*cf):.0f}-{100*RE*cf/(corp_h[0]+RE*cf):.0f}%")
+loss_f = fall_f * (RE + MORT)
+print(f"  one-time loss on real property ${loss_f:.1f}T = {100*loss_f/RE:.0f}% of owners' equity; total with corporate stock held directly ${loss_f - price(k_stat)*(EQ+UC):.1f}-{loss_f - price(k_eff)*(EQ+UC):.1f}T")
+for name, per1000 in (("Illinois", 18.25), ("Hawaii", 3.18), ("Monroe County, New York", 26.27)):
+    r0 = per1000 / 1000
+    print(f"  {name}: existing rate {100*r0:.2f}%, price change -{100*max(0, t-r0)/(y+t):.1f}%")
+yy = 0.05
+print(f"  with a current yield of 5%: added tax price -{100*t/(yy+t):.0f}%, collects {100*t*yy/(yy+t):.2f}%; minimum price -{100*(t-t0)/(yy+t):.0f}%, adds {100*yy*(t-t0)/(yy+t):.2f}%")
 print(f"added to the profit tax, all listed: value tax {M*c:.3f} + profit tax {T} = {M*c+T:.3f}")
 for g in (0.03, 0.05):
     print(f"growth {g}: replaced {100*((y-g)/((1-k_stat)*(y-g+t))-1):.0f}%, added {100*((y-g)/(y-g+t)-1):.0f}%, share of profit {100*t/(y-g+t):.0f}%")

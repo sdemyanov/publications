@@ -57,7 +57,7 @@ Table: Table S1. Collection method by claim class
 | Listed equity of corporations subject to the corporate income tax | Yes | Automatic dilution |
 | Unlisted equity of corporations subject to the corporate income tax | Yes | Issuer-level cash remittance; cap-table-attached charge on delinquency |
 | Interests in partnerships, S corporations, and sole proprietorships; shares of listed real estate investment trusts and publicly traded partnerships | No | Owners' income tax stays in place; real property these firms hold is taxed as registered real property |
-| Registered real property | Yes | Assessed-value charge; title-attached enforcement |
+| Registered real property | Yes | Minimum of $\tau$ on assessed value, with the existing property tax counted toward it (Section 2 of the paper); title-attached enforcement |
 | Other registered non-equity claims, including claims indexed to prices and claims fixed in another currency | Yes | Assessed-value charge; claim-attached enforcement |
 | Pure holding conduit | No (entity residual disregarded) | Underlying registered claims treated in ordinary form (covered non-nominal claims bear $\tau$; registered nominal financial claims remain outside the direct $\tau$-base) |
 | Unregistered assets | No | Outside automatic tax base |
@@ -281,7 +281,7 @@ In delinquency enforcement, the registry-supervised sale is an open offer with a
 
 ## S3.4 Further Empirical Predictions (Section 8)
 
-Section 8.3 of the paper states one prediction, on exit by size and by dependence on the register. Earlier versions listed four more, which concern registry reform and administrative linkage, with the summary of the empirical record that motivated them. Section 8.1 of the paper gives sources for the parts of that summary that the argument uses.
+Section 8.3 of the paper states one prediction, on registration by size and by dependence on the register. Earlier versions listed four more, which concern registry reform and administrative linkage, with the summary of the empirical record that motivated them. Section 8.1 of the paper gives sources for the parts of that summary that the argument uses.
 
 The empirical record supports three broad lessons. First, registry, titling, and creditor-rights reforms do increase formalization, but not uniformly. The strongest evidence concerns entry into formality after reforms to title systems, collateral law, and legal enforcement — supporting the model's central participation margin. Second, heterogeneity is crucial: enforcement-strengthening reforms often disproportionately benefit larger or higher-value claims, while access-expanding reforms can have large effects on smaller previously excluded claimants. Third, persistence of formality is not automatic. Evidence on deregularization implies that maintaining formality requires sufficiently low updating costs and continued institutional advantages tied to registration. For this reason, the paper's registration results should be understood as describing verification-dominant environments and steady-state holding form.
 
