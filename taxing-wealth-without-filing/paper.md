@@ -247,6 +247,8 @@ The optimal policy is:
 
 *Interpretation.* The threshold is non-trivial for any $K > 0$: owners with wealth at or below $w^*$ cannot profitably register because their constrained registration payoff falls short of non-coverage by the fixed cost. Above the threshold, the owner registers and keeps only a bounded reserve outside the registry.
 
+*Remark (small entry cost).* The entry cost can be negligible, as it is for a household that buys a listed share. As $K \to 0$ the threshold falls to the reserve, $w^* \to \bar{n}(\Delta)$, and to zero where there is no reserve, so the owner registers everything above the reserve. The cost matters where registering is itself expensive: for a firm that becomes a public issuer, and for a low-value title when it passes to an heir (Section 8.1).
+
 ## 5.4 Comparative Statics
 
 **Proposition 3 (Comparative statics).** Under Assumptions A3 and B1–B3:
