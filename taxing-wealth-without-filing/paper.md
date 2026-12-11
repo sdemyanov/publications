@@ -133,23 +133,17 @@ Each claim is indexed by:
 
 Title dependence measures the share of a claim's per-dollar value that depends on legally verifiable ownership in dealings with outsiders: (i) collection of promised cash flows from unrelated counterparties; (ii) sale or transfer to unrelated buyers at market value; (iii) pledge, refinancing, or other collateral use; and (iv) recovery, priority, or claim integrity in insolvency or dispute. For equity claims, title dependence also includes the integrity of the register of shareholders (Section S3.1).
 
-Normalize full potential per-dollar value of a claim to one. The share $(1-z)$ is title-independent and is realized regardless of legal form. The share $z$ is title-dependent and is realized only to the extent that ownership is legally verifiable. Let $y > 0$ denote the annualized pre-tax holding return on the underlying claim — the annual return per dollar of assessed value before tax, encompassing cash flows (dividends, rent, interest), expected capital gains, and any other sources of holding-period return. Throughout, $y$ is a real return, measured net of inflation. The annual return on a registered claim is
+Normalize full potential per-dollar value of a claim to one. The share $(1-z)$ is title-independent and is realized regardless of legal form. The share $z$ is title-dependent and is realized only to the extent that ownership is legally verifiable. Let $y > 0$ denote the annualized pre-tax holding return on the underlying claim — the annual return per dollar of assessed value before tax, encompassing cash flows (dividends, rent, interest), expected capital gains, and any other sources of holding-period return. Throughout, $y$ is a real return, measured net of inflation.
 
-$$r_R(\tau, z, q) = y\,[(1-z) + z\,\Gamma_R(q)] - \tau,$$
+A registered claim returns $r_R(\tau, z, q) = y\,[(1-z) + z\,\Gamma_R(q)] - \tau$ a year, and the best non-covered alternative returns $r_N(z, q) = y\,[(1-z) + z\,\Gamma_N(q)]$. Here $\Gamma_R(q)$ and $\Gamma_N(q)$ are the expected fractions of the title-dependent share that the owner realizes in covered and in non-covered form. They are expectations over enforcement, transfer, collateral, and recovery states. "Non-covered" means outside the statutory base: not registered at all, held in a non-qualifying registry, deregistered, or held through a legal or contractual position that replicates a covered claim without being one. The tax is subtracted as an annual rate on assessed value, so both returns are in the same units.
 
-and the annual return on the best non-covered alternative is
-
-$$r_N(z, q) = y\,[(1-z) + z\,\Gamma_N(q)],$$
-
-Here $\Gamma_R(q)$ and $\Gamma_N(q)$ are the expected fractions of the title-dependent share that the owner realizes in covered and in non-covered form. They are expectations over enforcement, transfer, collateral, and recovery states. "Non-covered" means outside the statutory base: not registered at all, held in a non-qualifying registry, deregistered, or held through a legal or contractual position that replicates a covered claim without being one. The term $y[(1-z) + z\Gamma(q)]$ converts the value-realization fraction into an annual return; $\tau$ is then subtracted as an annual rate on assessed value, so both terms have the same units.
-
-The registration advantage is
+The registration advantage is the difference between the two:
 
 $$\Delta(\tau, z, q) \equiv r_R(\tau, z, q) - r_N(z, q) = y \cdot z\,[\Gamma_R(q) - \Gamma_N(q)] - \tau.$$
 
-The term $y \cdot z\,(\Gamma_R(q) - \Gamma_N(q))$ is the paper's reduced-form measure of the registration premium in annual return terms. It captures the part of expected annual return that becomes more secure under legally verifiable ownership — both the expected collectable share of promised cash flows and the expected realizable value of transfer, collateral, refinancing, and recovery states.
+The first term is the registration premium: the part of the expected annual return that legally verifiable ownership secures, in the collectable share of promised cash flows and in the realizable value of transfer, collateral, refinancing, and recovery. Subtracting the tax leaves $\Delta$. Where $\Delta$ is positive, a registered dollar earns more than a dollar held outside. Whether it pays to enter the register at all, given a fixed cost of entry, is decided in Section 5.
 
-## 4.2 Verification-Dominant Region
+## 4.2 When Registration Pays
 
 **Assumption M1 (Registry premium).** For all $q \in \mathcal{Q}$:
 
@@ -159,99 +153,79 @@ The term $y \cdot z\,(\Gamma_R(q) - \Gamma_N(q))$ is the paper's reduced-form me
 
 *Interpretation.* Covered registration improves the realized value of title-dependent claims. Better institutions widen this advantage.
 
-**Proposition 1 (Verification-dominant region).** Under Assumption M1,
+**Proposition 1 (Signs of the registration advantage).** Under Assumption M1, $\Delta$ rises with title dependence, $\partial \Delta/\partial z = y\,[\Gamma_R(q) - \Gamma_N(q)] > 0$; rises weakly with institutional quality, $\partial \Delta/\partial q = y \cdot z\,[\Gamma_R'(q) - \Gamma_N'(q)] \ge 0$; and falls one for one with the tax rate, $\partial \Delta/\partial \tau = -1$. $\square$
 
-$$\frac{\partial \Delta(\tau, z, q)}{\partial z} = y\,[\Gamma_R(q) - \Gamma_N(q)] > 0,$$
+**Corollary 1 (Title-dependence threshold).** For any $(\tau, q)$, the registration advantage is positive if and only if
 
-$$\frac{\partial \Delta(\tau, z, q)}{\partial q} = y \cdot z\,[\Gamma_R'(q) - \Gamma_N'(q)] \ge 0,$$
+$$z > \tilde{z}(\tau, q) \equiv \frac{\tau}{y\,[\Gamma_R(q) - \Gamma_N(q)]}.$$
 
-$$\frac{\partial \Delta(\tau, z, q)}{\partial \tau} = -1 < 0.$$
+The threshold is increasing in $\tau$, decreasing in $q$, and decreasing in $y$. Some claim has a positive advantage if and only if $\tilde{z}(\tau, q) < 1$, that is, $\tau < y\,[\Gamma_R(q) - \Gamma_N(q)]$. $\square$
 
-Hence, for each tax rate $\tau$, there exists a verification-dominant region
-
-$$\mathcal{V}(\tau) \equiv \{(z, q) \in [0,1] \times \mathcal{Q} : \Delta(\tau, z, q) > 0\}$$
-
-in which registered claims have the higher net annual return. $\square$
-
-**Corollary 1 (Title-dependence threshold).** For any fixed $(\tau, q)$ with $\Gamma_R(q) > \Gamma_N(q)$, there exists a title-dependence threshold
-
-$$\tilde{z}(\tau, q) \equiv \frac{\tau}{y\,[\Gamma_R(q) - \Gamma_N(q)]}$$
-
-such that $(z, q) \in \mathcal{V}(\tau) \iff z > \tilde{z}(\tau, q)$. The threshold is increasing in $\tau$, decreasing in $q$, and decreasing in $y$. The verification-dominant region is nonempty if and only if $\tilde{z}(\tau, q) < 1$, i.e., $\tau < y\,[\Gamma_R(q) - \Gamma_N(q)]$. $\square$
-
-*Interpretation.* Claims differ in how much of their per-dollar value depends on enforceable title. Claims below the threshold — physical commodities, precious metals, purely relational arrangements — rationally remain outside the covered base. Claims above it — in many important cases including equity, real property, financial contracts, and intellectual property — lie in the verification-dominant region.
+*Interpretation.* Claims differ in how much of their per-dollar value depends on enforceable title. Claims below the threshold — physical commodities, precious metals, purely relational arrangements — rationally remain outside the covered base. Claims above it include, in many important cases, equity, real property, financial contracts, and intellectual property. The higher the rate, the more a claim's value must depend on title for registration to add anything; the prediction of Section 8.3 rests on this.
 
 *Reading the participation margin.* A registered claim is visible to the tax authority mechanically, because registration takes place in registries that identify the claimant and support third-party valuation. The binary decision is a reduced-form representation of entry margins that differ by claim class: for listed equity the margin concerns holding structure and jurisdiction, for real property the claim form and the use of titled structure, and for private business formal incorporation and a formal register of shareholders (Section S3.1).
 
 # 5. The Registration Decision and the Endogenous Base
 
-This section takes the returns of Section 4 and derives the owner's registration decision: a unique wealth threshold, a finite reserve kept outside the registry, comparative statics, and effective progressivity. Proofs of Theorems 1 and 2 and of Propositions 2 and 3 are in Appendix A.
+An owner makes two decisions: whether to enter the register at all, and how much to leave outside once in. This section derives both from one comparison, and then gives comparative statics, the effective rate, and the aggregate base. Proofs of Theorems 1 and 2 and of Propositions 2 and 3 are in Appendix A.
 
-## 5.1 Private Problem
+## 5.1 The Owner's Decision
 
-Fix $(\tau, z, q)$. An owner with wealth $w$ chooses non-covered wealth $n \in [0, w]$ and covered wealth $f = w - n$ to solve
+Fix $(\tau, z, q)$ and write $\Delta$ for $\Delta(\tau, z, q)$. An owner holds a position of size $w$ in the claim and chooses how much of it to register: $f \in [0, w]$ in covered form and $n = w - f$ outside. Four assumptions describe the benchmark.
 
-$$V(w; \tau, z, q) = \max_{0 \le n \le w} \left\{ R_\tau(w - n; z, q) + N(n; z, q) - K(z, q) \cdot \mathbf{1}\{n < w\} \right\},$$
+**Assumption B1 (Linear registered value).** Holding $f$ in covered form is worth $r_R(\tau, z, q) \cdot f$.
 
-where $R_\tau(f; z, q)$ is the value of holding $f$ in registered form net of tax, $N(n; z, q)$ is the value of holding $n$ in the best non-covered form, and $K(z, q) > 0$ is the fixed cost of entering registration. Let $n^*(w; \tau, z, q)$ denote an optimal choice, and define $f^*(w; \tau, z, q) = w - n^*(w; \tau, z, q)$.
-
-**Assumption A1 (Regularity).** For each $(\tau, z, q)$, the functions $R_\tau(\cdot; z, q)$ and $N(\cdot; z, q) : [0, \infty) \to \mathbb{R}$ are continuous, weakly increasing, and satisfy $R_\tau(0; z, q) = N(0; z, q) = 0$.
-
-**Assumption A2 (Asymptotic linearity).** For each $(\tau, z, q)$,
-
-$$\lim_{f \to \infty} \frac{R_\tau(f; z, q)}{f} = r_R(\tau, z, q), \qquad \lim_{n \to \infty} \frac{N(n; z, q)}{n} = r_N(z, q).$$
-
-**Assumption A3 (Positive entry cost).** For each $(z, q)$, $K(z, q) > 0$.
-
-## 5.2 Registration Above a Threshold
-
-**Theorem 1 (Threshold registration and asymptotic registered share).** Fix $(\tau, z, q)$ with $(z, q) \in \mathcal{V}(\tau)$. Under Assumptions A1–A3, there exists $w_0(\tau, z, q) < \infty$ such that for all $w \ge w_0(\tau, z, q)$,
-
-$$f^*(w; \tau, z, q) > 0.$$
-
-Moreover,
-
-$$\lim_{w \to \infty} \frac{n^*(w; \tau, z, q)}{w} = 0, \qquad \lim_{w \to \infty} \frac{f^*(w; \tau, z, q)}{w} = 1.$$
-
-*Interpretation.* In verification-dominant environments, sufficiently large claims use registration, and the registered share of wealth converges to one. Non-covered assets persist, if at all, as a lower-scale reserve.
-
-## 5.3 Sharper Reserve-and-Threshold Characterization
-
-To obtain a sharper policy rule, impose the following stronger structure.
-
-**Assumption B1 (Linear registered value).** For each $(\tau, z, q)$, $R_\tau(f; z, q) = r_R(\tau, z, q) \cdot f$.
-
-**Assumption B2 (Non-covered value decomposition).** For each $(z, q)$, $N(n; z, q) = r_N(z, q) \cdot n + \omega(n)$, where $\omega : [0, \infty) \to \mathbb{R}$ is independent of $(\tau, z, q)$.
+**Assumption B2 (Non-covered value decomposition).** Holding $n$ outside is worth $r_N(z, q) \cdot n + \omega(n)$, where $\omega : [0, \infty) \to \mathbb{R}$ is independent of $(\tau, z, q)$.
 
 **Assumption B3 (Reserve-opacity term).** The function $\omega$ is continuously differentiable, increasing, strictly concave, and satisfies $\omega(0) = 0$, $\lim_{n \to \infty} \omega'(n) = 0$.
 
-*Interpretation.* $\omega$ captures lower-order reserve motives for remaining outside the covered base — privacy, autonomy, convenience, direct control — while all per-dollar value-realization effects remain in $r_R$ and $r_N$.
+**Assumption A3 (Positive entry cost).** Registering any positive amount costs $K(z, q) > 0$, whatever the amount.
 
-Define $\Delta \equiv \Delta(\tau, z, q) = r_R(\tau, z, q) - r_N(z, q) > 0$.
+The term $\omega$ captures motives for keeping wealth outside the covered base that do not grow in proportion to the amount — privacy, autonomy, convenience, direct control — while everything that scales per dollar is in $r_R$ and $r_N$.
 
-**Proposition 2 (Finite non-covered reserve).** Under Assumptions B1–B3, define
+Compared with leaving the whole position outside, registering $f > 0$ changes the owner's payoff by
+
+$$\Delta f - K - \big[\omega(w) - \omega(w - f)\big].$$
+
+The owner gains $\Delta$ on each registered dollar, pays the entry cost, and gives up part of the convenience of wealth held outside. The expression answers two separate questions.
+
+*How much to leave outside, once in?* A dollar is worth keeping outside only while its convenience, $\omega'(n)$, is at least the advantage $\Delta$ that it would earn if registered. Because $\omega'$ falls as $n$ grows, this fixes an amount $\bar{n}$ that does not depend on the size of the position. This is the *reserve*.
+
+*When is entering worth the cost?* Registering everything above the reserve earns $\Delta\,(w - \bar{n})$ and costs $K$ plus the convenience given up, $\omega(w) - \omega(\bar{n})$. The gain grows in proportion to the position and the convenience given up grows more slowly, so entering pays above some position size $w^*$. This is the *entry threshold*.
+
+Above the threshold every further dollar is registered, and the reserve stays the same.
+
+## 5.2 The Registration Rule
+
+Two theorems make this precise. Let $n^*(w)$ denote an optimal amount outside and $f^*(w) = w - n^*(w)$ the amount registered. The first theorem needs much less than the benchmark.
+
+**Theorem 1 (Threshold registration and asymptotic registered share).** Suppose that the values of covered and of non-covered holdings are continuous, weakly increasing functions of the amount held, equal to zero at zero and asymptotically linear with slopes $r_R(\tau, z, q)$ and $r_N(z, q)$ (Assumptions A1 and A2 in Appendix A), and that the entry cost is positive (Assumption A3). If $\Delta(\tau, z, q) > 0$, there exists $w_0 < \infty$ such that $f^*(w) > 0$ for all $w \ge w_0$. Moreover,
+
+$$\lim_{w \to \infty} \frac{n^*(w)}{w} = 0, \qquad \lim_{w \to \infty} \frac{f^*(w)}{w} = 1.$$
+
+*Interpretation.* Where the registration advantage is positive, sufficiently large positions use registration, and the registered share converges to one. The theorem bounds the *share* kept outside, not the amount: the amount outside may go on growing with the position, only more slowly. The benchmark gives the stronger statement, in which the amount itself is fixed.
+
+**Proposition 2 (Finite non-covered reserve).** Under Assumptions B1–B3 with $\Delta > 0$, define
 
 $$\bar{n}(\Delta) \equiv \arg \max_{n \ge 0} \left\{ \omega(n) - \Delta \cdot n \right\}.$$
 
 Then $\bar{n}(\Delta)$ exists, is finite, and is unique. If $\omega'(0) \le \Delta$, then $\bar{n}(\Delta) = 0$. If $\omega'(0) > \Delta$, then $\bar{n}(\Delta)$ is interior and satisfies $\omega'(\bar{n}(\Delta)) = \Delta$.
 
-Define also the net reserve value: $\psi(\Delta) \equiv \omega(\bar{n}(\Delta)) - \Delta \cdot \bar{n}(\Delta)$.
+**Theorem 2 (Unique registration threshold and post-threshold policy).** Under Assumptions A3 and B1–B3, for each $(\tau, z, q)$ with $\Delta(\tau, z, q) > 0$, there exists a unique threshold $w^*(\tau, z, q) > \bar{n}(\Delta)$ satisfying
 
-**Theorem 2 (Unique registration threshold and post-threshold policy).** Under Assumptions A3 and B1–B3, for each $(\tau, z, q)$ with $(z, q) \in \mathcal{V}(\tau)$, there exists a unique threshold $w^*(\tau, z, q) > \bar{n}(\Delta(\tau, z, q))$ satisfying
-
-$$\Delta(\tau, z, q) \cdot w^*(\tau, z, q) + \psi(\Delta(\tau, z, q)) - K(z, q) = \omega(w^*(\tau, z, q)).$$
+$$\Delta \cdot \big(w^* - \bar{n}(\Delta)\big) - K(z, q) = \omega(w^*) - \omega\big(\bar{n}(\Delta)\big).$$
 
 The optimal policy is:
 
-- If $w < w^*(\tau, z, q)$: $n^*(w) = w$, $f^*(w) = 0$ (remain outside the covered base).
-- If $w > w^*(\tau, z, q)$: $n^*(w) = \bar{n}(\Delta)$, $f^*(w) = w - \bar{n}(\Delta)$ (enter covered form, keep bounded reserve).
-- If $w = w^*(\tau, z, q)$: the owner is indifferent.
+- If $w < w^*$: $n^*(w) = w$, $f^*(w) = 0$ (remain outside the covered base).
+- If $w > w^*$: $n^*(w) = \bar{n}(\Delta)$, $f^*(w) = w - \bar{n}(\Delta)$ (enter covered form, keep the reserve).
+- If $w = w^*$: the owner is indifferent.
 
-*Interpretation.* The threshold is non-trivial for any $K > 0$: owners with wealth at or below $w^*$ cannot profitably register because their constrained registration payoff falls short of non-coverage by the fixed cost. Above the threshold, the owner registers and keeps only a bounded reserve outside the registry.
+*Interpretation.* The left side of the threshold equation is what registering everything above the reserve earns, net of the entry cost; the right side is the convenience given up. The two are equal at $w^*$, where the owner is indifferent. A smaller position stays outside entirely. A larger one is registered except for the reserve, so the amount kept outside is the same at every size above the threshold.
 
 *Remark (small entry cost).* The entry cost can be negligible, as it is for a household that buys a listed share. As $K \to 0$ the threshold falls to the reserve, $w^* \to \bar{n}(\Delta)$, and to zero where there is no reserve, so the owner registers everything above the reserve. The cost matters where registering is itself expensive: for a firm that becomes a public issuer, and for a low-value title when it passes to an heir (Section 8.1).
 
-## 5.4 Comparative Statics
+## 5.3 Comparative Statics
 
 **Proposition 3 (Comparative statics).** Under Assumptions A3 and B1–B3:
 
@@ -269,21 +243,17 @@ $$\frac{\partial w^*}{\partial \tau} > 0.$$
 
 *Interpretation.* Higher taxes raise the registration threshold, so more wealth remains outside the covered base. Greater title dependence and better institutions lower it, unless they also raise the fixed cost of registering by enough to offset the gain.
 
-## 5.5 Effective Progressivity
+## 5.4 Effective Progressivity
 
-**Corollary 2 (Effective upper-tail progressivity).** Under Theorem 2, for each fixed $(\tau, z, q)$ and all $w > w^*(\tau, z, q)$, tax liability is
+**Corollary 2 (Effective upper-tail progressivity).** Under Theorem 2, an owner with $w > w^*(\tau, z, q)$ pays $\tau\,\big(w - \bar{n}(\Delta)\big)$, so the effective average direct tax rate on the position is
 
-$$T(w; \tau, z, q) = \tau \, f^*(w; \tau, z, q) = \tau \big(w - \bar{n}(\Delta(\tau, z, q))\big).$$
+$$\bar{t}(w; \tau, z, q) = \tau \left(1 - \frac{\bar{n}(\Delta)}{w}\right).$$
 
-Hence the effective average direct tax rate on allocable wealth is
+It is weakly increasing in $w$, strictly increasing whenever $\bar{n}(\Delta) > 0$, and tends to $\tau$ as $w \to \infty$. $\square$
 
-$$\bar{t}(w; \tau, z, q) \equiv \frac{T(w; \tau, z, q)}{w} = \tau \left(1 - \frac{\bar{n}(\Delta(\tau, z, q))}{w}\right).$$
+*Interpretation.* The reserve is a fixed amount, so it is a falling share of a growing position, and the average rate approaches the statutory rate. The more consequential channel is compliance. Under self-reporting, effective rates decline at the very top because evasion is concentrated where third-party reporting is absent (Alstadsæter, Johannesen, and Zucman 2019). On the covered margin that gradient does not operate, since every covered claim is verified by a third party.
 
-This effective average rate is weakly increasing in $w$, strictly increasing whenever $\bar{n}(\Delta) > 0$, and $\lim_{w \to \infty} \bar{t}(w; \tau, z, q) = \tau$. $\square$
-
-*Interpretation.* A flat statutory rate produces an effective average rate that rises with wealth, because a bounded reserve is a falling fraction of the total. The more consequential channel is compliance. Under self-reporting, effective rates decline at the very top because evasion is concentrated where third-party reporting is absent (Alstadsæter, Johannesen, and Zucman 2019). On the covered margin that gradient does not operate, since every covered claim is verified by a third party.
-
-## 5.6 Aggregate Base
+## 5.5 Aggregate Base
 
 Let $\mu$ be a probability distribution over $(w, z, q)$.
 
@@ -291,7 +261,7 @@ Let $\mu$ be a probability distribution over $(w, z, q)$.
 
 **Assumption G2 (No atoms at threshold surfaces).** For each $\tau \in [0, \bar{\tau}]$, the distribution $\mu$ assigns zero mass to the set $\{(w, z, q) : w = w^*(\tau, z, q)\}$.
 
-Theorem 2 gives the owner's choice where the registration advantage is positive. Where it is not, the owner registers nothing: with $\Delta \le 0$, moving any amount $f > 0$ into covered form changes the payoff by $\Delta f + \omega(w - f) - \omega(w) - K < 0$. Accordingly, set $f^*(w; \tau, z, q) = 0$ for $(z, q) \notin \mathcal{V}(\tau)$.
+Theorem 2 gives the owner's choice where the registration advantage is positive. Where it is not, the owner registers nothing: with $\Delta \le 0$, the comparison of Section 5.1 is negative for every $f > 0$, since $\Delta f - K - [\omega(w) - \omega(w - f)] < 0$. Accordingly, set $f^*(w; \tau, z, q) = 0$ where $\Delta(\tau, z, q) \le 0$.
 
 Define the aggregate registered base: $B(\tau) \equiv \int f^*(w; \tau, z, q) \, \mu(dw, dz, dq)$.
 
@@ -299,9 +269,9 @@ Define the aggregate registered base: $B(\tau) \equiv \int f^*(w; \tau, z, q) \,
 
 *Proof.* By Theorem 2 and Proposition 3, $f^*(w; \tau, z, q)$ is weakly decreasing in $\tau$ for each $(w, z, q)$ while $\Delta > 0$: the reserve rises and the threshold rises. It tends to zero as $\Delta \downarrow 0$, because $w^* \ge K/\Delta$, and equals zero for $\Delta \le 0$. Assumption G2 ensures continuity of the integral. $\square$
 
-## 5.7 Upper-Tail Wealth Equivalence of the Combined Burden
+## 5.6 Upper-Tail Wealth Equivalence of the Combined Burden
 
-This subsection is the first of the two places where the maintained benchmark $\pi = \tau$ of Section 2 is used.
+The results above concern one large position in one claim. They do not yet say anything about the whole wealth of a rich household. That step needs two further conditions: the part of the household's wealth that falls outside the count must vanish as a share of the total, and fixed nominal positions must lose value at the statutory rate, which is the maintained benchmark $\pi = \tau$ of Section 2. This subsection is the first of the two places where that benchmark is used.
 
 **Definition 2 (Wealth discrepancy).** Let $W(u)$ denote total economic net wealth of tax unit $u$. Let $B(u)$ denote the direct base from Definition 1, and let $M(u)$ denote the net fixed nominal position of $u$. Define $E(u) \equiv W(u) - B(u) - M(u)$. The term $E(u)$ absorbs unregistered wealth, non-qualifying positions, and any remaining discrepancy. After conduit disregard, pure conduit duplication is removed.
 
@@ -309,48 +279,30 @@ This subsection is the first of the two places where the maintained benchmark $\
 
 *Proof.* Since $W(u) = B(u) + M(u) + E(u)$, dividing by $W(u)$ gives $T^{\mathrm{eff}}(u)/W(u) = \tau\,(1 - E(u)/W(u))$. $\square$
 
-*Interpretation.* Proposition 5 is conditional. Theorem 1 supports it: within verification-dominant claim classes, large claims are held overwhelmingly in covered form. But it also needs $E(u)/W(u) \to 0$ for households in the upper tail, which the claim-level model does not imply: wealth in excluded positions, and any gap between the claim-by-claim base and consolidated wealth, must be negligible there. The result does not extend to arbitrary levered portfolios. For households that borrow heavily against covered equity, the direct base can exceed net wealth, because borrowing by shareholders is not deducted under issuer-level collection (Section 3.1).
+*Interpretation.* The claim-level model does not imply the first condition. Theorem 1 supports it only within claim classes where the registration advantage is positive, where large claims are held overwhelmingly in covered form. Wealth in excluded positions, and any gap between the claim-by-claim base and consolidated wealth, must also be negligible in the upper tail. The result does not extend to arbitrary levered portfolios. For households that borrow heavily against covered equity, the direct base can exceed net wealth, because borrowing by shareholders is not deducted under issuer-level collection (Section 3.1).
 
 
 # 6. The Covered Base and the Government's Problem
 
 This section takes the endogenous base $B(\tau)$ from Section 5 and characterizes the government's revenue-maximizing tax rate.
 
-## 6.1 Government Problem
+## 6.1 The Revenue-Maximizing Rate
 
-The government chooses an annual tax rate on the covered base to maximize annual revenue $\mathcal{R}(\tau) \equiv \tau\,B(\tau)$. This is annual cash revenue under timely settlement and, more generally, annual assessed liability. It excludes any monetary or seigniorage revenue associated with fixed nominal claims.
+The government chooses an annual tax rate on the covered base to maximize annual revenue $\mathcal{R}(\tau) \equiv \tau\,B(\tau)$. This is annual cash revenue under timely settlement and, more generally, annual assessed liability; it excludes any monetary or seigniorage revenue associated with fixed nominal claims. A maximizer $\tau^{rev}$ is the *revenue-maximizing tax rate*; it is not the welfare-optimal rate.
 
-The government solves $\tau^{rev} \in \arg \max_{\tau \in [0, \bar{\tau}]} \mathcal{R}(\tau)$. We call $\tau^{rev}$ the *revenue-maximizing tax rate*; it is not the welfare-optimal rate.
+**Assumption G3 (Base exhaustion at high tax rates).** $B(0) > 0$, and there exists $\bar{\tau} > 0$ such that $B(\bar{\tau}) = 0$.
 
-## 6.2 Revenue-Maximizing Tax Rate
-
-**Assumption G3 (Base exhaustion at high tax rates).** There exists $\bar{\tau} > 0$ such that $B(\bar{\tau}) = 0$ and $B(0) > 0$.
-
-**Theorem 3 (Existence of a revenue-maximizing tax rate).** Under Assumptions G1–G3, there exists an interior tax rate $\tau^{rev} \in (0, \bar{\tau})$ such that $\mathcal{R}(\tau^{rev}) = \max_{\tau \in [0, \bar{\tau}]} \mathcal{R}(\tau)$.
-
-*Proof.* $\mathcal{R}(0) = 0 \cdot B(0) = 0$ and $\mathcal{R}(\bar{\tau}) = \bar{\tau} \cdot 0 = 0$. Since $\mathcal{R}$ is continuous and non-negative on $[0, \bar{\tau}]$, it attains a maximum. The boundary values are zero, so the maximum is interior. $\square$
-
-*Interpretation.* The planner faces a rate-versus-coverage trade-off: raising $\tau$ increases revenue per registered dollar but shrinks the registered base. This is a Laffer curve with a structural microfoundation: the covered base is not exogenous, but created and maintained by private demand for registered claims. The same registration premium that makes registration privately valuable at low $\tau$ also limits how far $\tau$ can be raised before coverage contracts.
-
-**Proposition 6 (First-order condition).** If $B$ is differentiable and $\tau^{rev}$ is an interior maximizer, then $B(\tau^{rev}) + \tau^{rev} B'(\tau^{rev}) = 0$, or equivalently,
+**Theorem 3 (Revenue-maximizing tax rate).** Under Assumptions G1–G3, revenue attains its maximum on $[0, \bar{\tau}]$ at an interior rate $\tau^{rev} \in (0, \bar{\tau})$. If $B$ is differentiable at $\tau^{rev}$, then
 
 $$-\frac{\tau^{rev} \, B'(\tau^{rev})}{B(\tau^{rev})} = 1.$$
 
-*Interpretation.* At the revenue-maximizing tax rate, the elasticity of the registered base with respect to the tax rate is one in absolute value. The condition is the standard one for a revenue maximum. What is specific to this setting is what the elasticity is made of: by Theorem 2 and Proposition 3 it is determined by the registration premium $y \cdot z\,(\Gamma_R - \Gamma_N)$, the entry cost $K$, and the reserve motive $\omega$, each of which depends on how registries and courts are built. In the sense of Slemrod and Kopczuk (2002), the elasticity of this base is an object of policy, not a fixed parameter of preferences.
+*Proof.* $\mathcal{R}(0) = 0$ and $\mathcal{R}(\bar{\tau}) = 0$. By Proposition 4, $B$ is continuous, so $\mathcal{R}$ is continuous on $[0, \bar{\tau}]$ and attains a maximum; and since $B(0) > 0$, $\mathcal{R}$ is positive at small positive rates. The maximum is therefore interior. Where $B$ is differentiable, an interior maximizer satisfies $B(\tau^{rev}) + \tau^{rev} B'(\tau^{rev}) = 0$. $\square$
 
-**Proposition 7 (Capitalization for fully priced claims).** Consider a class of covered claims whose assessed values continuously and fully capitalize the tax. A claim yielding constant real cash flow $c > 0$ at annualized pre-tax holding return $y > 0$ under statutory value tax $\tau$ has assessed value $V(\tau) = c/(y + \tau)$. Relative to the no-tax value $V(0) = c/y$, the effective burden is
+*Interpretation.* Raising $\tau$ collects more per registered dollar and shrinks the registered base, and at the maximum the elasticity of the base with respect to the rate is one in absolute value. This is a Laffer curve, and the condition is the standard one. What is specific to this setting is what the elasticity is made of: by Theorem 2 and Proposition 3 it is determined by the registration premium $y \cdot z\,(\Gamma_R - \Gamma_N)$, the entry cost $K$, and the reserve motive $\omega$, each of which depends on how registries and courts are built. In the sense of Slemrod and Kopczuk (2002), the elasticity of this base is an object of policy, not a fixed parameter of preferences.
 
-$$\tau_{\mathrm{eff}}(\tau) \equiv \tau \frac{V(\tau)}{V(0)} = \frac{\tau y}{y + \tau}.$$
+## 6.2 Which Base the Result Applies To
 
-The map $\tau \mapsto \tau_{\mathrm{eff}}(\tau)$ is strictly increasing, strictly concave, and satisfies $\lim_{\tau \to \infty} \tau_{\mathrm{eff}}(\tau) = y$. $\square$
-
-**Corollary 3 (Statutory-rate remapping for fully priced claims).** If $\tau^{rev}_{\mathrm{eff}} < y$ maximizes revenue as a function of the effective rate for a fully priced claim class, then the corresponding statutory rate is $\tau^{rev}_{\mathrm{stat}} = y\,\tau^{rev}_{\mathrm{eff}} / (y - \tau^{rev}_{\mathrm{eff}})$, which exceeds $\tau^{rev}_{\mathrm{eff}}$.
-
-**Proposition 8 (Institutional quality and the revenue-maximizing rate).** Let $\eta$ index an improvement in registry-legal quality. Suppose (i) $B(\tau; \eta)$ is weakly increasing in $\eta$ for every $\tau$; (ii) $\mathcal{R}(\tau; \eta)$ has increasing differences in $(\tau, \eta)$. Then maximal selections of $\tau^{rev}(\eta) \in \arg \max_{\tau \in [0, \bar{\tau}]} \mathcal{R}(\tau; \eta)$ are weakly increasing in $\eta$.
-
-*Proof.* Direct application of Topkis's theorem. $\square$
-
-*Interpretation.* Better institutions raise tax capacity not only by enlarging the registered base but also by supporting a higher revenue-maximizing tax rate.
+Theorem 3 needs a base that is exhausted at a high enough rate (Assumption G3). That describes claims that can leave: an owner can keep a claim outside the registers (Section 5), and an issuer can move its registration to another country (Section 7.3). It does not describe a claim that stays on its register at any rate. A parcel of land cannot leave, and a sale passes the tax to the buyer at a lower price. If the price fully reflects the tax, a claim with constant real cash flow $c$ and holding return $y$ is worth $c/(y + \tau)$, and the tax collects $\tau c/(y + \tau)$ a year. That amount rises with the rate throughout and stays below the cash flow itself, so the fall in price alone produces no interior maximum (Section 7.1). Section S3.6 of the Supplementary Appendix states the capitalization formula formally, with the conversion between statutory and effective rates and a conditional result on institutional quality and the revenue-maximizing rate.
 
 ## 6.3 Efficiency Implications on the Covered Margin
 
@@ -373,7 +325,7 @@ This section works through what a given rate collects and when an issuer would l
 
 ## 7.1 Prices, Collections, and Coverage
 
-For listed stock, which is taxed at the issuer, and for recorded U.S. real property, the owner has no non-covered form of the same asset. A share exists only in the issuer's register, and an owner who does not record a deed can lose priority to a later purchaser or creditor; in New York, for example, to one who buys in good faith and for value and records first (N.Y. Real Property Law §291). An owner can leave such an asset only by selling it, and the buyer then holds a claim that carries the tax. What adjusts is the price. By Proposition 7, a claim with constant real cash flow is worth $V(\tau) = V(0)\,y/(y+\tau)$, and the tax collects $\tau V(\tau) = V(0)\,\tau y/(y+\tau)$ a year. That a tax on asset value is capitalized into the price, meaning that the price falls today by the value of the future tax payments, is documented for the property tax: Oates (1969) estimated capitalization of about two-thirds, and Palmon and Smith (1998), using differences in tax rates among districts with the same public services, cannot reject full capitalization. For listed equity the formula applies the same present-value arithmetic and is not an estimate.
+For listed stock, which is taxed at the issuer, and for recorded U.S. real property, the owner has no non-covered form of the same asset. A share exists only in the issuer's register, and an owner who does not record a deed can lose priority to a later purchaser or creditor; in New York, for example, to one who buys in good faith and for value and records first (N.Y. Real Property Law §291). An owner can leave such an asset only by selling it, and the buyer then holds a claim that carries the tax. What adjusts is the price. If the price fully reflects the tax, a claim with constant real cash flow is worth $V(\tau) = V(0)\,y/(y+\tau)$ (Section 6.2), and the tax collects $\tau V(\tau) = V(0)\,\tau y/(y+\tau)$ a year. That a tax on asset value is capitalized into the price, meaning that the price falls today by the value of the future tax payments, is documented for the property tax: Oates (1969) estimated capitalization of about two-thirds, and Palmon and Smith (1998), using differences in tax rates among districts with the same public services, cannot reject full capitalization. For listed equity the formula applies the same present-value arithmetic and is not an estimate.
 
 A tax of 2.5 percent added in full to what a claim already pays lowers its price by 26 percent and collects 1.84 percent of its pre-tax value. Collections rise with the rate throughout, more slowly as the rate rises, and are bounded by the return itself, so capitalization alone produces no interior revenue peak (Table B4 gives the figures at six rates). The price change is a one-time loss to those who own the assets when the tax is introduced; later buyers earn the same after-tax return as before.
 
@@ -506,7 +458,21 @@ The model can be tested where owners must pay again to stay registered. After a 
 
 # Appendix A. Proofs
 
-This appendix contains the proofs omitted from Section 5.
+This appendix states the general problem behind Theorem 1 and contains the proofs omitted from Section 5.
+
+**The general problem.** Fix $(\tau, z, q)$. An owner with wealth $w$ chooses non-covered wealth $n \in [0, w]$ and covered wealth $f = w - n$ to solve
+
+$$V(w; \tau, z, q) = \max_{0 \le n \le w} \left\{ R_\tau(w - n; z, q) + N(n; z, q) - K(z, q) \cdot \mathbf{1}\{n < w\} \right\},$$
+
+where $R_\tau(f; z, q)$ is the value of holding $f$ in registered form net of tax, $N(n; z, q)$ is the value of holding $n$ in the best non-covered form, and $K(z, q)$ is the fixed cost of entering registration. Let $n^*(w)$ denote an optimal choice and $f^*(w) = w - n^*(w)$.
+
+**Assumption A1 (Regularity).** For each $(\tau, z, q)$, the functions $R_\tau(\cdot; z, q)$ and $N(\cdot; z, q) : [0, \infty) \to \mathbb{R}$ are continuous, weakly increasing, and satisfy $R_\tau(0; z, q) = N(0; z, q) = 0$.
+
+**Assumption A2 (Asymptotic linearity).** For each $(\tau, z, q)$,
+
+$$\lim_{f \to \infty} \frac{R_\tau(f; z, q)}{f} = r_R(\tau, z, q), \qquad \lim_{n \to \infty} \frac{N(n; z, q)}{n} = r_N(z, q).$$
+
+Assumption A3, stated in Section 5.1, is that $K(z, q) > 0$. The benchmark of Section 5.1 sets $R_\tau(f; z, q) = r_R(\tau, z, q) \cdot f$ and $N(n; z, q) = r_N(z, q) \cdot n + \omega(n)$. Where $\Delta > 0$ it satisfies Assumptions A1 and A2, so Theorem 1 applies to it and Theorem 2 sharpens it.
 
 **Proof of Theorem 1.** Define $A_\tau(w; z, q) \equiv \sup_{0 \le t \le w} |R_\tau(t; z, q) - r_R(\tau, z, q)\,t|$ and $B(w; z, q) \equiv \sup_{0 \le t \le w} |N(t; z, q) - r_N(z, q)\,t|$. By Assumption A2, $A_\tau(w) = o(w)$ and $B(w) = o(w)$. Let $\Delta \equiv \Delta(\tau, z, q) > 0$.
 
@@ -524,7 +490,7 @@ $$\sup_{0 \le n < w} \left[ r_N w + \Delta(w - n) + \omega(n) - K \right] = r_N 
 
 So non-coverage strictly dominates.
 
-*Case 2: $w > \bar{n}(\Delta)$.* The unconstrained reserve is feasible: $r_R(w - \bar{n}) + r_N \bar{n} + \omega(\bar{n}) - K = r_N w + \Delta w + \psi(\Delta) - K$. Define $D(w) \equiv \Delta w + \psi(\Delta) - K - \omega(w)$, so registration dominates iff $D(w) > 0$. As $w \downarrow \bar{n}(\Delta)$, $\lim_{w \downarrow \bar{n}} D(w) = -K < 0$. For $w > \bar{n}$, $D'(w) = \Delta - \omega'(w) > 0$ because $\omega'(\bar{n}) = \Delta$ and $\omega'$ is strictly decreasing. Since $D$ is strictly increasing on $(\bar{n}, \infty)$ with $D(\bar{n}^+) < 0$ and $D(w) \to +\infty$, there is a unique crossing $w^* > \bar{n}(\Delta)$. $\square$
+*Case 2: $w > \bar{n}(\Delta)$.* The unconstrained reserve is feasible. Write $\psi(\Delta) \equiv \omega(\bar{n}(\Delta)) - \Delta \cdot \bar{n}(\Delta)$ for the net value of the reserve. Then $r_R(w - \bar{n}) + r_N \bar{n} + \omega(\bar{n}) - K = r_N w + \Delta w + \psi(\Delta) - K$. Define $D(w) \equiv \Delta w + \psi(\Delta) - K - \omega(w)$, so registration dominates iff $D(w) > 0$. As $w \downarrow \bar{n}(\Delta)$, $\lim_{w \downarrow \bar{n}} D(w) = -K < 0$. For $w > \bar{n}$, $D'(w) = \Delta - \omega'(w) > 0$ because $\omega'(\bar{n}) \le \Delta$ and $\omega'$ is strictly decreasing. Since $D$ is strictly increasing on $(\bar{n}, \infty)$ with $D(\bar{n}^+) < 0$ and $D(w) \to +\infty$, there is a unique crossing $w^* > \bar{n}(\Delta)$. The condition $D(w^*) = 0$ is the threshold equation of the theorem, because $\Delta w^* + \psi(\Delta) - K - \omega(w^*) = \Delta\,(w^* - \bar{n}) - K - [\omega(w^*) - \omega(\bar{n})]$. $\square$
 
 **Proof of Proposition 3.** (i) When $\bar{n}(\Delta) > 0$, it is determined by $\omega'(\bar{n}) = \Delta$. Under Assumption B3, $\omega'$ is continuous and strictly decreasing, so its inverse is continuous and strictly decreasing, and $\bar{n}(\Delta)$ falls strictly as $\Delta$ rises. When $\omega'(0) \le \Delta$, $\bar{n}(\Delta) = 0$ is constant in $\Delta$.
 
@@ -629,7 +595,7 @@ SCF = weighted population totals from the 2022 summary extract. Z.1 = Financial 
 
 ## B.6 Capitalization of an Added Tax
 
-Table B4 gives the arithmetic of Proposition 7 at six rates for a tax that is added in full to what a claim already pays. The design adds the tax in full to no class (Section 7.1). The table shows how the price change and the collection depend on the rate, and its dollar amounts are not the revenue of the design.
+Table B4 gives the capitalization arithmetic of Section 6.2 at six rates for a tax that is added in full to what a claim already pays. The design adds the tax in full to no class (Section 7.1). The table shows how the price change and the collection depend on the rate, and its dollar amounts are not the revenue of the design.
 
 
 Table: Table B4. Prices and collections for an added tax, at different statutory rates

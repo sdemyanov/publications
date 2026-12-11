@@ -211,7 +211,7 @@ This section collects remarks and implementation detail that the paper states on
 
 **Remark (Mechanical tax visibility).** Because formalization occurs in state-recognized registries that identify the legally relevant claimant and support third-party valuation, it mechanically creates tax-legible claims. Tax visibility is a direct consequence of the formalization decision analyzed in Section 5, not an additional empirical requirement.
 
-**Remark (Technological substitutes and the enforcement gap).** The model is agnostic about the institutional source of the gap $\Gamma_R(q) - \Gamma_N(q)$. In reduced form, non-state verification technologies — including distributed ledgers, smart contracts, and reputation-based enforcement — may raise $\Gamma_N(q)$ by improving transferability, execution, or ledger transparency. To the extent they do so without comparably raising $\Gamma_R(q)$, the verification-dominant region shrinks and the endogenous covered base contracts. At the same time, many outsider-facing states relevant to claim value — including inheritance, priority disputes, insolvency, reversal of fraudulent transfers, correction of erroneous entries, and restoration after loss of access — still typically depend on public adjudication and legal recognition. This limits the extent to which non-covered arrangements can replicate the full enforcement bundle supplied by state-recognized registries.
+**Remark (Technological substitutes and the enforcement gap).** The model is agnostic about the institutional source of the gap $\Gamma_R(q) - \Gamma_N(q)$. In reduced form, non-state verification technologies — including distributed ledgers, smart contracts, and reputation-based enforcement — may raise $\Gamma_N(q)$ by improving transferability, execution, or ledger transparency. To the extent they do so without comparably raising $\Gamma_R(q)$, the set of claims with a positive registration advantage shrinks and the endogenous covered base contracts. At the same time, many outsider-facing states relevant to claim value — including inheritance, priority disputes, insolvency, reversal of fraudulent transfers, correction of erroneous entries, and restoration after loss of access — still typically depend on public adjudication and legal recognition. This limits the extent to which non-covered arrangements can replicate the full enforcement bundle supplied by state-recognized registries.
 
 **Remark (Claim form, not use).** The relevant distinction for the paper's layering results is legal claim form, not whether the asset is used in production. A productive asset can still carry independent covered title — most clearly a recorded real-property interest used in operations — while an intangible can remain non-separately covered if it is embedded in the firm rather than separately registered. Classification therefore turns on whether the lower-layer asset or right remains an independently covered claim vis-à-vis unrelated third parties (Definition S15). Assets lacking independent covered title — such as non-titled equipment, inventory and other non-titled operating assets, embedded operational software, trade secrets, and, under the site-right convention for real property (Section S3.2), owner-installed buildings and improvements — do not create separate lower-layer covered claims by default. Inside entities, their value is represented only through residual entity equity; when directly held, they lie outside the direct automatic base unless separately covered. Assets that continue to carry separate outsider-facing title — such as recorded real-property interests, subsidiary shares, and registered patent or trademark rights — remain separately taxable absent conduit-disregard treatment.
 
@@ -275,7 +275,7 @@ In delinquency enforcement, the registry-supervised sale is an open offer with a
 
 *Proof.* Liability is computed register by register from the assessed value and any visible attached senior claims. Because fixed nominal liabilities and general unsecured liabilities are not deductible, the system does not need to determine how borrowed funds were used. $\square$
 
-**Corollary S2 (No-filing implementation).** On verification-dominant claim classes (Proposition 1) above the registration threshold (Theorem 2), where a third-party-verifiable assessment rule exists (Proposition S5) and intermediary or source-level collection is feasible (Proposition S6), tax liability on the covered direct base can be assessed and collected without taxpayer filing, self-reporting, calculation, or remittance. $\square$
+**Corollary S2 (No-filing implementation).** On claim classes with a positive registration advantage (Corollary 1) above the registration threshold (Theorem 2), where a third-party-verifiable assessment rule exists (Proposition S5) and intermediary or source-level collection is feasible (Proposition S6), tax liability on the covered direct base can be assessed and collected without taxpayer filing, self-reporting, calculation, or remittance. $\square$
 
 **Remark (Endogenous participation as voluntary participation).** The tax architecture exhibits endogenous participation if agents voluntarily choose covered form whenever its private value exceeds that of the best non-covered alternative. In mechanism-design language, covered-form choice satisfies voluntary participation (individual rationality).
 
@@ -293,7 +293,7 @@ In delinquency enforcement, the registry-supervised sale is an open offer with a
 
 Section 8.3 of the paper states one prediction, on registration by size and by dependence on the register. Earlier versions listed four more, which concern registry reform and administrative linkage, with the summary of the empirical record that motivated them. Section 8.1 of the paper gives sources for the parts of that summary that the argument uses.
 
-The empirical record supports three broad lessons. First, registry, titling, and creditor-rights reforms do increase formalization, but not uniformly. The strongest evidence concerns entry into formality after reforms to title systems, collateral law, and legal enforcement — supporting the model's central participation margin. Second, heterogeneity is crucial: enforcement-strengthening reforms often disproportionately benefit larger or higher-value claims, while access-expanding reforms can have large effects on smaller previously excluded claimants. Third, persistence of formality is not automatic. Evidence on deregularization implies that maintaining formality requires sufficiently low updating costs and continued institutional advantages tied to registration. For this reason, the paper's registration results should be understood as describing verification-dominant environments and steady-state holding form.
+The empirical record supports three broad lessons. First, registry, titling, and creditor-rights reforms do increase formalization, but not uniformly. The strongest evidence concerns entry into formality after reforms to title systems, collateral law, and legal enforcement — supporting the model's central participation margin. Second, heterogeneity is crucial: enforcement-strengthening reforms often disproportionately benefit larger or higher-value claims, while access-expanding reforms can have large effects on smaller previously excluded claimants. Third, persistence of formality is not automatic. Evidence on deregularization implies that maintaining formality requires sufficiently low updating costs and continued institutional advantages tied to registration. For this reason, the paper's registration results should be understood as describing environments where the registration advantage is positive and steady-state holding form.
 
 **Prediction 1 (Formalization response).** Improvements in registries, titling systems, creditor rights, or collateral enforcement increase the share of wealth held in formal, registry-backed claims.
 
@@ -321,12 +321,30 @@ The paper also provides a conduit-disregard rule for pure holding conduits (Defi
 
 The correct inference is therefore narrower. The 39.1 percent baseline is a conservative floor on direct household-level claims that approximate the direct base. Some additional excluded wealth is plausibly connected to reachable underlying claims — most clearly on the listed-equity margin — but Appendix B does not quantify a wrapper-adjusted covered share. Table 3 in Section 7.1 gives such a count from the Financial Accounts, which attribute to households the stock and bonds they hold through funds and retirement accounts and show what noncorporate businesses own.
 
+## S3.6 Capitalization, Rate Conversion, and Institutional Quality (Section 6)
+
+Section 6.2 of the paper uses the capitalization formula in one sentence. The statements below give it formally, with the conversion between statutory and effective rates and a conditional result on institutional quality. Earlier versions of the paper numbered them Proposition 7, Corollary 3, and Proposition 8.
+
+**Proposition S7 (Capitalization for fully priced claims).** Consider a class of covered claims whose assessed values continuously and fully capitalize the tax. A claim yielding constant real cash flow $c > 0$ at annualized pre-tax holding return $y > 0$ under statutory value tax $\tau$ has assessed value $V(\tau) = c/(y + \tau)$. Relative to the no-tax value $V(0) = c/y$, the effective burden is
+
+$$\tau_{\mathrm{eff}}(\tau) \equiv \tau \frac{V(\tau)}{V(0)} = \frac{\tau y}{y + \tau}.$$
+
+The map $\tau \mapsto \tau_{\mathrm{eff}}(\tau)$ is strictly increasing, strictly concave, and satisfies $\lim_{\tau \to \infty} \tau_{\mathrm{eff}}(\tau) = y$. $\square$
+
+**Corollary S3 (Statutory-rate remapping for fully priced claims).** If $\tau^{rev}_{\mathrm{eff}} < y$ maximizes revenue as a function of the effective rate for a fully priced claim class, then the corresponding statutory rate is $\tau^{rev}_{\mathrm{stat}} = y\,\tau^{rev}_{\mathrm{eff}} / (y - \tau^{rev}_{\mathrm{eff}})$, which exceeds $\tau^{rev}_{\mathrm{eff}}$.
+
+**Proposition S8 (Institutional quality and the revenue-maximizing rate).** Let $\eta$ index an improvement in registry-legal quality. Suppose (i) $B(\tau; \eta)$ is weakly increasing in $\eta$ for every $\tau$; (ii) $\mathcal{R}(\tau; \eta)$ has increasing differences in $(\tau, \eta)$. Then maximal selections of $\tau^{rev}(\eta) \in \arg \max_{\tau \in [0, \bar{\tau}]} \mathcal{R}(\tau; \eta)$ are weakly increasing in $\eta$.
+
+*Proof.* Direct application of Topkis's theorem. $\square$
+
+*Interpretation.* Better institutions raise tax capacity not only by enlarging the registered base but also by supporting a higher revenue-maximizing tax rate.
+
 # S4. Comparison with Existing Approaches
 
 Earlier versions of the paper organized its results around six properties of the design. The paper now states them in prose; the labels are kept here.
 
 - **P1, endogenous participation.** Owners choose covered form voluntarily, because registration raises the private value of a claim. The same act makes the claim visible to the tax authority.
-- **P2, asymptotic coverage.** Within verification-dominant claim classes (defined in Section 4.2), the registered share of wealth converges to one as claims grow; the reserve kept outside is finite and bounded.
+- **P2, asymptotic coverage.** Within claim classes where the registration advantage is positive (Section 4.2), the registered share of wealth converges to one as claims grow; the reserve kept outside is finite and bounded.
 - **P3, automatic assessment.** Liability is computed from registry and intermediary data: the market price for listed equity, and open-refusal assessment (Section 3.2) for other claims.
 - **P4, intermediary collection.** Liability is remitted through intermediaries without taxpayer action. Together, P3 and P4 remove the self-reporting margin of Allingham and Sandmo (1972) on the covered base.
 - **P5, effective progressivity.** A flat statutory rate yields an effective rate on wealth that rises toward the statutory rate with claim size and does not decline at the top through evasion (Corollary 2).
@@ -335,6 +353,7 @@ Earlier versions of the paper organized its results around six properties of the
 Existing approaches deliver some of the six properties, but none starts from endogenous participation. A compulsory net-worth tax (Saez and Zucman 2019) attempts broad coverage and has graduated statutory rates, but most of its base rests on taxpayer disclosure, so assessment is only partly automatic and effective progressivity is limited by evasion; the pre-repeal European wealth taxes show the result, with self-reported bases that eroded. A tax on corporate stock paid in shares (Saez and Zucman 2022) has automatic assessment and intermediary collection for listed companies, but it takes the base as given and covers one claim class. Property and cadastral taxes are compulsory, cover one class, and rely on government appraisal. Declared-value designs (Harberger 1965; Posner and Weyl 2018) are self-assessed and enforce the declaration through forced sale. Realization-based capital income taxes use withholding only in part and are not neutral across legal forms. None of these treats participation as the owner's choice (P1) or derives coverage from it (P2); the present design starts from that choice and obtains automatic assessment (P3) through open-refusal assessment and intermediary collection (P4) through claim-attached enforcement.
 
 Table S2 codes existing approaches against the six properties. Entries are coded relative to the paper's definitions and are necessarily stylized for heterogeneous legal systems and proposals.
+
 
 Table: Table S2. Benchmark comparison of existing approaches
 
@@ -382,9 +401,9 @@ Table: Table S3. Stylized simulation: reserve, threshold, base, and revenue
 
 The revenue curve is single-peaked, with the maximum near $\tau \approx 0.018$ (about three-fifths of the registration premium $\Delta_0$), where the base is 56 percent of its zero-tax level. Below $\tau^{rev}$, the rate effect dominates. Above $\tau^{rev}$, the coverage effect dominates. Where the peak falls between zero and $\Delta_0$ depends on $K$ and $\gamma$: as both go to zero, every owner stays registered until the rate reaches the premium, and the peak approaches $\Delta_0$.
 
-*Institutional quality shift.* A higher $\Delta_0$ — from better courts, stronger registries, or higher holding returns — shifts $\tau^{rev}$ rightward. At $\Delta_0 = 0.042$ revenue peaks near $\tau \approx 0.026$; at $\Delta_0 = 0.06$, near $0.038$. In each case the peak lies at about three-fifths of the premium, where the base is about 56 percent of its zero-tax level. Stronger institutions support higher revenue-maximizing rates, which illustrates Proposition 8.
+*Institutional quality shift.* A higher $\Delta_0$ — from better courts, stronger registries, or higher holding returns — shifts $\tau^{rev}$ rightward. At $\Delta_0 = 0.042$ revenue peaks near $\tau \approx 0.026$; at $\Delta_0 = 0.06$, near $0.038$. In each case the peak lies at about three-fifths of the premium, where the base is about 56 percent of its zero-tax level. Stronger institutions support higher revenue-maximizing rates, which illustrates Proposition S8.
 
-For listed-equity-like claims with full capitalization, Proposition 7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
+For listed-equity-like claims with full capitalization, Proposition S7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
 
 # S6. How Much of the Value of Private Firms a Register Would Carry
 
@@ -425,6 +444,7 @@ Table: Table S4. Lower gap by firm value
 ## S6.3 Firm Size and Value
 
 Firm size comes from the Integrated Business Data of the Internal Revenue Service, which report, for each legal form, the number of returns, business receipts, and net income by size of business receipts (Luttrell, Treubert, and Parisi 2006). The classification by size of receipts is published for tax years 1998 to 2003, and we use the last. Table S5 gives the rows for S corporations and partnerships.
+
 
 Table: Table S5. S corporations and partnerships by size of business receipts, tax year 2003
 
@@ -545,6 +565,7 @@ The part from real estate partnerships is an upper bound. The property already b
 Two groups are not in the table. Listed trusts and partnerships would pay at most about \$0.03 trillion a year (Section S1.5). Finance and insurance partnerships, valued at total assets, would pay about \$0.4 trillion if none elected conduit status.
 
 The 2022 data also give a check on Section S6.4, which rests on data for 2003. In the worst case the register carries 35 percent of the value of S corporations, against 30 percent there, and 67 percent of the value of operating partnerships, against 68 percent for all partnerships.
+
 
 Table: Table S10. Payments under the difference rule under other assumptions
 
