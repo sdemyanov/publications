@@ -701,6 +701,8 @@ Demyanov, S., 2026a. Valuation by open refusal. Working paper. Available at SSRN
 
 Demyanov, S., 2026b. Assessment without appraisal: Implementing valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685803.
 
+Demyanov, S., 2026c. Taxing wealth without filing: From self-reporting to participation. Working paper, March 22, 2026. Available at SSRN: https://ssrn.com/abstract=6457078.
+
 Doidge, C., Karolyi, G.A. and Stulz, R.M., 2004. Why are foreign firms listed in the U.S. worth more? *Journal of Financial Economics*, 71(2), pp. 205–238.
 
 Federal Open Market Committee, 2026. *Statement on Longer-Run Goals and Monetary Policy Strategy*. Adopted effective January 24, 2012; as reaffirmed effective January 27, 2026. Washington: Board of Governors of the Federal Reserve System.
