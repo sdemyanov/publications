@@ -70,17 +70,25 @@ if __name__ == "__main__":
     print(f"real estate share of noncorporate business assets: {100 * NC_REAL_ESTATE / NC_ASSETS:.1f}%"
           f" (${NC_REAL_ESTATE / 1000:.1f}T of ${NC_ASSETS / 1000:.1f}T); equity ${NONCORP_EQUITY / 1000:.1f}T")
 
-    # Assets that can yield passive income in dollars: everything except foreign shares (taxed by another
-    # country) and consumer durables (no income). What the tax and inflation reach among them.
+    # The comparison set of Section 7.1: household assets other than consumer durables (no income) and shares
+    # issued abroad (their issuers are taxed by another country). Listed real estate investment trusts and
+    # publicly traded partnerships pay the tax as a minimum (Section 2 of the paper) and are counted as taxed.
     fixed, pensions, tangible, durables = rows[3][1], rows[4][1], rows[5][1], rows[6][1]
     foreign = foreign_share * stock
-    through_owners = stock - foreign - covered_stock + tangible      # S corporations, listed pass-throughs, equipment
+    listed_pass_through = 0.036 * (stock - S_CORP - foreign)
+    reached = lower + listed_pass_through
+    through_owners = S_CORP + tangible                      # S corporations; equipment and inventories
     universe = TOTAL - foreign - durables
-    print(f"\nassets that can yield passive income in dollars: ${universe / 1000:.1f}T "
+    print(f"\ncomparison set: ${universe / 1000:.1f}T "
           f"(without foreign shares {100 * foreign / TOTAL:.1f}% and durables {100 * durables / TOTAL:.1f}% of all assets)")
-    print(f"  tax {100 * lower / universe:.1f}%, inflation {100 * fixed / universe:.1f}%, pension promises {100 * pensions / universe:.1f}%,"
-          f" together {100 * (lower + fixed + pensions) / universe:.1f}%; taxed through owners {100 * through_owners / universe:.1f}%")
-    print(f"  without foreign shares only: tax {100 * lower / (TOTAL - foreign):.1f}%, together {100 * (lower + fixed + pensions) / (TOTAL - foreign):.1f}%")
+    print(f"  tax {100 * reached / universe:.1f}%, inflation {100 * fixed / universe:.1f}%, pension promises {100 * pensions / universe:.1f}%,"
+          f" together {100 * (reached + fixed + pensions) / universe:.1f}%; taxed through owners {100 * through_owners / universe:.1f}%")
+    print(f"  listed trusts and partnerships: ${listed_pass_through / 1000:.2f}T; without them tax {100 * lower / universe:.1f}%,"
+          f" together {100 * (lower + fixed + pensions) / universe:.1f}%")
+    with_foreign = TOTAL - durables
+    print(f"  with shares issued abroad kept in the comparison (${with_foreign / 1000:.1f}T): tax {100 * reached / with_foreign:.1f}%,"
+          f" together {100 * (reached + fixed + pensions) / with_foreign:.1f}%")
+
 
     pce = {"2012-01": 93.894, "2020-01": 104.490, "2026-10": 132.703}
     rate = lambda a, b, years: 100 * (exp(log(pce[b] / pce[a]) / years) - 1)
