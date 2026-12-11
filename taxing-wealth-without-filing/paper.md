@@ -2,7 +2,9 @@
 
 **From Self-Reporting to Participation**
 
-Sergey Demyanov (Independent Researcher, sergey@demyanov.net) · December 2026 · First version: March 2026
+Sergey Demyanov (Independent Researcher, sergey@demyanov.net) · December 2026 · First version: March 2026 (Demyanov 2026c)
+
+*Most of the formal detail of that version on the base and on collection is now in the Supplementary Appendix. This version replaces its valuation rule with the open-refusal system (Section 3.2) and adds the treatment of existing taxes (Sections 2 and 7.2) and the estimates of Section 7.*
 
 ## Abstract
 
