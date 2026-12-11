@@ -13,6 +13,7 @@ The paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*, 
 | `code/prices_and_collections.py` | The arithmetic behind Tables 2, 4, and B4 of the paper: prices and collections by claim class when the tax replaces the corporate income tax and is a minimum for real property, with the existing property tax counted toward it, and the premium at which an issuer would leave, for a firm that can move all of its value and for one that can move part of it. Plain Python; run `python prices_and_collections.py` |
 | `code/household_assets_by_treatment.py` | The arithmetic behind Table 3 of the paper: what share of household assets bears the tax, inflation, or neither, from the Financial Accounts of the United States, with the shares of S corporations and foreign issuers removed. Plain Python; run `python household_assets_by_treatment.py` |
 | `code/private_business_band.py` | The calculation behind Section S6 of the appendix (Tables S4, S6, and S7). Needs Python with numpy; run `python private_business_band.py` |
+| `code/passthrough_difference.py` | The calculation behind Section S6.8 of the appendix (Tables S9 and S10): what the difference rule would collect from partnerships and S corporations, from IRS tables for tax year 2022. Needs Python with numpy and `private_business_band.py` in the same folder; run `python passthrough_difference.py` |
 
 ## What the appendix contains
 
@@ -21,7 +22,7 @@ The paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*, 
 - **S3. Additional remarks and formal statements** — title dependence and the participation margin; how the paper applies open-refusal assessment, with a worked example, the components of the system (Table S8), and the site-right convention for real property; the formal statements on collection (Propositions S5–S6, Corollaries S1–S2); four further empirical predictions; the direct-claims baseline and wrappers.
 - **S4. Comparison with existing approaches** — the six properties P1–P6 around which earlier versions organized the results, and Table S2.
 - **S5. The participation margin: a stylized simulation** — the revenue curve when owners choose whether to register, with assumed parameters (Table S3).
-- **S6. How much of the value of private firms a register would carry** — the band of register values around the level that outside bids enforce if all private firms with more than one owner were in the base, from IRS data on firm size and the companion papers' calibration (Tables S4–S7). It supports the paper's choice to tax corporations by value and leave partnerships and S corporations under the income tax.
+- **S6. How much of the value of private firms a register would carry** — the band of register values around the level that outside bids enforce if all private firms with more than one owner were in the base, from IRS data on firm size and the companion papers' calibration (Tables S4–S7). It supports the paper's choice to tax corporations by value and leave partnerships and S corporations under the income tax. Section S6.8 estimates what the difference rule would collect from those firms on tax data for 2022 (Tables S9 and S10).
 
 Labels that begin with S are defined in the appendix. All other section, definition, proposition, theorem, corollary, and rule numbers refer to the paper.
 

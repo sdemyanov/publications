@@ -4,7 +4,7 @@
 
 Sergey Demyanov · December 2026
 
-This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for the model, the collection rules, the evidence section, and Appendix B of the paper, including text moved out of the paper when it was shortened. Section S4 lists the six properties around which earlier versions organized the results and compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin. Section S6 computes how much of the value of private firms a register would carry under open-refusal assessment, which bears on the choice to leave partnerships and S corporations outside the base.
+This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for the model, the collection rules, the evidence section, and Appendix B of the paper, including text moved out of the paper when it was shortened. Section S4 lists the six properties around which earlier versions organized the results and compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin. Section S6 computes how much of the value of private firms a register would carry under open-refusal assessment, which bears on the choice to leave partnerships and S corporations outside the base, and estimates what the difference rule of Section 2 of the paper would collect from them.
 
 Labels that begin with S (Definitions S0–S16, Propositions S1–S6, Corollaries S1–S2, Tables S1–S8) are defined here. All other section, definition, proposition, theorem, and corollary numbers refer to the paper.
 
@@ -513,6 +513,62 @@ Three sources that play no part in the calculation give the same order of magnit
 
 The band describes how wide the range of register values can be. It does not forecast where in that range values will fall.
 
+## S6.8 What the Difference Rule Would Collect
+
+Under Section 2 of the paper, a business taxed through its owners pays the difference when $\tau$ on the register value of its equity exceeds the income tax its owners pay on its profit. This section estimates those payments for partnerships and S corporations from tax data for 2022. It is an illustration on the same footing as the rest of the section. The code is posted with this supplement (`code/passthrough_difference.py`).
+
+*Data.* The Internal Revenue Service reports partnerships by size of total assets, for all partnerships and separately for those in finance and insurance and in real estate and rental and leasing (Internal Revenue Service 2024, Tables 15 to 17), and S corporations by size of business receipts (Internal Revenue Service n.d., Table 3.2). The figures cover all owners, not households alone. Three groups are formed. S corporations filed 5.3 million returns with total net income of \$0.92 trillion. Operating partnerships, those in all sectors other than the two named, filed 1.8 million returns with net income of \$0.73 trillion. Real estate partnerships filed 2.3 million returns and held \$11.3 trillion of assets; their net income was \$0.04 trillion before gains on property sold and \$0.41 trillion after them. Partnerships in finance and insurance held \$30.9 trillion of assets and are left out. That sector contains the investment funds, and a fund that holds only registered claims can elect conduit status, which disregards its equity (Definition S11).
+
+*Value.* For S corporations and operating partnerships, value is 8 times net income, as in Section S6.3. For real estate partnerships net income is no guide to value, because depreciation absorbs most of it. Their equity is taken as 70 percent of total assets, the share of their real estate that nonfinancial noncorporate businesses own net of mortgages in the Financial Accounts: \$17.3 trillion of real estate against \$5.2 trillion of mortgages at the end of 2022 (table B.104, the table behind Appendix B.7 of the paper). Assets in tax data are at book value, so this is likely to understate equity where property has appreciated. Within a size class firms follow the power law of Section S6.3, and value and income are spread in proportion to size.
+
+*Register value.* In the worst case a firm's register value is its value less the lower gap of Table S4. The other case puts every firm on the register at full value.
+
+*Owners' tax.* Owners of partnerships paid 15.9 percent of partnership income in federal income tax in 2011 (Cooper et al. 2016), and that rate is applied to total income minus total deductions. Owners of S corporations paid 23.1 percent of S corporation income in 2018 to 2021, weighted by dollars (Goodman, White, and Whitten 2024).
+
+*Payment.* A firm with register value $R$ whose owners pay $T$ owes $\tau R - T$ if that is positive. The payment lowers the value of the firm, so it collects the share $y/(y+\tau)$ of that amount, 74 percent at $y = 0.07$, as in Section 7.1 of the paper.
+
+Table: Table S9. Payments under the difference rule, tax year 2022
+
+| Group | Value (\$ trillion) | Register carries, worst case (%) | Owners' income tax (\$ billion) | Payment, worst case (\$ billion) | Payment, full value (\$ billion) |
+|:-------------------------|:---------|:-----------|:-----------|:-----------|:-----------|
+| S corporations | 7.3 | 35 | 211 | 0 | 0 |
+| Operating partnerships | 5.9 | 67 | 121 | 21 | 27 |
+| Real estate partnerships | 7.9 | 63 | 66 | 80 | 118 |
+| Total |  |  |  | 101 | 145 |
+
+The rule collects \$0.10 to \$0.15 trillion a year. S corporations pay nothing: at 8 times net income, $\tau$ on value is 20 percent of income, and their owners pay 23.1 percent. Operating partnerships pay little, because 20 percent stands against 15.9, and only firms whose register value is close to full value pay; in the worst case about 11,000 do. Four-fifths of the total comes from real estate partnerships, whose taxable income is small beside their equity: $\tau$ on that equity is \$0.20 trillion, and their owners pay \$0.07 trillion.
+
+The part from real estate partnerships is an upper bound. The property already bears $\tau$ as real property, so the payment is a second layer, and owners who do not need the partnership can hold the property directly (Section S1.5). A partnership that collects rent cannot become a holding conduit instead, because rent is outside the safe harbor (remark on the conduit boundary in Section S1.1). If every such partnership were dissolved, the rule would collect \$0.02 to \$0.03 trillion.
+
+Two groups are not in the table. Listed trusts and partnerships would pay at most about \$0.03 trillion a year (Section S1.5). Finance and insurance partnerships, valued at total assets, would pay about \$0.4 trillion if none elected conduit status.
+
+The 2022 data also give a check on Section S6.4, which rests on data for 2003. In the worst case the register carries 35 percent of the value of S corporations, against 30 percent there, and 67 percent of the value of operating partnerships, against 68 percent for all partnerships.
+
+Table: Table S10. Payments under the difference rule under other assumptions
+
+| Assumption changed | Worst case (\$ billion) | Full value (\$ billion) |
+|:--------------------------------------------|:-----------|:-----------|
+| None (baseline) | 101 | 145 |
+| Value is 6 times net income | 85 | 126 |
+| Value is 10 times net income | 120 | 178 |
+| Value is 14.3 times net income (a 7 percent return) | 183 | 307 |
+| Real estate equity is 50 percent of assets | 72 | 105 |
+| Real estate equity is 90 percent of assets | 133 | 186 |
+| Owners of partnerships pay 12 percent | 116 | 165 |
+| Owners of partnerships pay 20 percent | 88 | 125 |
+| Owners of S corporations pay 15.2 percent | 106 | 177 |
+| Cost of a bid is \$0.1 million | 118 | 145 |
+
+*Note:* 15.2 percent is the average over S corporations with each firm weighted equally (Goodman, White, and Whitten 2024).
+
+The estimate has limits of its own.
+
+- The rate for partnerships is for 2011, before the deduction for qualified business income lowered what owners pay (26 U.S.C. §199A). A lower rate raises the payments (Table S10).
+- To the extent that the rate reflects corporate income tax paid by partners that are corporations, repeal of that tax lowers what counts toward the charge and raises the payments.
+- One ratio of value to income is applied within a group. A firm with little profit and a high value, the case for which the rule is written (Section 7.2 of the paper), is not captured, and on this count the estimate is too low.
+- The equity of real estate partnerships rests on book assets and one equity share (Table S10).
+- The count holds the form of every firm fixed.
+
 # References
 
 Allingham, M.G. and Sandmo, A., 1972. Income tax evasion: A theoretical analysis. *Journal of Public Economics*, 1(3–4), pp. 323–338.
@@ -525,6 +581,8 @@ Campbell, C. and Robbins, J.A., 2022. The value of private business in the Unite
 
 Campbell, C. and Robbins, J.A., 2023. The value of private business in the United States. Working paper, University of Illinois at Chicago, January 2023. A revised version appeared in the *Journal of Public Economics*, 249, 2025.
 
+Cooper, M., McClelland, J., Pearce, J., Prisinzano, R., Sullivan, J., Yagan, D., Zidar, O. and Zwick, E., 2016. Business in the United States: Who owns it, and how much tax do they pay? *Tax Policy and the Economy*, 30(1), pp. 91–128.
+
 DeCarlo, R. and Shumofsky, N., 2019. Partnership returns, tax year 2017. *Statistics of Income Bulletin*, Fall 2019. Internal Revenue Service.
 
 Demyanov, S., 2026a. Valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685778.
@@ -535,7 +593,13 @@ Fennell, L.A., 2016. Fee simple obsolete. *New York University Law Review*, 91(6
 
 George, H., 1879. *Progress and Poverty*. New York: D. Appleton and Company.
 
+Goodman, L., White, Q. and Whitten, A., 2024. Taxing S corporations as C corporations. Working Paper 126, Office of Tax Analysis, U.S. Department of the Treasury, November 2024.
+
 Harberger, A.C., 1965. Issues of tax reform for Latin America. In *Fiscal Policy for Economic Growth in Latin America*, pp. 110–121.
+
+Internal Revenue Service, 2024. Partnership returns, tax year 2022: Tables 15, 16, and 17, by size of total assets. Statistics of Income Division, April 2024. <https://www.irs.gov/statistics/soi-tax-stats-partnership-data-by-size-of-total-assets>.
+
+Internal Revenue Service, n.d. *Corporation Income Tax Returns Complete Report, Tax Year 2022* (Publication 16): Table 3.2, returns of active corporations, Form 1120-S, by size of business receipts. Statistics of Income Division. <https://www.irs.gov/statistics/soi-tax-stats-corporation-income-tax-returns-complete-report-publication-16>.
 
 Luttrell, K., Treubert, P. and Parisi, M., 2006. Integrated business data, 2003. *Statistics of Income Bulletin*, Fall 2006. Internal Revenue Service.
 
