@@ -89,6 +89,29 @@ if __name__ == "__main__":
     print(f"  with shares issued abroad kept in the comparison (${with_foreign / 1000:.1f}T): tax {100 * reached / with_foreign:.1f}%,"
           f" together {100 * (reached + fixed + pensions) / with_foreign:.1f}%")
 
+    # The same set with every claim under the tax counted, whether the tax is charged at the rate or is a minimum.
+    # Corporations pay it in place of the corporate income tax. For real property it is a minimum that the property
+    # tax counts toward. For businesses taxed through their owners (S corporations, listed trusts and partnerships,
+    # noncorporate businesses) it is a minimum that the owners' income tax counts toward (Section 2 of the paper).
+    corporations = covered_stock
+    real_property = REAL_ESTATE + nc_real_estate_net
+    through_owners_all = S_CORP + listed_pass_through + tangible
+    tax_all = corporations + real_property + through_owners_all
+    print(f"\n  counting the tax as a rate or as a minimum: {100 * tax_all / universe:.1f}% "
+          f"(corporations {100 * corporations / universe:.1f}%, real property {100 * real_property / universe:.1f}%,"
+          f" businesses taxed through owners {100 * through_owners_all / universe:.1f}%);"
+          f" with inflation and pension promises {100 * (tax_all + fixed + pensions) / universe:.1f}%")
+    print(f"  with shares issued abroad kept in the comparison: {100 * (tax_all + fixed + pensions) / with_foreign:.1f}%;"
+          f" of all household assets: {100 * (tax_all + fixed + pensions) / TOTAL:.1f}%")
+    # Unlisted businesses are taxed on the value that the register carries under open refusal: closely held
+    # C corporations ($1.95T, all holders, table L.224 as cited in Appendix B.1 of the paper), S corporations,
+    # and noncorporate businesses apart from their real estate.
+    CLOSELY_HELD_C = 1950.0
+    unlisted = CLOSELY_HELD_C + S_CORP + tangible
+    print(f"  unlisted businesses valued by open refusal: ${unlisted / 1000:.1f}T, {100 * unlisted / universe:.1f}% of the set"
+          f" (C corporations {100 * CLOSELY_HELD_C / universe:.1f}%, S corporations {100 * S_CORP / universe:.1f}%,"
+          f" noncorporate apart from real estate {100 * tangible / universe:.1f}%)")
+
 
     pce = {"2012-01": 93.894, "2020-01": 104.490, "2026-10": 132.703}
     rate = lambda a, b, years: 100 * (exp(log(pce[b] / pce[a]) / years) - 1)
