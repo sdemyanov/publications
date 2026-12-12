@@ -2,7 +2,7 @@
 
 Sources, all for the end of 2022, $ billion:
   Financial Accounts of the United States (Z.1), Board of Governors of the Federal Reserve System
-    table B.101.h, households, release of March 19, 2026 (the vintage of Table B3 of the paper)
+    table B.101.h, households, release of March 19, 2026 (the vintage of Table B2 of the paper)
     table B.101.e, households and nonprofit organizations, release of January 9, 2026
     table B.104, nonfinancial noncorporate business, release of January 9, 2026
   The January 2026 release is the last that reports 2022 in the two quarterly tables.

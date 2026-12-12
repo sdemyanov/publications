@@ -18,7 +18,7 @@ print(f"private C share {share_C:.4f}; unlisted corporations ${UC:.2f}T; effecti
 print(f"listed corporations ${M:.2f}T = ${M_ALL}T - REITs ${REIT}T - partnerships ${PTP:.3f}T; left out {100*(REIT+PTP)/M_ALL:.1f}% of listed value, REITs alone {100*REIT/M_ALL:.1f}%; collection forgone if added ${(REIT+PTP)*c:.3f}T; household EQ share ${EQ*(REIT+PTP)/M_ALL:.2f}T = {100*EQ*(REIT+PTP)/M_ALL/NW:.2f}% of net worth")
 base = RE + EQ + UC
 print(f"baseline base ${base:.2f}T = {100*base/NW:.1f}% of net worth, {100*base/ASSETS:.1f}% of assets; lower bound {100*(RE+EQ)/NW:.1f}%; with funds ${base+FUND:.2f}T = {100*(base+FUND)/NW:.1f}% / {100*(base+FUND)/ASSETS:.1f}%")
-print("\nTable B4 (tax added): rate, price change, collection % of value, $T on base, % GDP")
+print("\nTable B3 (tax added): rate, price change, collection % of value, $T on base, % GDP")
 for r in (0.005, 0.01, 0.015, 0.02, 0.025, 0.03):
     cr = r * y / (y + r)
     print(f"  {100*r:.1f}  {-100*r/(y+r):6.1f}  {100*cr:.2f}  {cr*base:.2f}  {100*cr*base/GDP:.1f}")
@@ -87,3 +87,15 @@ for m_ in (1.0, 0.5, 0.25):
     print(f"  m={m_:.2f}: {100*m_*full:.1f}%")
 print(f"  at a premium of 16.5% the firm leaves only if m > {100*0.165/full:.1f}%")
 print(f"  share of profit taken by the value tax: level {100*t/(y+t):.0f}%, growth 3% {100*t/(y-0.03+t):.0f}%")
+
+# Sections 7.2 and 7.3: listed corporations when profit grows, with the assumed corporate rates held fixed,
+# and the share of their value that can leave before collections fall to the corporate income tax replaced
+print("\nlisted corporations with real profit growth g (corporate rates held at the effective and statutory values):")
+for g in (0.0, 0.03):
+    vals = [M * (y - g) / ((1 - k) * (y - g + t)) for k in (k_eff, k_stat)]
+    cols = [t * v for v in vals]
+    print(f"  g={g:.2f}: value ${vals[0]:.1f}-{vals[1]:.1f}T; collection ${cols[0]:.3f}-{cols[1]:.3f}T;"
+          f" less the corporate income tax ${cols[0]-T:.3f}-{cols[1]-T:.3f}T;"
+          f" share that can leave {100*(1-T/t/vals[0]):.1f}-{100*(1-T/t/vals[1]):.1f}%")
+print(f"  break-even base at a rate of {100*t:.1f}%: ${T/t:.1f}T;"
+      f" corporate rate implied by the same receipts if profit grows 3%: {T/((y-0.03)*M+T):.3f}")
