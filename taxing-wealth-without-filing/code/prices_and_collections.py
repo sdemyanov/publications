@@ -122,3 +122,10 @@ print(f"  scale: 2.5% of $9.4T is ${t * 9.4 * 1000:.0f}B a year (PitchBook 2026,
 print("\ncapitalization across claims: share of an asset-level charge offset by the lower tax on equity")
 for g in (0.0, 0.03, 0.05):
     print(f"  growth {100 * g:.0f}%: offset {100 * t / (y - g + t):.1f}%, net addition {100 * t * (y - g) / (y - g + t):.2f}% of the asset's value")
+
+# Introduction: the compliance burden of corporate income tax reporting implied by the IRS estimates in the
+# Instructions for Form 1120 (2025), table for taxable corporations: 2.3 million returns, 90 hours,
+# $8,600 out of pocket and $15,700 of monetized burden on average.
+returns_m, hours, cost, burden = 2.3, 90, 8600, 15700
+print(f"\ncorporate income tax compliance burden: {returns_m * hours:.0f} million hours, "
+      f"${returns_m * cost / 1000:.1f}B out of pocket, ${returns_m * burden / 1000:.1f}B monetized burden a year")
