@@ -1,7 +1,9 @@
-# Numbers for the design in which the value tax covers real property and the equity of corporations
-# that pay the corporate income tax, listed or unlisted, and replaces that tax for them.
-# Listed real estate investment trusts and publicly traded partnerships pay no corporate income tax
-# and are outside the base.
+# Numbers for the three classes of Table 2 of the paper: real property, where the existing property
+# tax is credited, and the equity of corporations that pay the corporate income tax, listed or
+# unlisted, for which the value tax replaces that tax.
+# Businesses taxed through their owners are in the base as well, with their owners' income tax
+# credited; what they owe after the credit is computed in passthrough_difference.py. Listed real
+# estate investment trusts and publicly traded partnerships are among them and are left out here.
 y, t = 0.07, 0.025
 c = t * y / (y + t)                      # collection per dollar of pre-tax value when the tax is added
 RE, EQ, BUS, FUND, MORT = 40.16, 11.04, 30.77, 14.46, 13.16
@@ -99,3 +101,7 @@ for g in (0.0, 0.03):
           f" share that can leave {100*(1-T/t/vals[0]):.1f}-{100*(1-T/t/vals[1]):.1f}%")
 print(f"  break-even base at a rate of {100*t:.1f}%: ${T/t:.1f}T;"
       f" corporate rate implied by the same receipts if profit grows 3%: {T/((y-0.03)*M+T):.3f}")
+
+# Appendix B, Table B1: the scenario that adds businesses taxed through their owners (all of BUS).
+all_business = RE + EQ + BUS
+print(f"\nall private business: ${all_business:.2f}T, {100*all_business/NW:.1f}% of net worth, {100*all_business/ASSETS:.1f}% of assets")

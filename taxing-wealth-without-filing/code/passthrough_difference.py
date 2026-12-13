@@ -1,11 +1,12 @@
-"""What the difference rule would collect from partnerships and S corporations.
+"""What partnerships and S corporations would owe after the credit for their owners' income tax.
 
 Reproduces Section S6.8 and Tables S9 and S10 of the Supplementary Appendix to
 "Taxing Wealth Without Filing". Requires numpy and private_business_band.py (same folder).
 
-The rule (paper, Section 2): where the register carries an equity value for a business taxed
-through its owners, and 2.5 percent of that value exceeds the income tax the owners pay on its
-profit for the year, the business pays the difference.
+The credit (paper, Section 2): a business taxed through its owners is in the base at 2.5 percent,
+with the income tax that its owners pay on its profit for the year credited. Where the register
+carries an equity value and 2.5 percent of it exceeds that income tax, the business pays the
+difference.
 
 Inputs
   Firm size     IRS Statistics of Income, tax year 2022. Partnerships by size of total assets:
@@ -132,7 +133,7 @@ def total(res, edge):
 
 if __name__ == "__main__":
     base = run()
-    print("Table S9. Payments under the difference rule, tax year 2022 ($ trillion unless noted)")
+    print("Table S9. Payments after the credit for the owners' income tax, tax year 2022 ($ trillion unless noted)")
     print(f"  {'':26s} {'value':>7s} {'register, worst case':>21s} {'owners tax now':>15s} {'pays, worst':>12s} {'pays, full':>11s} {'firms paying, worst':>20s}")
     for r in base:
         print(f"  {r['group']:26s} {r['value']:7.2f} {100 * r['register_worst'] / r['value']:20.0f}% {r['owners_tax']:15.3f} "

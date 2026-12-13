@@ -32,14 +32,14 @@ nc_real_estate_net = NC_REAL_ESTATE - NC_MORTGAGES
 nc_financial_net = NONCORP_EQUITY - nc_real_estate_net - NC_TANGIBLE
 
 rows = [
-    ("Real estate owned directly", REAL_ESTATE, "tax, on the title"),
-    ("Real estate of noncorporate businesses, net of their mortgages", nc_real_estate_net, "tax, on the title"),
+    ("Real estate owned directly", REAL_ESTATE, "tax on the title, property tax credited"),
+    ("Real estate of noncorporate businesses, net of their mortgages", nc_real_estate_net, "tax on the title, property tax credited"),
     ("Corporate stock, direct and through funds and retirement accounts",
      EQUITY_AND_FUNDS - FUND_DEBT + RET_EQUITY, "tax, at the issuer"),
     ("Deposits, bonds, loans and other fixed-dollar claims",
      DEPOSITS + DEBT + LOANS + LIFE + MISC + FUND_DEBT + RET_DEBT + nc_financial_net, "inflation"),
     ("Other pension entitlements", PENSIONS - RET_EQUITY - RET_DEBT, "mixed"),
-    ("Equipment, software and inventories of noncorporate businesses", NC_TANGIBLE, "owners' income tax"),
+    ("Equipment, software and inventories of noncorporate businesses", NC_TANGIBLE, "tax on the equity, owners' income tax credited"),
     ("Consumer durables", DURABLES, "neither"),
 ]
 
@@ -53,7 +53,8 @@ if __name__ == "__main__":
     taxed = REAL_ESTATE + nc_real_estate_net + stock
     print(f"\nreal estate {100 * (REAL_ESTATE + nc_real_estate_net) / TOTAL:.1f}%, stock {100 * stock / TOTAL:.1f}%,"
           f" tax reaches {100 * taxed / TOTAL:.1f}%")
-    # Three groups of shares in the stock row are outside the base (Financial Accounts, table L.224,
+    # Three groups of shares in the stock row differ from the rest: for the first and the third the owners'
+    # income tax is credited, and the second is outside the base (Financial Accounts, table L.224,
     # release of January 9, 2026, end of 2022, $ billion):
     #   closely held S corporations, line 52;
     #   shares issued abroad, line 30, as a share of what U.S. residents hold, line 31 less line 49
@@ -71,8 +72,9 @@ if __name__ == "__main__":
           f" (${NC_REAL_ESTATE / 1000:.1f}T of ${NC_ASSETS / 1000:.1f}T); equity ${NONCORP_EQUITY / 1000:.1f}T")
 
     # The comparison set of Section 7.1: household assets other than consumer durables (no income) and shares
-    # issued abroad (their issuers are taxed by another country). Listed real estate investment trusts and
-    # publicly traded partnerships pay the tax as a minimum (Section 2 of the paper) and are counted as taxed.
+    # issued abroad (their issuers are taxed by another country). The first lines keep the count of earlier
+    # versions, in which businesses taxed through their owners were set apart; the block below gives the count by
+    # membership in the base.
     fixed, pensions, tangible, durables = rows[3][1], rows[4][1], rows[5][1], rows[6][1]
     foreign = foreign_share * stock
     listed_pass_through = 0.036 * (stock - S_CORP - foreign)
@@ -89,26 +91,35 @@ if __name__ == "__main__":
     print(f"  with shares issued abroad kept in the comparison (${with_foreign / 1000:.1f}T): tax {100 * reached / with_foreign:.1f}%,"
           f" together {100 * (reached + fixed + pensions) / with_foreign:.1f}%")
 
-    # The same set with every claim under the tax counted, whether the tax is charged at the rate or is a minimum.
-    # Corporations pay it in place of the corporate income tax. For real property it is a minimum that the property
-    # tax counts toward. For businesses taxed through their owners (S corporations, listed trusts and partnerships,
-    # noncorporate businesses) it is a minimum that the owners' income tax counts toward (Section 2 of the paper).
+    # The same set by membership in the base (Section 2 of the paper). Every class in the base is taxed at the one
+    # statutory rate; the classes differ in the existing tax. Corporations: the tax replaces the corporate income
+    # tax. Real property: the property tax on the parcel is credited. Businesses taxed through their owners
+    # (S corporations, listed trusts and partnerships, noncorporate businesses): the owners' income tax is credited.
     corporations = covered_stock
     real_property = REAL_ESTATE + nc_real_estate_net
     through_owners_all = S_CORP + listed_pass_through + tangible
-    tax_all = corporations + real_property + through_owners_all
-    print(f"\n  counting the tax as a rate or as a minimum: {100 * tax_all / universe:.1f}% "
+    in_base = corporations + real_property + through_owners_all
+    print(f"\n  in the base: {100 * in_base / universe:.1f}% "
           f"(corporations {100 * corporations / universe:.1f}%, real property {100 * real_property / universe:.1f}%,"
           f" businesses taxed through owners {100 * through_owners_all / universe:.1f}%);"
-          f" with inflation and pension promises {100 * (tax_all + fixed + pensions) / universe:.1f}%")
-    print(f"  with shares issued abroad kept in the comparison: {100 * (tax_all + fixed + pensions) / with_foreign:.1f}%;"
-          f" of all household assets: {100 * (tax_all + fixed + pensions) / TOTAL:.1f}%")
+          f" with inflation and pension promises {100 * (in_base + fixed + pensions) / universe:.1f}%")
+    print(f"  with shares issued abroad kept in the comparison: {100 * (in_base + fixed + pensions) / with_foreign:.1f}%;"
+          f" of all household assets: {100 * (in_base + fixed + pensions) / TOTAL:.1f}%")
+    # A business that an individual carries on without an entity is in the base by its class but on no register,
+    # so it is not covered (Section 2 of the paper). Table B.104 does not separate such businesses from
+    # partnerships. Their real estate is taxed on the title either way; their equipment, software and inventories
+    # are at most the whole of the noncorporate item, which gives a lower bound on what the base and inflation cover.
+    covered_low = in_base + fixed + pensions - tangible
+    print(f"  businesses without an entity: at most ${tangible / 1000:.1f}T, {100 * tangible / universe:.1f}% of the set;"
+          f" the base and inflation cover {100 * covered_low / universe:.1f}% to {100 * (in_base + fixed + pensions) / universe:.1f}%"
+          f" of the set, and {100 * covered_low / with_foreign:.1f}% to {100 * (in_base + fixed + pensions) / with_foreign:.1f}%"
+          f" with shares issued abroad kept in")
     # Unlisted businesses are taxed on the value that the register carries under open refusal: closely held
     # C corporations ($1.95T, all holders, table L.224 as cited in Appendix B.1 of the paper), S corporations,
-    # and noncorporate businesses apart from their real estate.
+    # and noncorporate businesses apart from their real estate (an upper count, for the reason just given).
     CLOSELY_HELD_C = 1950.0
     unlisted = CLOSELY_HELD_C + S_CORP + tangible
-    print(f"  unlisted businesses valued by open refusal: ${unlisted / 1000:.1f}T, {100 * unlisted / universe:.1f}% of the set"
+    print(f"  unlisted businesses valued by open refusal: up to ${unlisted / 1000:.1f}T, {100 * unlisted / universe:.1f}% of the set"
           f" (C corporations {100 * CLOSELY_HELD_C / universe:.1f}%, S corporations {100 * S_CORP / universe:.1f}%,"
           f" noncorporate apart from real estate {100 * tangible / universe:.1f}%)")
 

@@ -43,7 +43,7 @@ DATA = {
 SCALE = 25.74 / 11.46          # nominal GDP, 2022 over 2003
 RMAX = 100e9                   # cap on receipts in the open top class, 2003 dollars
 SCF_TOTAL = 5.3 + 3.0 + 20.2
-SOLE = 0.07                    # sole proprietorships: not registered; assumed share of the total
+SOLE = 0.07                    # sole proprietorships: on no register (paper, Section 2); assumed share of the total
 
 
 def weights(sole=SOLE):
@@ -175,8 +175,8 @@ if __name__ == "__main__":
     for r in (0.05, 0.07):
         print(f"\nupper edge at theta = 2.5%, kappa = 1%, r = {r:.0%}: {100 * np.log(1 + 0.01 * r / 0.025):.1f}%")
     up = np.log(1 + 0.01 * 0.07 / 0.025)
-    print(f"if all three forms were in the base, a tax of 2.5% added to the income tax would collect:"
+    print(f"a tax of 2.5% added to the income tax of the three forms, with no credit, would collect:"
           f" lower ${reg * (1 - tot) * bus * rate:.3f}T, full value ${reg * bus * rate:.3f}T, upper ${reg * (1 + up) * bus * rate:.3f}T")
     print(f"register share of all private business equity in the worst case: {reg * (1 - tot):.2f}")
-    print(f"unlisted corporations in the paper's base: {100 * WEIGHTS['C']:.1f}% of private business equity,"
+    print(f"unlisted corporations, which owe the tax in full: {100 * WEIGHTS['C']:.1f}% of private business equity,"
           f" ${WEIGHTS['C'] * bus:.2f}T; worst-case register share under the proxy {100 * by_form['C']['register']:.0f}%")
