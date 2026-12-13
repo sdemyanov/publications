@@ -1,0 +1,7 @@
+block,law,no_cost_gap
+0.05,reference_lognormal,0.135300726775765
+0.05,wider_left_tail,0.09558988911273403
+0.05,narrower_left_tail,0.04999999999999993
+1.0,reference_lognormal,0.2324342713269939
+1.0,wider_left_tail,0.43588989435406733
+1.0,narrower_left_tail,0.050000000000000044

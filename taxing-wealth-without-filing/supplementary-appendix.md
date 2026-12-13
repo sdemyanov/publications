@@ -112,7 +112,7 @@ Listed real estate investment trusts and publicly traded partnerships have a mar
 
 *Who collects the minimum on real property.* Section 2 of the paper taxes each parcel at $\tau$ and credits the existing property tax, which sets a minimum of $\tau$ on what the parcel pays. A state or locality can raise its own rate up to the minimum at no cost to its owners, who pay $\tau$ in either case. The federal estate tax allowed a credit of this kind for state death taxes from 1924 until the tax act of 2001 repealed it, and every state levied a tax up to the amount of the credit (Michael 2009). The minimum is therefore best read as a local property tax of at least $\tau$, whose revenue stays where the property tax goes today. In the United States a federal tax on real property is a direct tax and would have to be apportioned among the states by population (U.S. Const. art. I, §2, cl. 3, and §9, cl. 4). One implementation leaves collection and revenue with participating states and localities, and Congress encourages adoption through a voluntary grant, within the limits on conditions attached to federal funds (*South Dakota v. Dole*, 483 U.S. 203 (1987); *National Federation of Independent Business v. Sebelius*, 567 U.S. 519 (2012)). A state may decline.
 
-A second implementation brings the equivalent of that revenue into the federal budget. Congress lowers its grants to each state by the amount the minimum would raise there, whether or not the state adopts it. A state that adopts the minimum recovers the amount from its own property owners, and the federal budget keeps what it no longer pays. Federal grants to state and local governments were \$1.19 trillion in fiscal year 2022 and \$1.08 trillion in fiscal year 2023, of which Medicaid was \$0.62 trillion (Levin and Leubsdorf 2025); the minimum raises \$0.63 trillion (Section 7.1 of the paper). With this implementation the whole addition to revenue can lower federal taxes. The individual income tax gives the scale: its federal receipts were \$2.63 trillion in fiscal year 2022 (Congressional Budget Office 2023). Replacing the corporate income tax adds \$0.40 to \$0.56 trillion a year, 15 to 21 percent of those receipts (Section 7.2 of the paper). With what businesses taxed through their owners owe after the credit, the total is \$0.50 to \$0.70 trillion, 19 to 27 percent (Section S6.8). With the reduction in grants it is \$1.13 to \$1.33 trillion, 43 to 50 percent, or 40 to 46 percent if the partnerships that hold real estate dissolve (Section S6.8). These figures give the aggregate size of a tax reduction that the revenue could finance; its distribution across households would depend on how Congress changed the rate schedule, deductions, and credits. Four limits apply to the reduction in grants. Grants other than Medicaid were \$0.47 trillion in 2023, so the reduction reaches the federal share of Medicaid. Most federal grants go to state governments, while property taxes are mostly local, so a state would have to pass the change on to its localities. The minimum raises most where property is dear and local rates are low, and grants are distributed on other grounds, so in some states the reduction could exceed the grants; this has not been computed. And the legal footing is untested. Under the anti-commandeering cases Congress may not compel a state to enact or administer a federal program (*New York v. United States*, 505 U.S. 144 (1992); *Printz v. United States*, 521 U.S. 898 (1997)), so an order to levy the tax is not available. A reduction that applies whether or not a state adopts the minimum sets no condition on the state, but a court could weigh its size as it weighed the threat to existing Medicaid funds in *National Federation of Independent Business v. Sebelius*.
+A second implementation brings the equivalent of that revenue into the federal budget. Congress lowers its grants to each state by the amount the minimum would raise there, whether or not the state adopts it. A state that adopts the minimum recovers the amount from its own property owners, and the federal budget keeps what it no longer pays. Federal grants to state and local governments were \$1.19 trillion in fiscal year 2022 and \$1.08 trillion in fiscal year 2023, of which Medicaid was \$0.62 trillion (Levin and Leubsdorf 2025); the minimum raises \$0.63 trillion (Section 7.1 of the paper). With this implementation the whole addition to revenue can lower federal taxes. The individual income tax gives the scale: its federal receipts were \$2.63 trillion in fiscal year 2022 (Congressional Budget Office 2023). Replacing the corporate income tax adds \$0.40 to \$0.56 trillion a year, 15 to 21 percent of those receipts (Section 7.2 of the paper). With the \$109 billion top-up in the 80 percent starting scenario of Section S6.8, that is \$0.51 to \$0.67 trillion, or 19 to 25 percent of receipts. Including \$625 billion in reduced grants gives \$1.14 to \$1.29 trillion, or 43 to 49 percent. These figures give the aggregate size of a tax reduction that the revenue could finance; its distribution across households would depend on how Congress changed the rate schedule, deductions, and credits. Four limits apply to the reduction in grants. Grants other than Medicaid were \$0.47 trillion in 2023, so the reduction reaches the federal share of Medicaid. Most federal grants go to state governments, while property taxes are mostly local, so a state would have to pass the change on to its localities. The minimum raises most where property is dear and local rates are low, and grants are distributed on other grounds, so in some states the reduction could exceed the grants; this has not been computed. And the legal footing is untested. Under the anti-commandeering cases Congress may not compel a state to enact or administer a federal program (*New York v. United States*, 505 U.S. 144 (1992); *Printz v. United States*, 521 U.S. 898 (1997)), so an order to levy the tax is not available. A reduction that applies whether or not a state adopts the minimum sets no condition on the state, but a court could weigh its size as it weighed the threat to existing Medicaid funds in *National Federation of Independent Business v. Sebelius*.
 
 *Groups of corporations.* The layered burden extends to corporate groups. A parent that runs a business and holds an operating subsidiary bears $\tau$ on its own equity and on the subsidiary's. The income tax does not impose this second layer today on a group that files a consolidated return (26 U.S.C. §§243 and 1504). The design imposes it by intent. The additional charge gives corporate groups an incentive to retain only those layers whose organizational benefits justify their cost: a group can merge a subsidiary into its parent, or move the parent's own business into a subsidiary so that the parent is a pure holding conduit. Chains of entities, a common means of obscuring who owns what, become costly to maintain. Where a subsidiary has other owners and cannot be merged, the second layer on the parent's stake remains as a cost.
 
@@ -247,10 +247,10 @@ Table: Table S8. Open-refusal assessment: components and where they are develope
 | Disclosure floor | A short certified abstract of accounts for private companies above a size threshold, so that outsiders can form bids | Demyanov (2026b), "The open-refusal mechanism" |
 | Several share classes | Conversion into a benchmark common-equity class; the conversion model is left open | Demyanov (2026b), "The open-refusal mechanism" |
 | Settlement | Payment in cash, or in shares for listed issuers; an unpaid charge stays attached to the claim | Section 3.1 of the paper and Section S3.3. The deferral facility of Demyanov (2026b) is not used |
-| Accuracy | A bound on the understatement that survives an open offer; the assessment error in equilibrium | Demyanov (2026a), "Frictional analysis"; Demyanov (2026b), "Equilibrium analysis" |
+| Accuracy | Entry thresholds and errors after a single bid | Sections S6.1 and S6.2 |
 | Open questions | The equilibrium of bidder entry; the conversion model | Demyanov (2026a, 2026b) |
 
-**Remark (Accuracy and limits).** Open-refusal assessment yields a mechanically verifiable value; it is not a dominant-strategy truthful mechanism. The companion papers bound the understatement that survives an open offer and show that, for given beliefs about entry, the finder's charge brings a bid once an understatement exceeds a band that narrows relative to asset value as assets grow. The equilibrium of bidder entry is open. Third-party price discovery is thickest for listed equity, well-developed for real property, and thinnest for unlisted corporations and other infrequently traded claims. Practical performance depends on admissibility conditions, market structure, and the quality of recorded bid and settlement channels.
+**Remark (Accuracy and limits).** The two companion papers specify the institutional rules. Section S6 derives an independent calculation for one opportunity to bid. An outsider who bids too high may buy precisely when the owner knows the asset is worth less. A larger stake in dollars makes a given research cost smaller relative to value. It need not eliminate this informational disadvantage. Actual outcomes depend on the initial assessment, previous transactions, the block offered for and the information available to each side. Future work could measure the time between successive bids and compare assessments with subsequent sales of the same rights. The equilibrium of repeated bidder entry remains open.
 
 The taxable value of the covered claim recorded for tax unit $u$ is the positive part of the gross assessed value minus the current assessed values of senior covered non-nominal claims attached to the same asset or registered collateral pool and visible in the same or linked register (Definition 1). Fixed nominal claims do not reduce the direct $\tau$-base.
 
@@ -420,48 +420,139 @@ The revenue curve is single-peaked, with the maximum near $\tau \approx 0.018$ (
 
 For listed-equity-like claims with full capitalization, Proposition S7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
 
-# S6. How Much of the Value of Private Firms a Register Would Carry
+# S6. Assessment under uncertainty
 
-The equity of every private firm is in the base. For a corporation the tax replaces the corporate income tax; a partnership or an S corporation keeps its income tax, which is credited, and owes the shortfall where the register carries a value for the firm (Sections 2 and 7.2 of the paper). This section asks how far the values that open-refusal assessment puts on the register could lie from the value of private corporations and partnerships taken together. The result is a band, and the section gives its width. It supports the choice to keep the income tax of pass-through firms and credit it, and it explains the range that Table 2 of the paper reports for unlisted corporations. It is an illustration. It combines the calibration of the companion papers with tax data on firm size, and each input is stated so that a reader can change it. The code is posted with this supplement (`code/private_business_band.py`).
+This section studies how an informed owner's decision to sell affects the incentive to bid, what a single bid puts on the register and how prior assessments affect receipts. Sections S6.1 and S6.2 derive the entry condition and distinguish it from the error after a bid. Sections S6.3 to S6.8 apply the calculation to private firms and examine the sensitivity of revenue to property assessments. Section S6.9 considers venture financing.
 
-## S6.1 What Is Measured
+## S6.1 How much understatement attracts a bid?
 
-The companion papers do not assume that a private firm has a true value. They work with the *clearing level*: the price per unit that continuous open testing would print. A value on the register can lie on either side of it.
+A prospective buyer who bids too high may end up owning the asset. A buyer who bids too low may earn too little for identifying an understatement. This trade-off separates the smallest discrepancy worth pursuing from the error that remains after a bid.
 
-*Below.* An understated value is corrected by an outsider who studies the firm and escrows a bid. If the owner refuses, the register value rises to the bid, and the owner pays the bidder a finder's charge at rate $\rho$ a year on the correction for as long as it lasts. An outsider bids only if the expected charge covers the cost of studying and bidding, $c + \ell$. A gap smaller than
+**A single opportunity to bid**
 
-$$\Delta^* = \frac{c + \ell}{\rho\,D_e}$$
+The mechanism follows Section 3.2 and the two open-refusal papers cited there. The calculations below are independent. Let $V$ be the bidder’s expected value of the entire asset, conditional on the information available when deciding whether to bid. The register shows $rV$. The informed owner observes the realization $XV$, where $X>0$ and $E[X]=1$. An outsider offers $abV$ for fraction $a$ at a whole-asset valuation $bV>rV$. Participation costs $K$ regardless of outcome.
 
-therefore survives, where $D_e$ is the number of years the bidder expects to collect the charge (Demyanov 2026a, Proposition 10). The gap is a dollar amount.
+Acceptance gives the bidder $a(X-b)V$. Refusal gives the bidder $h(b-r)V$, where $h$ is the present value of the finder’s charge per dollar of correction. Assume risk neutrality, a divisible common claim, no private benefits of control and a binding offer. Holding other costs of the two choices equal, the owner chooses the less costly transfer. Expected net profit per dollar of value is
 
-*Above.* An overstated value is corrected by the owner, who runs an open offer below the register value; if no one buys, the value falls to the offer price. If the offer costs $\kappa$ per dollar of value, the owner tolerates an excess of up to $\kappa r/\theta$ of value, where $\theta$ is the tax rate and $r$ the discount rate (Demyanov 2026b, Section 7.1, where the bound is stated in logs as $u^* = \ln(1 + \kappa r/\theta)$). An owner who will not offer a block for sale cannot use this remedy and carries the excess.
+$$
+\pi(b)=E\big[\min\{a(X-b),\ h(b-r)\}\big]-K/V.
+$$
 
-The band for a firm with clearing level $V$ is therefore $[\,V - \Delta^*,\; V(1 + \kappa r/\theta)\,]$.
+The owner accepts if $X\leq t=b+(h/a)(b-r)$. The bidder thus faces adverse selection even when the fee is certain conditional on refusal. For a continuous distribution $F$, the derivative is $h[1-F(t)]-aF(t)$. The objective is concave. Write $p=h/(a+h)$ and $x_p=F^{-1}(p)$. An interior optimum satisfies
 
-## S6.2 The Lower Gap by Firm Size
+$$
+b^*=(1-p)x_p+pr,\qquad
+\pi(b^*)=ap\big(E[X\mid X\leq x_p]-r\big)-K/V .
+$$
 
-The companion reports the gap at $\rho = 0.6$ percent a year and $c + \ell \approx \$0.3$ million: 12 to 21 percent of a \$100 million asset, 2 to 4 percent of \$1 billion, and 0.2 to 0.5 percent of \$10 billion. It also reports how long a bidder expects to collect: one to two years on a correction 1 percent of value thick, and three to six years on one 30 percent thick. We interpolate between the midpoints of these two ranges, $D_e(x) = 6.64\,x^{0.323}$ with $x = \Delta^*/V$, and solve for $\Delta^*$ at each firm value $V$. Table S4 gives the result. The interpolation reproduces the three reported ranges. Below about \$7.5 million the whole value is less than the gap. No bid pays, and the firm draws none. The companion says the same of de minimis assets, which sit below the charge's entry threshold (Demyanov 2026b).
+**An entry condition**
 
-Table: Table S4. Lower gap by firm value
+A profitable upward bid exists exactly when $1-r$ exceeds the following threshold. If the threshold reaches one, even an initial assessment of zero attracts no profitable bid.
 
-| Firm value (\$ million) | Gap (\$ million) | Gap (% of value) |
-|:------------|:------------|:------------|
-| Under 7.5 | whole value | 100 |
-| 10 | 8.1 | 81 |
-| 20 | 9.6 | 48 |
-| 50 | 12.0 | 24 |
-| 100 | 14.2 | 14 |
-| 1,000 | 24.8 | 2.5 |
-| 10,000 | 43.6 | 0.4 |
+$$
+g^*=\underbrace{1-E[X\mid X\leq x_p]}_{\text{selection risk}}
+     +\underbrace{\frac{K}{V}\left(\frac1a+\frac1h\right)}_{\text{cost of entry}}.
+$$
 
-*Note:* $c + \ell = \$0.3$ million and $\rho = 0.6$ percent a year, as in the companion's calibration.
+The condition implies $r<x_p$, so the interior solution is feasible whenever entry pays. For distributions with atoms, replace the conditional mean by the average of the lowest $p$ quantiles. At a fixed block size, fee and signal quality, only the second term vanishes as $V$ grows. With exact information, the first term is zero in the limit.
+
+For the reference company in Section S6.2, selection risk contributes 13.56 percentage points. A fixed cost of \$100,000 adds 10.33 points at \$100 million and 1.03 points at \$1 billion.
+
+The threshold compares the register with the bidder’s estimate. It gives neither a bound on the error relative to realized value nor a forecast of how much wealth the register records.
+
+## S6.2 Private firms and the age of information
+
+For illustration let $\log X\sim N(-s^2/2,s^2)$. If $z=\Phi^{-1}(p)$, the conditional mean in the entry condition is $\Phi(z-s)/p$. The reference experiment uses a 5 percent block, a fixed cost of \$100,000 and a finder’s charge of 0.6 percent a year paid for two discounted years in expectation, so $h=0.012$. These are scenario inputs. The experiment assumes a known cost and no additional signal between entry and bidding.
+
+We use $s=0.10$ as a scale for disagreement. In a 2010–16 sample, Agarwal et al. report a mean coefficient of variation of 10 percent across fund families valuing the same private security in the same quarter ([Agarwal et al., Table 1D](https://uncipc.org/wp-content/uploads/2019/10/Private-Company-Valuations-Agarwal-et-al.pdf), [published 2023](https://doi.org/10.1093/rof/rfac037)). The sample concerns venture investments. Disagreement can reflect stale marks, and investors may share errors. It does not identify a bidder’s conditional error.
+
+**Figure S1.** A fixed cost falls relative to value as the asset grows
+
+![](valuation/entry.png)
+
+**Table S4a.** Minimum shortfall for profitable entry, percent of estimated value
+
+| Equity value | $s=5\%$ | $s=10\%$ | $s=20\%$ | 30 days | 90 days |
+|:-------------|--------:|---------:|---------:|--------:|--------:|
+| \$10 million | — | — | — | — | — |
+| \$20 million | 58.6 | 65.2 | 77.5 | 77.0 | 89.4 |
+| \$50 million | 27.6 | 34.2 | 46.5 | 45.7 | 57.9 |
+| \$100 million | 17.3 | 23.9 | 36.2 | 34.2 | 45.5 |
+| \$1 billion | 8.0 | 14.6 | 26.9 | 21.5 | 30.1 |
+| \$10 billion | 7.0 | 13.7 | 26.0 | 17.2 | 22.5 |
+
+
+A dash denotes no profitable entry even at zero. The last two columns start at $s=0.10$ and add an independent innovation observed by the seller before acceptance. For $L$ days of delay, $s_L^2=0.10^2+\sigma(V)^2 L/365$. We treat the U.S. decile volatilities in [Damodaran (January 2026)](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/mktcaprisk.html) as annual scales, interpolate against log mean capitalization, and hold endpoints fixed. These public-market proxies stress the cost of stale information. A shock revealed only after acceptance does not affect selection under risk neutrality.
+
+**What reaches the register**
+
+When a bid is refused, the register rises to $b^*V$. On a sale of an existing block it rises only in proportion to the share sold, to $[r+a(b^*-r)]V$. A cash issuance is a different event. The expected assessment after one opportunity, relative to the initial estimate, is therefore
+
+$$
+E[R_1]/V=r+[1-p(1-a)](b^*-r)
+$$
+
+when entry pays. Otherwise the record remains at $rV$. A bidder observes the register before bidding. The owner observes $X$ before deciding. Repeated bidding would reveal information about $X$ and requires a separate model.
+
+**A worked example**
+
+Suppose the bidder values a company at \$1 billion and the register shows \$800 million. At the reference parameters the 20 percent shortfall exceeds the 14.6 percent entry threshold. The optimal offer is \$44.54 million for 5 percent, implying a valuation of \$890.78 million. The owner accepts with probability 19.35 percent. The register then shows \$804.54 million. Refusal raises it to \$890.78 million. The probability-weighted mean of those two records is \$874.09 million.
+
+**Table S4b.** How block size affects a \$1 billion firm
+
+| Block | Gap for entry | Sale given entry | Mean from zero |
+|:------------------|--------------:|---------------------------:|----------------------:|
+| 1% | 9.1% | 54.5% | 21.0% |
+| 5% | 14.6% | 19.4% | 60.1% |
+| 20% | 19.4% | 5.7% | 76.5% |
+
+Each row fixes the permitted block exogenously. A smaller block limits the bidder’s exposure, but the owner can avoid the charge by selling a smaller stake. A successful small purchase moves the record less. For a 5 percent block the expected record starts at 60.1 percent from zero but reaches 87.4 percent from an initial 80 percent. The probability of sale comes from the owner’s assumed decision, not from observed bids.
+
+**Which assumptions drive the result?**
+
+If the owner ignores the fee when deciding whether to sell, the threshold for the same billion-dollar company is 14.5 percent. If refusing also costs two years of additional tax at 2.5 percent on the part of the correction avoided by selling, it is 12.4 percent. Both alternatives are numerical optimizations with the original bidder payoffs. A seller who values control or continued occupancy may behave differently.
+
+At the reference cost and block size, a threshold as low as 2.5 percent for a \$1 billion firm requires $s$ of about 1.04 percent or less. At \$10 billion a threshold of 0.4 percent requires $s$ of about 0.21 percent or less. Evidence on that precision would have to come from bids, transactions and subsequent prices.
+
+**Homes and realized assessment errors**
+
+A bidder who must buy the entire home faces a different downside. We set $a=1$ and use the off-market Zestimate median absolute percentage error of 7.22 percent ([Zillow, nationwide data](https://www.zillow.com/zestimate/)) as a scale. For the lognormal experiment, solving $P(|1/X-1|\leq0.0722)=0.5$ gives $s=0.1069$. The denominator is the realized sale price. An algorithm’s error on homes that subsequently sold need not describe an informed buyer or a home that never sells. No separate volatility shock is added.
+
+**Table S4c.** Minimum shortfall for a whole-home bid, by participation cost
+
+| Estimated value | \$250 | \$1,000 | \$5,000 |
+|:----------------|------:|--------:|--------:|
+| \$250,000 | 33.1% | 58.4% | — |
+| \$500,000 | 28.9% | 41.6% | — |
+| \$1 million | 26.8% | 33.1% | 66.9% |
+| \$2 million | 25.8% | 28.9% | 45.8% |
+| \$5 million | 25.1% | 26.4% | 33.1% |
+
+The fee assumption is unchanged. A dash means no profitable bid from zero. The whole-home outcome depends on the lowest 1.19 percent of the bidder’s value distribution. The median error cannot establish that tail. For example, with a common coefficient of variation of 10 percent, the costless threshold is 23.2 percent under a lognormal distribution but 43.6 percent if 5 percent of outcomes are at $0.564$ and the remainder at $1.023$ times the estimate. These are sensitivity cases.
+
+**Table S4d.** Absolute error after one opportunity, percent of realized value
+
+| Asset | Initial record / estimate | Bid? | Median | 90th percentile |
+|:------|--------------------------:|:----:|-------:|----------------:|
+| \$1bn firm | 50% | Yes | 20.4 | 40.8 |
+| \$1bn firm | 80% | Yes | 11.0 | 21.2 |
+| \$1bn firm | 100% | No | 6.8 | 16.6 |
+| \$1m home | 50% | Yes | 21.8 | 31.8 |
+| \$1m home | 80% | No | 19.5 | 29.8 |
+| \$1m home | 100% | No | 7.2 | 17.8 |
+
+Errors are $|R_1/(VX)-1|$ under the stated distributions, with \$1,000 participation cost for homes. Sale and refusal use the same draw of $X$ as the error calculation. A pre-existing mark equal to the bidder’s estimate can still differ from the realized price.
+
+**Overassessment**
+
+An owner who can safely reduce an assessment by $uV$ saves $\tau uV$ a year if the tax binds. Ignoring sale risk, a binding offer costing 1 percent of value breaks even at a 9.8 percent excess for five years of savings discounted at 7 percent, or 2.8 percent for perpetual savings. Neither figure caps excess assessments for an owner unwilling to sell.
 
 ## S6.3 Firm Size and Value
 
 Firm size comes from the Integrated Business Data of the Internal Revenue Service, which report, for each legal form, the number of returns, business receipts, and net income by size of business receipts (Luttrell, Treubert, and Parisi 2006). The classification by size of receipts is published for tax years 1998 to 2003, and we use the last. Table S5 gives the rows for S corporations and partnerships.
 
 
-Table: Table S5. S corporations and partnerships by size of business receipts, tax year 2003
+**Table S5.** S corporations and partnerships by size of business receipts, tax year 2003
 
 | Business receipts | S corp.: returns | S corp.: receipts | S corp.: net income | Partn.: returns | Partn.: receipts | Partn.: net income |
 |:------------------|:----------|:----------|:----------|:----------|:----------|:----------|
@@ -485,128 +576,124 @@ Five steps turn the table into a distribution of firm values.
 2. Value is 8 times annual net income. Eight is the ratio of partnership value in Campbell and Robbins (2023), \$6.5 trillion in 2017, to partnership net income in tax data for the same year, \$810 billion (DeCarlo and Shumofsky 2019).
 3. Dollar amounts are scaled from 2003 to 2022 by the growth of nominal GDP, a factor of 2.25 (Bureau of Economic Analysis n.d.).
 4. Campbell and Robbins (2022) treat C corporations with sales above \$50 million as likely public. Private C corporations are therefore given the distribution of S corporations with sales under \$50 million in 2022 dollars.
-5. Legal forms are weighted by their shares of private business equity as the Survey of Consumer Finances measures it, because that is the measure in Appendix B of the paper. It includes the real estate and financial assets that a business holds. In the SCF, S corporations are worth \$5.3 trillion and private C corporations \$3.0 trillion in 2017, and noncorporate business \$20.2 trillion in 2018 (Campbell and Robbins 2022, Section 5). Noncorporate business includes sole proprietorships, whose SCF value is not reported separately there; we take 7 percent of the total and vary it between 5 and 10 percent in Table S7. The weights are then partnerships 63.9 percent, S corporations 18.6 percent, private C corporations 10.5 percent, and sole proprietorships 7.0 percent. A sole proprietorship is left out, because the rule puts no value on it. A business that an individual carries on without an entity is on no register, so there is no recorded interest that the owner could declare, sell in part, or refuse a bid for (Section 2 of the paper). The number of owners is not the reason: a corporation or a limited liability company with one owner is an entity with a recorded interest, and an outsider can bid for all of it or for a block, as for a parcel of real property (Demyanov 2026a). Shares below are of the value of the other three forms.
+5. Weight partnerships, S corporations and private C corporations by their shares of private business equity. Using Campbell and Robbins (2022, Section 5), the amounts for S and C corporations are \$5.3 and \$3.0 trillion in 2017. Noncorporate business is \$20.2 trillion in 2018. Subtract 7 percent of the total for sole proprietorships, then normalize the three remaining weights to sum to one.
 
-## S6.4 Results
+## S6.4 One bidder and a starting record
 
-Table S6 gives the lower gap by firm value in the worst case: no firm has a recorded sale, issuance, or pledge, and every owner keeps the register value at the bottom of the band.
+With an initial entry of zero, the model produces a profitable bid above \$11.95 million under the reference assumptions. This cutoff follows from $K/(apE[X\mid X\leq x_p])$. A recorded issuance, sale or higher owner declaration can give a smaller firm a positive assessment even without a bid.
 
-Table: Table S6. Lower gap in the worst case, by firm value
+**Table S6.** Share of estimated equity value recorded after one opportunity
 
-| Firm value | Share of value (%) | Gap within group (%) | Contribution to the aggregate gap (points) |
-|:------------------|:------------|:------------|:------------|
-| Under \$7.5 million | 32.9 | 100.0 | 32.9 |
-| \$7.5–\$20 million | 10.4 | 72.0 | 7.5 |
-| \$20–\$63 million | 12.9 | 32.0 | 4.1 |
-| \$63 million–\$1 billion | 21.7 | 9.6 | 2.1 |
-| Over \$1 billion | 22.1 | 0.7 | 0.2 |
-| All private corporations and partnerships | 100.0 | 46.8 | 46.8 |
+| Firm size | Weight | From zero | From 50% | From 80% |
+|:----------|-------:|----------:|---------:|---------:|
+| Under \$7.5m | 32.9% | 0.0% | 50.0% | 80.0% |
+| \$7.5m to \$20m | 10.4% | 27.4% | 50.0% | 80.0% |
+| \$20m to \$63m | 12.9% | 60.1% | 69.8% | 80.0% |
+| \$63m to \$1bn | 21.7% | 60.1% | 77.2% | 83.9% |
+| Above \$1bn | 22.1% | 60.1% | 77.2% | 87.4% |
+| **All firms** | **100%** | **36.9%** | **64.4%** | **82.5%** |
 
-The aggregate lower gap is 47 percent: in the worst case the register carries 53 percent of the value of these firms. About 70 percent of the gap comes from firms too small to draw a bid. Each of them is small, but together they hold 33 percent of the value. Among firms that draw a bid the register carries 79 percent of value, and among firms worth more than \$63 million, where the gap is at most 20 percent of value, 95 percent.
-
-The result differs by legal form, because the forms differ in size. In the worst case the register carries 68 percent of the value of partnerships, 30 percent of the value of S corporations, and 4 percent of the value of private C corporations as proxied here, or 21 percent for corporations together. Firms worth more than \$63 million are 0.45 percent of partnerships and 0.12 percent of S corporations, and they hold 59 percent and 17 percent of the value of their forms. Firms that draw a bid are 3.5 percent of partnerships and 1.9 percent of S corporations.
-
-The upper edge is narrow. With $\theta = 0.025$, $\kappa = 0.01$, and $r$ between 0.05 and 0.07, $\kappa r/\theta$ is between 2.0 and 2.8 percent.
-
-Register values of these firms would therefore sum to between about 53 and 103 percent of their value. Private business equity is \$30.77 trillion in Appendix B of the paper, and the three forms hold 93 percent of it. A tax of 2.5 percent added to the income tax with no credit, which collects 1.84 percent of pre-tax value (Section 7.1 of the paper), would then collect between \$0.28 trillion and \$0.54 trillion a year, with \$0.53 trillion at full value. With the credit the amount is much smaller (Section S6.8).
-
-Table 2 of the paper counts only the private firms that owe the tax in full. They are unlisted corporations that pay the corporate income tax, about 10.5 percent of private business equity. Partnerships and S corporations owe the shortfall after the credit, which Section S6.8 estimates. The proxy used here for them, the size distribution of S corporations with sales under \$50 million, puts 4 percent of their value on the register in the worst case. That proxy leaves out large unlisted corporations, which have recorded financing rounds and are large enough to draw bids. Table 2 of the paper therefore reports the collection from unlisted corporations as a range from zero to full value.
+The bins retain the earlier cutoffs for comparison. Starting ratios are imposed on every firm. A single profitable bid from zero has the same expected proportional effect for firms of different sizes when uncertainty, fees and the block size are fixed. Fixed cost determines whether a bid occurs.
 
 ## S6.5 Sensitivity
 
-Table: Table S7. Aggregate lower gap under other assumptions
+**Table S7.** Changes to one input at a time
 
-| Assumption changed | Aggregate lower gap (%) |
-|:------------------------------|:------------|
-| None (baseline) | 47 |
-| Value is 6 times net income | 50 |
-| Value is 14.3 times net income (a 7 percent return) | 41 |
-| Cost of a bid is \$0.1 million | 35 |
-| Finder's charge is 1.2 percent a year | 40 |
-| Sole proprietorships are 5 percent of the total | 46 |
-| Sole proprietorships are 10 percent of the total | 47 |
-| Legal-form weights for operating businesses only | 55 |
+| Input varied independently | Record from zero | Top-up (\$bn/year) |
+|---|---:|---:|
+| Reference | 36.9% | 60.0 |
+| Log SD 5% | 39.0% | 65.7 |
+| Log SD 20% | 32.7% | 48.8 |
+| Additional 30 days of seller information | 34.0% | 53.0 |
+| Cost \$25,000 | 46.6% | 68.0 |
+| Cost \$300,000 | 30.1% | 48.6 |
+| Block 1% | 12.0% | 15.7 |
+| Block 20% | 47.6% | 82.3 |
 
-The result moves most with the cost of a bid, because that cost decides how small a firm can be and still draw one. It also depends on the weights. The last row uses the shares of Campbell and Robbins (2023), which leave out the real estate and financial assets held by noncorporate businesses and so give partnerships a weight of 48 percent in place of 64.
+The two columns use the two different populations of Sections S6.3 and S6.8. The first reweights the 2003 private business distribution. The second uses 2022 S corporation and partnership cells. They cannot be multiplied together. A zero starting assessment is an extreme stress test, particularly for firms with recent financings.
 
-## S6.6 Checks Against Other Data
+## S6.6 What would identify the parameters?
 
-Three sources that play no part in the calculation give the same order of magnitude.
+Record the date and terms of the last transaction, the assessed value before each bid, the block offered for, the response, and the time for which the fee is paid. Subsequent independent sales of the same rights would allow a comparison with the historical assessment. A useful validation sample must include assets that attract no bids. Observing only completed sales selects on the owner’s acceptance decision.
 
-- In the Distributional Financial Accounts, the wealthiest 0.1 percent of households held 28 percent of equity in noncorporate business in 2024, and the wealthiest 1 percent held 53 percent (Board of Governors of the Federal Reserve System n.d.). In Table S6, firms worth more than \$63 million hold 44 percent of value and firms worth more than \$20 million hold 57 percent.
-- In tax data for 2017, 33,231 partnerships, 0.9 percent of all, had assets of \$100 million or more (DeCarlo and Shumofsky 2019). Here 0.45 percent of partnerships are worth more than \$63 million.
-- In Treasury data for 2010, businesses with more than \$10 million of total income earned 59 percent of the net income of S corporations and 90 percent of the net income of partnerships (Prisinzano et al. 2016, Table 2b). In the 2003 data used here, firms with receipts of \$10 million or more earned 45 percent and 77 percent. The later data are more concentrated in large firms, so Table S6 is likely to overstate the share of small firms and the gap.
+For public shares the exchange already supplies the tax price. A useful test would hide quotes as of a particular date, infer prices from lagged information, and compare with actual contemporaneous quotes by size and liquidity. That exercise would identify the cost of stale prices for traded firms. Extrapolation to private firms still requires assumptions about disclosure, control and liquidity.
 
 ## S6.7 Limits
 
-- The size data are for 2003.
-- The legal-form weights are SCF values for 2017 and 2018, and the share of sole proprietorships is assumed.
-- Firm size is measured by business receipts. A partnership that mainly holds real estate has few receipts and is counted as small, although its main asset has a register value of its own, which makes the firm cheap to value. The calculation does not use this, and on this count it overstates the gap.
-- One ratio of value to net income is applied to every firm, and net income in tax data depends on how owners pay themselves.
-- The worst case has no events. A sale, an issuance, or a pledge puts a value on the register for a firm of any size.
-- The cost of a bid is \$0.3 million for every firm. If it is lower for small firms, the gap is smaller (Table S7).
-- The upper edge assumes that a markdown costs 1 percent of value. For a small firm it costs more, and the edge is wider.
-- The lower gap here is the cost part only. The companion adds an information part, the distance between an outsider's best estimate and the level a test would print, and it is left out.
+The fee, block, bidder costs, owner information and number of opportunities are scenario choices. The estimated size distribution and the owner tax rates come from the tax paper. The two open-refusal manuscripts supply the institutional rules only. All bid and revenue calculations here are independent of their numerical results. They do not model a sequence of strategic bids, changing control, owner-initiated reductions, entry by several competing investors or endogenous duration of the fee.
 
-The band describes how wide the range of register values can be. It does not forecast where in that range values will fall.
+The older IRS distribution measures size by receipts. This can understate the value of firms holding real estate. Net income and business value need not be proportional within a cell. Legal-form weights and effective rates refer to different years. The scripts in `valuation/` reproduce the scenarios and check the thresholds by numerical integration.
 
-## S6.8 What Businesses Taxed Through Their Owners Would Owe After the Credit
+## S6.8 Payments after the credit and the property minimum
 
-Under Section 2 of the paper, a business taxed through its owners is in the base at $\tau$, with the income tax that its owners pay on its profit credited: it pays the difference when $\tau$ on the register value of its equity exceeds that income tax. This section estimates those payments for partnerships and S corporations from tax data for 2022. It is an illustration on the same footing as the rest of the section. The code is posted with this supplement (`code/passthrough_difference.py`).
+*Data.* The 2022 IRS tables cover S corporations by business receipts and partnerships by total assets (Internal Revenue Service n.d., Table 3.2, and 2024, Tables 15–17). We exclude finance and insurance partnerships, including funds that may elect conduit status. The remaining partnerships are split into real estate and rental and leasing, and all other operating partnerships.
 
-*Data.* The Internal Revenue Service reports partnerships by size of total assets, for all partnerships and separately for those in finance and insurance and in real estate and rental and leasing (Internal Revenue Service 2024, Tables 15 to 17), and S corporations by size of business receipts (Internal Revenue Service n.d., Table 3.2). The figures cover all owners, not households alone. Three groups are formed. S corporations filed 5.3 million returns with total net income of \$0.92 trillion. Operating partnerships, those in all sectors other than the two named, filed 1.8 million returns with net income of \$0.73 trillion. Real estate partnerships filed 2.3 million returns and held \$11.3 trillion of assets; their net income was \$0.04 trillion before gains on property sold and \$0.41 trillion after them. Partnerships in finance and insurance held \$30.9 trillion of assets and are left out. That sector contains the investment funds, and a fund that holds only registered claims can elect conduit status, which disregards its equity (Definition S11).
+*Valuation and credit.* S corporations and operating partnerships are valued at eight times net income. Real estate partnerships are valued at book assets times the equity share of nonfinancial noncorporate real estate, $1-5234/17293.6$ (Financial Accounts, B.104). Within each class we distribute value and taxable income in proportion to size using Section S6.3. Partnerships with nonpositive assets retain their starting ratio. All owners count. The assumed credits are 15.9 percent of partnership income less deductions (Cooper et al. 2016) and 23.1 percent of S corporation net income (Goodman, White and Whitten 2024), with negative cell income set to zero.
 
-*Value.* For S corporations and operating partnerships, value is 8 times net income, as in Section S6.3. For real estate partnerships net income is no guide to value, because depreciation absorbs most of it. Their equity is taken as 70 percent of total assets, the share of their real estate that nonfinancial noncorporate businesses own net of mortgages in the Financial Accounts: \$17.3 trillion of real estate against \$5.2 trillion of mortgages at the end of 2022 (table B.104, the table behind Appendix B.6 of the paper). Assets in tax data are at book value, so this is likely to understate equity where property has appreciated. Within a size class firms follow the power law of Section S6.3, and value and income are spread in proportion to size.
+**Table S9.** Annual top-ups after the credit, billions of dollars
 
-*Register value.* In the worst case a firm's register value is its value less the lower gap of Table S4. The other case puts every firm on the register at full value.
+| Business form | From zero | From 50% | From 80% | Full value |
+|:--------------|----------:|---------:|---------:|-----------:|
+| S corporations | 0.0 | 0.0 | 0.0 | 0.0 |
+| Operating partnerships | 5.3 | 10.8 | 15.1 | 26.7 |
+| Real estate partnerships | 54.7 | 72.1 | 94.1 | 118.0 |
+| **Total** | **60.0** | **83.0** | **109.2** | **144.7** |
 
-*Owners' tax.* Owners of partnerships paid 15.9 percent of partnership income in federal income tax in 2011 (Cooper et al. 2016), and that rate is applied to total income minus total deductions. Owners of S corporations paid 23.1 percent of S corporation income in 2018 to 2021, weighted by dollars (Goodman, White, and Whitten 2024).
+For each possible recorded ratio $q$ after the bid, apply $y[\tau qV-T]_+/(y+\tau)$ before averaging, as in Section 7.1 of the paper. Here $T$ is the owners’ income tax on the business, $y=7\%$ and $\tau=2.5\%$. This convention capitalizes the shortfall holding the dollar assessment gap fixed. Keeping $q$ fixed instead replaces the denominator by $y+\tau q$ and gives totals of \$64.6, \$88.8, \$114.0 and \$144.7 billion.
 
-*Payment.* A firm with register value $R$ whose owners pay $T$ owes $\tau R - T$ if that is positive. The payment lowers the value of the firm, so it collects the share $y/(y+\tau)$ of that amount, 74 percent at $y = 0.07$, as in Section 7.1 of the paper.
+The first column is an experiment with no prior records and one opportunity per firm. It is not a revenue floor. With fresh, exact valuations for a randomly chosen half of each group and the rest starting from zero, the first convention gives \$102.4 billion. Actual frequencies and selection into financing are unknown. The property partnership charge is sensitive to ownership structure.
 
-Table: Table S9. Payments after the credit for the owners' income tax, tax year 2022
+**Table S10a.** Annual top-ups under other assumptions (\$ billion)
 
-| Group | Value (\$ trillion) | Register carries, worst case (%) | Owners' income tax (\$ billion) | Payment, worst case (\$ billion) | Payment, full value (\$ billion) |
-|:-------------------------|:---------|:-----------|:-----------|:-----------|:-----------|
-| S corporations | 7.3 | 35 | 211 | 0 | 0 |
-| Operating partnerships | 5.9 | 67 | 121 | 21 | 27 |
-| Real estate partnerships | 7.9 | 63 | 66 | 80 | 118 |
-| Total |  |  |  | 101 | 145 |
+| Assumption | From zero | Full value |
+|:------------------------------|---------:|---------:|
+| Reference | 60.0 | 144.7 |
+| Value at 6 times net income | 54.7 | 125.6 |
+| Value at 10 times net income | 71.1 | 178.4 |
+| Value at 14.3 times net income | 106.4 | 307.1 |
+| Real estate equity at 50 percent of assets | 40.0 | 104.6 |
+| Real estate equity at 90 percent of assets | 81.5 | 185.9 |
+| Partnership owner rate of 12 percent | 71.9 | 165.5 |
+| Partnership owner rate of 20 percent | 52.4 | 125.3 |
+| S corporation owner rate of 15.2 percent | 60.0 | 177.1 |
+| Operating partnerships taxed on historical net income | 54.7 | 140.2 |
 
-After the credit these firms owe \$0.10 to \$0.15 trillion a year. S corporations pay nothing: at 8 times net income, $\tau$ on value is 20 percent of income, and their owners pay 23.1 percent. Operating partnerships pay little, because 20 percent stands against 15.9, and only firms whose register value is close to full value pay; in the worst case about 11,000 do. Four-fifths of the total comes from real estate partnerships, whose taxable income is small beside their equity: $\tau$ on that equity is \$0.20 trillion, and their owners pay \$0.07 trillion.
+The partnership rate predates the deduction for qualified business income. Lower owner tax rates reduce the credit and can raise payments. S corporations owe no top-up at the reference multiple because 2.5 percent of eight times income is below the 23.1 percent owner rate. Individual firms can differ from their cell averages.
 
-The part from real estate partnerships is an upper bound. The property already bears $\tau$ as real property, so the payment is a second layer, and owners who do not need the partnership can hold the property directly (Section S1.5). A partnership that collects rent cannot become a holding conduit instead, because rent is outside the safe harbor (remark on the conduit boundary in Section S1.1). If every such partnership were dissolved, the total would be \$0.02 to \$0.03 trillion.
+Owners who hold property directly can avoid a separate charge on partnership equity. Without real estate partnerships, the top-ups in Table S9 are \$5.3, \$10.8, \$15.1 and \$26.7 billion respectively. Listed trusts and partnerships are outside the calculation (Section S1.5).
 
-Two groups are not in the table. Listed trusts and partnerships would pay at most about \$0.03 trillion a year (Section S1.5). Finance and insurance partnerships, valued at total assets, would pay about \$0.4 trillion if none elected conduit status.
+**Revenue under incomplete assessment**
 
-The 2022 data also give a check on Section S6.4, which rests on data for 2003. In the worst case the register carries 35 percent of the value of S corporations, against 30 percent there, and 67 percent of the value of operating partnerships, against 68 percent for all partnerships.
+The distinction that matters for revenue is between dispersion across individual properties and a shortfall in the value of the base as a whole. Neither the home error statistic nor the threshold for a bid determines that shortfall.
 
+**Direct property tax**
 
-Table: Table S10. Payments after the credit under other assumptions
+Let $q$ be assessed value relative to the post-reform market price. For a property initially worth $P_0$, hold the existing effective tax rate $t_0$ fixed on market value. With fixed rents and required yield $y$, price adjusts to $P_0(y+t_0)/(y+\max(t_0,\tau q))$. Additional annual collections are
 
-| Assumption changed | Worst case (\$ billion) | Full value (\$ billion) |
-|:--------------------------------------------|:-----------|:-----------|
-| None (baseline) | 101 | 145 |
-| Value is 6 times net income | 85 | 126 |
-| Value is 10 times net income | 120 | 178 |
-| Value is 14.3 times net income (a 7 percent return) | 183 | 307 |
-| Real estate equity is 50 percent of assets | 72 | 105 |
-| Real estate equity is 90 percent of assets | 133 | 186 |
-| Owners of partnerships pay 12 percent | 116 | 165 |
-| Owners of partnerships pay 20 percent | 88 | 125 |
-| Owners of S corporations pay 15.2 percent | 106 | 177 |
-| Cost of a bid is \$0.1 million | 118 | 145 |
+$$
+\Delta G(q)=P_0\,y\frac{[\tau q-t_0]_+}{y+\max(t_0,\tau q)}.
+$$
 
-*Note:* 15.2 percent is the average over S corporations with each firm weighted equally (Goodman, White, and Whitten 2024).
+Apply the same ratio to every property in the wider count of the paper’s Table 2, using \$53.32 trillion, $t_0=352.3/38{,}800$, $y=7\%$ and $\tau=2.5\%$ (Section 7.1 of the paper). The last column adds the net corporate replacement and excludes the separate business top-ups in Table S9.
 
-The estimate has limits of its own.
+**Table S10b.** Net additional annual receipts, billions of dollars
 
-- The rate for partnerships is for 2011, before the deduction for qualified business income lowered what owners pay (26 U.S.C. §199A). A lower rate raises the payments (Table S10).
-- To the extent that the rate reflects corporate income tax paid by partners that are corporations, repeal of that tax lowers what counts toward the charge and raises the payments.
-- One ratio of value to income is applied within a group. A firm with little profit and a high value, the case in which the shortfall is largest (Section 7.2 of the paper), is not captured, and on this count the estimate is too low.
-- The equity of real estate partnerships rests on book assets and one equity share (Table S10).
-- The count holds the form of every firm fixed.
-- A reduction in individual income tax rates would also reduce the credit available to businesses taxed through their owners, increasing their payments under the minimum. The calculations hold individual income tax rates fixed and omit this feedback.
+| Assessment ratio | Property | Corporate, net | Combined, net |
+|:-----------------|---------:|---------------:|--------------:|
+| 70% | 359 | 402–556 | 761–915 |
+| 80% | 453 | 402–556 | 855–1,009 |
+| 90% | 542 | 402–556 | 944–1,098 |
+| 95% | 584 | 402–556 | 986–1,140 |
+| 100% | 625 | 402–556 | 1,028–1,182 |
+| 110% | 705 | 402–556 | 1,107–1,261 |
+
+If half the initial property value is assessed at 90 percent and half at 110 percent, the same formula gives \$623 billion. With a common 90 percent ratio it gives \$542 billion. A large error on a given parcel may therefore matter much more for fairness than for aggregate revenue.
+
+**Corporate replacement**
+
+With level profits, listed corporate equity of \$38.833 trillion and profit-tax rates of 13.52 percent (approximately) and 21 percent, the new tax on listed companies alone adds \$402–480 billion net of \$425 billion replaced. The upper case adds \$75.5 billion from full assessment of an illustrative \$3.24 trillion in private C corporations. The lower case allows zero. This range preserves the two scenarios of the paper’s Table 2.
+
+The small-firm proxy for private C corporations omits large private issuers. It cannot identify an interior estimate. The calculation holds registration, investment and legal form fixed, excludes valuation costs from government receipts, and omits cross-claim price feedback. The finder’s charge goes to the bidder.
 
 ## S6.9 Venture Capital Financing
 

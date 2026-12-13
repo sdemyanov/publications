@@ -1,6 +1,7 @@
+# Historical calculation through v67. The current Section S6 uses valuation/recalculate.py.
 """How much of the value of private firms a register would carry: the aggregate band.
 
-Reproduces Tables S4, S6 and S7 of the Supplementary Appendix to
+Reproduces the former Tables S4, S6 and S7 of the Supplementary Appendix to
 "Taxing Wealth Without Filing" (Section S6). Requires numpy.
 
 Inputs

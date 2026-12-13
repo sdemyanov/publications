@@ -1,6 +1,7 @@
+# Historical calculation through v67. The current Section S6 uses valuation/recalculate.py.
 """What partnerships and S corporations would owe after the credit for their owners' income tax.
 
-Reproduces Section S6.8 and Tables S9 and S10 of the Supplementary Appendix to
+Reproduces the former Section S6.8 and Tables S9 and S10 of the Supplementary Appendix to
 "Taxing Wealth Without Filing". Requires numpy and private_business_band.py (same folder).
 
 The credit (paper, Section 2): a business taxed through its owners is in the base at 2.5 percent,

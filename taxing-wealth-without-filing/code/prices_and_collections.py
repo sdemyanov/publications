@@ -2,7 +2,7 @@
 # tax is credited, and the equity of corporations that pay the corporate income tax, listed or
 # unlisted, for which the value tax replaces that tax.
 # Businesses taxed through their owners are in the base as well, with their owners' income tax
-# credited; what they owe after the credit is computed in passthrough_difference.py. Listed real
+# credited; what they owe after the credit is computed in valuation/recalculate.py. Listed real
 # estate investment trusts and publicly traded partnerships are among them and are left out here.
 y, t = 0.07, 0.025
 c = t * y / (y + t)                      # collection per dollar of pre-tax value when the tax is added
@@ -130,15 +130,13 @@ returns_m, hours, cost, burden = 2.3, 90, 8600, 15700
 print(f"\ncorporate income tax compliance burden: {returns_m * hours:.0f} million hours, "
       f"${returns_m * cost / 1000:.1f}B out of pocket, ${returns_m * burden / 1000:.1f}B monetized burden a year")
 
-# Section 7.2, "How much could individual income taxes fall?": the additions as shares of federal individual
-# income tax receipts, $2.632 trillion in fiscal year 2022 (CBO 2023). Corporate rows less the corporate tax
-# replaced are from Table 2 above; payments after the credit are from passthrough_difference.py (Table S9);
-# the minimum on real property is the all-holders figure above.
+# Supplement S1.5, scale relative to personal income tax. Table S9 uses the 80% start.
+from pathlib import Path
+import csv
+with (Path(__file__).resolve().parents[1] / "valuation" / "results" / "scenarios.csv").open() as source:
+    topup = next(float(row["v66_bn"]) / 1000 for row in csv.DictReader(source) if row["case"] == "start80")
 IIT = 2.632
-corp_lo, corp_hi = 0.402, 0.556
-pt_lo, pt_hi = 0.101, 0.145
-prop = 0.625
-print("\nshares of federal individual income tax receipts ($2.632T, fiscal year 2022):")
-print(f"  corporations: ${corp_lo:.2f}-{corp_hi:.2f}T = {100 * corp_lo / IIT:.1f}-{100 * corp_hi / IIT:.1f}%")
-print(f"  with payments after the credit: ${corp_lo + pt_lo:.2f}-{corp_hi + pt_hi:.2f}T = {100 * (corp_lo + pt_lo) / IIT:.1f}-{100 * (corp_hi + pt_hi) / IIT:.1f}%")
-print(f"  with the minimum on real property: ${corp_lo + pt_lo + prop:.2f}-{corp_hi + pt_hi + prop:.2f}T = {100 * (corp_lo + pt_lo + prop) / IIT:.1f}-{100 * (corp_hi + pt_hi + prop) / IIT:.1f}%")
+for label, other in [("Corporate replacement", 0), ("With business top-ups", topup),
+                     ("Including property minimum", topup + (RE + MORT)*cf)]:
+    lo, hi = [x-T+other for x in corp]
+    print(f"{label}: ${lo:.3f}-${hi:.3f}T = {100*lo/IIT:.1f}-{100*hi/IIT:.1f}% of individual income tax receipts")

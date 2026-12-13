@@ -1,0 +1,31 @@
+# Assessment under uncertainty
+
+Companion calculation for the draft of *Taxing Wealth Without Filing*. Baseline manuscript [3ec6aed](https://github.com/sdemyanov/publications/tree/3ec6aede8b74e3e648dd0d3557f816a10cc987f9/taxing-wealth-without-filing). The main paper and Section S6 now incorporate this calculation. [Assessment.pdf](Assessment.pdf) and [Assessment.md](Assessment.md) are a standalone research note with their own table numbers. The reference to version 66 identifies the underlying tax data. The later version 67 changed only the abstract.
+
+## Reproduce
+
+Run from this directory. Use Python 3.11+ with NumPy 2.0+ and SciPy. No network or access to separate papers is needed for calculation.
+
+```sh
+python recalculate.py
+python diagnostics.py
+```
+
+For the chart use python chart.py with Matplotlib. For a PDF use python typeset.py with ReportLab and the Liberation Serif and Sans TTF fonts in /usr/share/fonts/truetype/liberation. The PDF is provided. Its script is a layout helper for the supplied manuscript only and has fixed display equation strings. Results in the prose and tables are rounded static figures. If changing assumptions, read the CSVs or update the text as well.
+
+## Conventions
+
+Money in the bidding model is in millions of dollars, except fields labeled USD. Receipt fields ending in bn are billions. Ratios in CSVs are fractions. A bid requires positive net expected profit. The risk-neutral buyer knows a conditional distribution for value and must post a binding bid. The owner has the informational advantage. The fee is paid on the whole upward correction when the owner refuses. h = 0.012 is the assumed present value per dollar of correction. It can represent 0.6% per year for two discounted years. This policy parameter is retained as a scenario. No duration curve, error band or cost estimate from another open-refusal paper is used. $100,000 and $1,000 are chosen sensitivity points, not survey estimates. A bidder that learns more before committing, earns control rents, or faces another bidder has a different problem.
+
+The first case uses a nowcast with log SD 10%. The 30- and 90-day stress tests add private information on the seller side. They would double count time risk if the base scale already included the same shock. Conditional on the reference distribution, an informed owner's rejection is endogenous. For alternate owner rules the seller compares a(X-b) with d(b-r), where d is zero, h, or h + (1-a)×2×0.025. The buyer always earns h on refusal. Holding cutoff t fixed gives b=(at+dr)/(a+d) and expected return linear in r. altcrit maximizes the resulting break-even register ratio over t. Those checks change only the owner choice specification.
+
+The bid model conditions on an estimate V and a record rV. It does not generate the distribution of r. The error experiments fix r and compute quantiles of |R1/(VX)-1| using truncated intervals of the same X for sale and refusal. Simulations verify the calculations, not the empirical fit. For revenue the firm-size proxy is treated as V. The face value of the owner's existing credit is fixed by cell. The mapping from relative assessments to revenue is a separate partial-equilibrium exercise. It does not integrate realized sale gains, compliance costs or entry feedback.
+
+## Inputs and replication map
+
+- inputs.py contains the receipt and asset cells and the size functions adapted from the tax paper's private_business_band.py and passthrough_difference.py. No prior gap function is imported. Trapezoid endpoint weights have been corrected and class counts normalized. The old S6.3 size exercise is retained strictly for comparison. It fits a truncated power law to each 2003 receipt cell, imputes values at eight times positive cell net income scaled by 25.74/11.46, and uses the original legal-form weights. The private C proxy uses S issuers below $50m in scaled receipts. It should not be extrapolated to large private issuers.
+- S6.8 uses 2022 tax data on assets or receipts, no old population weights. Operating partnerships and S companies use eight times historical net income. For real estate partnerships use assets times 1−5234/17293.6. Owner credits use 15.9% for partnerships and 23.1% for S corporations on nonnegative imputed taxable income. In the zero/negative asset cell, assign the initial ratio and no bid. The finance group is for reference only. The script reproduces the original full assessment control to rounding. The owner tax on sale, changes in ownership and transfers of control are outside this exercise.
+- entry.csv reproduces Tables 1 and 3, and separates information and fixed entry costs. critical is the maximum starting ratio at which entry breaks even, clipped to zero. entry_gap is one minus critical, so 1 indicates no profitable bid even from zero. bid stores the old ratio if no bid occurs. marginal_bid uses the break-even ratio, and is undefined when entry is impossible. post is the mean record starting at zero.
+- grid.csv runs 648 cases including the block choices of Table 2. errors.csv covers Table 4. owner_choice.csv and inverse.csv cover the alternative decision rules and implied signal precision. markets.csv records inputs for volatility interpolation. tail_shape.csv and markdown.csv cover downside shape and the duration of savings on overassessment.
+- weighted_detail.csv contains contributions to the composite weighted mean. size_groups.csv is Table 5. passthrough.csv is Table 6. scenarios.csv covers the one-at-a-time sensitivities of S6 and S6.8. Blank cells indicate an assumption not applicable to a population. Columns with threshold in the name mechanically put every firm at its entry boundary and are diagnostic only. These should never be presented as predicted tax receipts.
+- anchors.csv mixes fresh full records with one opportunity from zero. revenue.csv is Table 7 with the paper's alternative growth assumptions. Table 7 already subtracts the old corporate tax and excludes pass-through top-ups. The 10% symmetric error check averages the 90% and 110% rows by initial property value. A common current local rate is held fixed against market value. A system in which local assessment errors follow the new register would require a different credit calculation.
