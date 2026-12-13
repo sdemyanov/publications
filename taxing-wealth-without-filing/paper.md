@@ -376,7 +376,7 @@ Theorem 3 needs a base that is exhausted at a high enough rate (Assumption G3). 
 
 *Note:* Parameters of Figure 1 apart from the premium; positions are Pareto with tail parameter 1.5 and minimum 1 (Section S5). Panel A: $\tau B(\tau)$ as a percentage of total wealth; dots mark the revenue-maximizing rates. Panel B: $\tau y/(y+\tau)$ with $y = 0.07$, as a percentage of value before tax, for a claim whose price fully reflects the tax. The dotted line marks the rate of 2.5 percent used in Section 7.
 
-The revenue-maximizing rate depends on the participation premium. Existing evidence provides indirect benchmarks for its magnitude (Section 7.3), but its distribution across U.S. assets and issuers remains unknown. The 2.5 percent rate used in Section 7 is chosen for its proximity to inflation. Whether it maximizes aggregate revenue remains an empirical question.
+In Panel A, the revenue-maximizing rate rises from 1.8 to 3.8 percent as the participation premium rises from 3 to 6 percent. Section 7 uses 2.5 percent for its proximity to inflation. The revenue-maximizing rate for the United States remains an open empirical question (Section 8.2).
 
 ## 6.3 Efficiency Implications on the Covered Margin
 

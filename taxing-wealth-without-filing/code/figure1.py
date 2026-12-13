@@ -87,10 +87,10 @@ fig.savefig(out / "figure1.png")
 # (3 percent, the baseline of Section S5, and 4.2 and 6 percent as sensitivity scenarios), in percent of
 # total wealth. Panel B: a claim that remains covered and whose price fully reflects the tax, in percent of
 # its value before tax. The dotted line marks the rate of 2.5 percent used in Section 7.
-W2, H2 = 2 * W, 2.55                              # Figure 2: two panels, shorter than Figures 1 and 3
+W2, H2 = 2 * W, 2.9                               # Figure 2: two panels, each the size of Figure 1
 fig = plt.figure(figsize=(W2, H2))
-axA = fig.add_axes([LEFT / W2, 0.19, (W - LEFT - RIGHT) / W2, 0.775 - 0.19])
-axB = fig.add_axes([(W + LEFT) / W2, 0.19, (W - LEFT - RIGHT) / W2, 0.775 - 0.19])
+axA = fig.add_axes([LEFT / W2, 0.165, (W - LEFT - RIGHT) / W2, 0.80 - 0.165])
+axB = fig.add_axes([(W + LEFT) / W2, 0.165, (W - LEFT - RIGHT) / W2, 0.80 - 0.165])
 TAU_US = 2.5
 for ax in (axA, axB):
     ax.axvline(TAU_US, color=GREY, lw=0.8, ls=(0, (1, 2)), zorder=1)
