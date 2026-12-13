@@ -4,9 +4,9 @@
 
 Sergey Demyanov · December 2026
 
-This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for the model, the collection rules, the evidence section, and Appendix B of the paper, including text moved out of the paper when it was shortened. Section S4 lists the six properties around which earlier versions organized the results and compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin. Section S6 computes how much of the value of private firms a register would carry under open-refusal assessment, which bears on the choice to keep the income tax of partnerships and S corporations and credit it, and estimates what they would owe after the credit of Section 2 of the paper.
+This supplement accompanies the paper *Taxing Wealth Without Filing: From Self-Reporting to Participation*. It is posted at <https://github.com/sdemyanov/publications/tree/main/taxing-wealth-without-filing>. Section S1 records implementation conventions for the registered tax base. Section S2 analyzes the claim-by-claim (non-consolidated) design across legal layers and establishes the restricted neutrality property P6. Section S3 collects remarks and implementation detail for the model, the collection rules, the evidence section, and Appendix B of the paper, including text moved out of the paper when it was shortened. Section S4 lists the six properties around which earlier versions organized the results and compares the design with existing approaches. Section S5 gives a stylized simulation of the participation margin. Section S6 computes how much of the value of private firms a register would carry under open-refusal assessment, which bears on the choice to keep the income tax of partnerships and S corporations and credit it, estimates what they would owe after the credit of Section 2 of the paper, and works out what the tax takes from the proceeds of a venture financing round.
 
-Labels that begin with S (Definitions S0–S16, Propositions S1–S6, Corollaries S1–S2, Tables S1–S8) are defined here. All other section, definition, proposition, theorem, and corollary numbers refer to the paper.
+Labels that begin with S (Definitions S0–S16, Propositions S1–S8, Corollaries S1–S3, Tables S1–S11) are defined here. All other section, definition, proposition, theorem, and corollary numbers refer to the paper.
 
 Two terms are longer here than in the paper. The paper's *direct base* (Definition 1) appears here as the "benchmark direct base" or "direct $\tau$-base," and the paper's *attached senior claim* as an "attached senior covered non-nominal claim" (Definition S2). "The benchmark" and "the architecture" both refer to the paper's design.
 
@@ -597,6 +597,33 @@ The estimate has limits of its own.
 - The equity of real estate partnerships rests on book assets and one equity share (Table S10).
 - The count holds the form of every firm fixed.
 
+## S6.9 Venture Capital Financing
+
+An equity financing round provides both a valuation and the cash from which an unlisted corporation can pay the tax. The two need not be proportional. Let a firm raise an amount $I$ by selling a fraction $d$ of its equity at a post-money valuation $V$, so that $I = dV$. If the assessed value equals $V$ and remains unchanged for $T$ years, the tax due over that period as a fraction of the amount raised is
+
+$$\frac{\tau V T}{I} = \frac{\tau T}{d}.$$
+
+The smaller the fraction sold, the larger the share of the proceeds required to pay the tax. At a rate of 2.5 percent over two years, a firm selling 5 percent of its equity raises exactly enough to pay the tax.
+
+
+Table: Table S11. Venture financing and the cash required to pay the tax
+
+| Financing stage | Median equity sold (%) | Two-year tax as a share of proceeds (%) |
+|:---------------------|:--------------------------|:------------------------------------------|
+| Seed | 18 | 28 |
+| Series A | 18 | 28 |
+| Series B | 12 | 42 |
+| Series C | <10 | >50 |
+| Series D | 8 | 63 |
+
+*Note:* Median dilution from more than 1,000 software-company financing rounds recorded by Carta in the six months preceding July 2026 (Walker 2026). The calculation assumes a constant assessed value and a two-year interval between rounds. It holds financing terms fixed.
+
+Firms could respond by raising more capital, accepting greater dilution, reducing expenditure, or reaching profitability earlier. Investors who anticipate these adjustments may offer lower valuations even before the first tax payment falls due. The calculation holds these responses fixed.
+
+Financing rounds also present a valuation problem. Preferred shares often carry rights that common shares lack. Gornall and Strebulaev (2020) find that the reported valuations of 135 U.S. unicorns exceeded their estimated fair values by 48 percent on average. The conversion of several share classes into a common benchmark (Section S3.2) is therefore quantitatively important.
+
+For scale, PitchBook (2026) values the U.S. venture market at \$9.4 trillion in the first quarter of 2026, of which \$5.8 trillion is attributable to unicorns. At unchanged valuations and full assessment, a 2.5 percent tax would yield \$235 billion a year. This figure illustrates the scale of the potential base. It is excluded from the revenue calculation because the underlying valuations require adjustment for share-class rights, the tax itself would affect prices and financing decisions, and some holdings are already counted in Table 2 of the paper. The figure is also for a later date than that table, which uses values for 2022.
+
 # References
 
 Allingham, M.G. and Sandmo, A., 1972. Income tax evasion: A theoretical analysis. *Journal of Public Economics*, 1(3–4), pp. 323–338.
@@ -623,6 +650,8 @@ George, H., 1879. *Progress and Poverty*. New York: D. Appleton and Company.
 
 Goodman, L., White, Q. and Whitten, A., 2024. Taxing S corporations as C corporations. Working Paper 126, Office of Tax Analysis, U.S. Department of the Treasury, November 2024.
 
+Gornall, W. and Strebulaev, I.A., 2020. Squaring venture capital valuations with reality. *Journal of Financial Economics*, 135(1), pp. 120–143.
+
 Harberger, A.C., 1965. Issues of tax reform for Latin America. In *Fiscal Policy for Economic Growth in Latin America*, pp. 110–121.
 
 Internal Revenue Service, 2024. Partnership returns, tax year 2022: Tables 15, 16, and 17, by size of total assets. Statistics of Income Division, April 2024. <https://www.irs.gov/statistics/soi-tax-stats-partnership-data-by-size-of-total-assets>.
@@ -637,6 +666,8 @@ Michael, J., 2009. *State Estate and Inheritance Taxes After the 2001 Federal Es
 
 Parisi, M., 2024. Individual income tax returns, preliminary data, tax year 2022. *Statistics of Income Bulletin*, Spring 2024. Internal Revenue Service.
 
+PitchBook, 2026. *Q1 2026 US VC Valuations and Returns Report*. May 11, 2026. https://pitchbook.com/news/reports/q1-2026-us-vc-valuations-and-returns-report.
+
 Posner, E.A. and Weyl, E.G., 2018. *Radical Markets*. Princeton University Press.
 
 Prisinzano, R., DeBacker, J., Kitchen, J., Knittel, M., Nelson, S. and Pearce, J., 2016. Methodology to identify small businesses. Office of Tax Analysis Technical Paper 4 (Update), U.S. Department of the Treasury, November 2016.
@@ -646,5 +677,7 @@ Saez, E. and Zucman, G., 2019. Progressive wealth taxation. *Brookings Papers on
 Saez, E. and Zucman, G., 2022. A wealth tax on corporations' stock. *Economic Policy*, 37(110), pp. 213–227.
 
 U.S. Department of the Treasury, 2026. *Financial Report of the United States Government, Fiscal Year 2025*. Notes to the financial statements, Note 12, Federal debt and interest payable. Washington, DC: Bureau of the Fiscal Service.
+
+Walker, P., 2026. VC startup fundraising benchmarks from 1000 rounds. Carta Data, July 10, 2026. https://carta.com/data/linkedin-vc-fundraising-benchmarks-2026/.
 
 **Legal authorities.** U.S. Const. art. I, §2, cl. 3, and §9, cl. 4, on direct taxes; *South Dakota v. Dole*, 483 U.S. 203 (1987), and *National Federation of Independent Business v. Sebelius*, 567 U.S. 519 (2012), on conditions attached to federal funds; *New York v. United States*, 505 U.S. 144 (1992), and *Printz v. United States*, 521 U.S. 898 (1997), on federal commands to states; Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting; Internal Revenue Code, 26 U.S.C. §11(b), on the corporate income tax rate, §§243 and 1504, on dividends received and affiliated groups, §1, on individual income tax rates, §199A, on the deduction for qualified business income, §§856 and 857, on real estate investment trusts, §§985 and 988, on the functional currency and transactions in other currencies, §882, on the tax on income of foreign corporations connected with a United States business, §1361, on eligibility to be an S corporation, §7701(a)(4), on domestic corporations, §7704, on publicly traded partnerships, and §7874, on expatriated entities and their foreign parents.

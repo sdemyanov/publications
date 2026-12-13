@@ -105,3 +105,13 @@ print(f"  break-even base at a rate of {100*t:.1f}%: ${T/t:.1f}T;"
 # Appendix B, Table B1: the scenario that adds businesses taxed through their owners (all of BUS).
 all_business = RE + EQ + BUS
 print(f"\nall private business: ${all_business:.2f}T, {100*all_business/NW:.1f}% of net worth, {100*all_business/ASSETS:.1f}% of assets")
+
+# Supplementary Appendix S6.9, Table S11: the tax due over T years as a share of the proceeds of a financing
+# round in which a fraction d of the equity is sold, tau * T / d. Median fractions sold are from Carta
+# (Walker 2026): software companies, more than 1,000 rounds in the six months before July 2026.
+T_YEARS = 2
+print(f"\nventure financing: the tax over {T_YEARS} years equals the proceeds when d = {100 * t * T_YEARS:.0f}% of the equity is sold")
+for stage, d in (("Seed", 0.18), ("Series A", 0.18), ("Series B", 0.12), ("Series C (upper bound on d)", 0.10), ("Series D", 0.08)):
+    print(f"  {stage:28s} sells {100 * d:4.0f}%: tax is {100 * t * T_YEARS / d:.1f}% of proceeds")
+print(f"  example: $100M raised at $1B post-money, tax over two years ${t * T_YEARS * 1000:.0f}M; raising ${100 + t * T_YEARS * 1000:.0f}M at $1B sells {(100 + t * T_YEARS * 1000) / 10:.0f}%")
+print(f"  scale: 2.5% of $9.4T is ${t * 9.4 * 1000:.0f}B a year (PitchBook 2026, first quarter of 2026)")
