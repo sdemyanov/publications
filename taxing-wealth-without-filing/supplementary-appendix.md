@@ -320,7 +320,7 @@ The empirical record supports three broad lessons. First, registry, titling, and
 
 ## S3.5 The Direct-Claims Baseline and Wrappers (Appendix B)
 
-Appendix B of the paper counts claims that households hold in their own names. Its baseline counts the three classes of Table 2 of the paper; businesses taxed through their owners, which are in the base as well, enter its scenario with all private business. The paragraphs below, from earlier versions, state how the real-estate block reads under the two implementation conventions and why wrapper-held wealth is not mapped into the baseline.
+Appendix B of the paper counts claims that households hold in their own names. Its baseline counts the three classes of Table B4 of the paper; businesses taxed through their owners, which are in the base as well, enter its scenario with all private business. The paragraphs below, from earlier versions, state how the real-estate block reads under the two implementation conventions and why wrapper-held wealth is not mapped into the baseline.
 
 *Convention-specific interpretation.* The real-estate block should be read differently under the two implementation conventions. Under the integrated-parcel convention, the RE component is a conservative lower-bound approximation to the direct real-property base (conservative because mortgage debt is netted, which is stricter than Definition 1). Under the site-right convention, the RE component overstates the direct real-property base because it includes improvement value; the site-value component is not separately identified in the SCF. The baseline figures should therefore be understood as bracketed: the integrated-parcel reading yields a lower bound on the non-property components plus an approximate property-leg estimate; the site-right reading yields the same non-property components but an upper bound on the property leg.
 
@@ -710,7 +710,7 @@ $$
 \Delta G(q)=P_0\,y\frac{[\tau q-t_0]_+}{y+\max(t_0,\tau q)}.
 $$
 
-Apply the same ratio to every property in the wider count of the paper’s Table 2, using \$53.32 trillion, $t_0=352.3/38{,}800$, $y=7\%$ and $\tau=2.5\%$ (Section 7.1 of the paper). The last column adds the net corporate replacement and excludes the separate business top-ups in Table S9.
+Apply the same ratio to every property in the count of the paper’s Table 2, using \$53.32 trillion, $t_0=352.3/38{,}800$, $y=7\%$ and $\tau=2.5\%$ (Section 7.1 of the paper). The last column adds the net corporate replacement and excludes the separate business top-ups in Table S9.
 
 
 Table: Table S10b. Net additional annual receipts, billions of dollars

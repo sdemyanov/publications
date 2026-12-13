@@ -16,9 +16,9 @@ Section S6 of the [supplement](supplementary-appendix.pdf) distinguishes the gap
 | `paper.md` | The same text in Markdown |
 | `supplementary-appendix.pdf` | The Supplementary Appendix, typeset |
 | `supplementary-appendix.md` | The same text in Markdown |
-| `figure1.png` | Figure 1 of the paper |
-| `code/figure1.py` | Draws Figure 1 from the parameters of Section S5 of the appendix. Needs Python with numpy and matplotlib; run `python figure1.py` |
-| `code/prices_and_collections.py` | The arithmetic behind Tables 2, 4, and B3 of the paper, the growth and break-even figures of Sections 7.2 and 7.3, and Table S11 of the appendix: prices and collections by claim class when the tax replaces the corporate income tax and the existing property tax on a parcel is credited, and the premium at which an issuer would leave, for a firm that can move all of its value and for one that can move part of it. Plain Python; run `python prices_and_collections.py` |
+| `figure1.png`, `figure2.png`, `figure3.png` | Figures 1 to 3 of the paper |
+| `code/figure1.py` | Draws Figures 1 and 2 from the parameters of Section S5 of the appendix and Figure 3 from the exit condition of Section 7.3. Needs Python with numpy and matplotlib; run `python figure1.py` |
+| `code/prices_and_collections.py` | The arithmetic behind Tables 2, 4, B3, and B4 of the paper, the growth and break-even figures of Sections 7.2 and 7.3, and Table S11 of the appendix: prices and collections by claim class when the tax replaces the corporate income tax and the existing property tax on a parcel is credited, and the premium at which an issuer would leave, for a firm that can move all of its value and for one that can move part of it. Plain Python; run `python prices_and_collections.py` |
 | `code/household_assets_by_treatment.py` | The arithmetic behind Table 3 and Section 7.1 of the paper: household assets by class and what each bears, from the Financial Accounts of the United States, with the shares that have a credit or lie outside the base and a bound for businesses carried on without an entity. Plain Python; run `python household_assets_by_treatment.py` |
 | [valuation/recalculate.py](valuation/recalculate.py) | Bid entry, size distributions, payments after credit, and property-tax sensitivity. Run from the valuation directory with Python, NumPy and SciPy. |
 | [valuation/diagnostics.py](valuation/diagnostics.py) | Conditional assessment errors, numerical checks and sensitivity to the shape of the distribution. |
