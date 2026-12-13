@@ -63,7 +63,8 @@ def bysize():
     alt=[]
     for v,s,a,k in [(20,.1,.05,.1),(100,.1,.05,.1),(1000,.1,.05,.1),(10000,.1,.05,.1),(1,sH,1,.001)]:
         row=dict(value_m=v,block=a)
-        for label,d in [('ignore_fee',0),('fee_only',.012),('fee_plus_tax',.012+.025*2*(1-a))]:
+        for label,d in [('ignore_fee',0),('fee_only',.012),('fee_plus_tax',.012+.025*2*(1-a)),
+                        ('fee_plus_tax_5y',.012+.025*5*(1-a)),('fee_plus_tax_10y',.012+.025*10*(1-a))]:
             row[label]=1-altcrit(v,s,a,k,.012,d)
         assert abs(1-row['fee_only']-model(v,s,a,k)['critical'])<1e-7
         alt.append(row)

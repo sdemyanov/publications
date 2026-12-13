@@ -428,9 +428,10 @@ This section studies how an informed owner's decision to sell affects the incent
 
 A prospective buyer who bids too high may end up owning the asset. A buyer who bids too low may earn too little for identifying an understatement. This trade-off separates the smallest discrepancy worth pursuing from the error that remains after a bid.
 
+
 **A single opportunity to bid**
 
-The mechanism follows Section 3.2 and the two open-refusal papers cited there. The calculations below are independent. Let $V$ be the bidder’s expected value of the entire asset, conditional on the information available when deciding whether to bid. The register shows $rV$. The informed owner observes the realization $XV$, where $X>0$ and $E[X]=1$. An outsider offers $abV$ for fraction $a$ at a whole-asset valuation $bV>rV$. Participation costs $K$ regardless of outcome.
+The mechanism follows Section 3.2 of the paper and the two companion papers cited there (Demyanov 2026a, 2026b). The calculations below are independent of their numerical results. Let $V$ be the bidder’s expected value of the entire asset, conditional on the information available when deciding whether to bid. The register shows $rV$. The informed owner observes the realization $XV$, where $X>0$ and $E[X]=1$. An outsider offers $abV$ for fraction $a$ at a whole-asset valuation $bV>rV$. Participation costs $K$ regardless of outcome.
 
 Acceptance gives the bidder $a(X-b)V$. Refusal gives the bidder $h(b-r)V$, where $h$ is the present value of the finder’s charge per dollar of correction. Assume risk neutrality, a divisible common claim, no private benefits of control and a binding offer. Holding other costs of the two choices equal, the owner chooses the less costly transfer. Expected net profit per dollar of value is
 
@@ -444,6 +445,7 @@ $$
 b^*=(1-p)x_p+pr,\qquad
 \pi(b^*)=ap\big(E[X\mid X\leq x_p]-r\big)-K/V .
 $$
+
 
 **An entry condition**
 
@@ -464,13 +466,13 @@ The threshold compares the register with the bidder’s estimate. It gives neith
 
 For illustration let $\log X\sim N(-s^2/2,s^2)$. If $z=\Phi^{-1}(p)$, the conditional mean in the entry condition is $\Phi(z-s)/p$. The reference experiment uses a 5 percent block, a fixed cost of \$100,000 and a finder’s charge of 0.6 percent a year paid for two discounted years in expectation, so $h=0.012$. These are scenario inputs. The experiment assumes a known cost and no additional signal between entry and bidding.
 
-We use $s=0.10$ as a scale for disagreement. In a 2010–16 sample, Agarwal et al. report a mean coefficient of variation of 10 percent across fund families valuing the same private security in the same quarter ([Agarwal et al., Table 1D](https://uncipc.org/wp-content/uploads/2019/10/Private-Company-Valuations-Agarwal-et-al.pdf), [published 2023](https://doi.org/10.1093/rof/rfac037)). The sample concerns venture investments. Disagreement can reflect stale marks, and investors may share errors. It does not identify a bidder’s conditional error.
+We use $s=0.10$ as a scale for disagreement. In a 2010–16 sample, Agarwal et al. (2023) report a mean coefficient of variation of 10 percent across fund families valuing the same private security in the same quarter. The sample concerns venture investments. Disagreement can reflect stale marks, and investors may share errors. It does not identify a bidder’s conditional error.
 
 **Figure S1.** A fixed cost falls relative to value as the asset grows
 
 ![](valuation/entry.png)
 
-**Table S4a.** Minimum shortfall for profitable entry, percent of estimated value
+Table: Table S4a. Minimum shortfall for profitable entry, percent of estimated value
 
 | Equity value | $s=5\%$ | $s=10\%$ | $s=20\%$ | 30 days | 90 days |
 |:-------------|--------:|---------:|---------:|--------:|--------:|
@@ -482,7 +484,8 @@ We use $s=0.10$ as a scale for disagreement. In a 2010–16 sample, Agarwal et a
 | \$10 billion | 7.0 | 13.7 | 26.0 | 17.2 | 22.5 |
 
 
-A dash denotes no profitable entry even at zero. The last two columns start at $s=0.10$ and add an independent innovation observed by the seller before acceptance. For $L$ days of delay, $s_L^2=0.10^2+\sigma(V)^2 L/365$. We treat the U.S. decile volatilities in [Damodaran (January 2026)](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/mktcaprisk.html) as annual scales, interpolate against log mean capitalization, and hold endpoints fixed. These public-market proxies stress the cost of stale information. A shock revealed only after acceptance does not affect selection under risk neutrality.
+A dash denotes no profitable entry even at zero. The last two columns start at $s=0.10$ and add an independent innovation observed by the seller before acceptance. For $L$ days of delay, $s_L^2=0.10^2+\sigma(V)^2 L/365$. We treat the U.S. decile volatilities in Damodaran (2026) as annual scales, interpolate against log mean capitalization, and hold endpoints fixed. These public-market proxies stress the cost of stale information. A shock revealed only after acceptance does not affect selection under risk neutrality.
+
 
 **What reaches the register**
 
@@ -494,11 +497,12 @@ $$
 
 when entry pays. Otherwise the record remains at $rV$. A bidder observes the register before bidding. The owner observes $X$ before deciding. Repeated bidding would reveal information about $X$ and requires a separate model.
 
+
 **A worked example**
 
 Suppose the bidder values a company at \$1 billion and the register shows \$800 million. At the reference parameters the 20 percent shortfall exceeds the 14.6 percent entry threshold. The optimal offer is \$44.54 million for 5 percent, implying a valuation of \$890.78 million. The owner accepts with probability 19.35 percent. The register then shows \$804.54 million. Refusal raises it to \$890.78 million. The probability-weighted mean of those two records is \$874.09 million.
 
-**Table S4b.** How block size affects a \$1 billion firm
+Table: Table S4b. How block size affects a \$1 billion firm
 
 | Block | Gap for entry | Sale given entry | Mean from zero |
 |:------------------|--------------:|---------------------------:|----------------------:|
@@ -508,17 +512,21 @@ Suppose the bidder values a company at \$1 billion and the register shows \$800 
 
 Each row fixes the permitted block exogenously. A smaller block limits the bidder’s exposure, but the owner can avoid the charge by selling a smaller stake. A successful small purchase moves the record less. For a 5 percent block the expected record starts at 60.1 percent from zero but reaches 87.4 percent from an initial 80 percent. The probability of sale comes from the owner’s assumed decision, not from observed bids.
 
+
 **Which assumptions drive the result?**
 
-If the owner ignores the fee when deciding whether to sell, the threshold for the same billion-dollar company is 14.5 percent. If refusing also costs two years of additional tax at 2.5 percent on the part of the correction avoided by selling, it is 12.4 percent. Both alternatives are numerical optimizations with the original bidder payoffs. A seller who values control or continued occupancy may behave differently.
+If the owner ignores the fee when deciding whether to sell, the threshold for the same billion-dollar company is 14.5 percent. If refusing also costs two years of additional tax at 2.5 percent on the part of the correction avoided by selling, it is 12.4 percent; with five years it is 7.9 percent, and with ten years 5.1 percent. The companion's rule for a sole owner counts the tax together with the charge (Demyanov 2026a, Lemma 2$'$), so the reference case, which counts the charge alone, is the cautious one on this dimension. These alternatives are numerical optimizations with the original bidder payoffs. A seller who values control or continued occupancy may behave differently.
 
 At the reference cost and block size, a threshold as low as 2.5 percent for a \$1 billion firm requires $s$ of about 1.04 percent or less. At \$10 billion a threshold of 0.4 percent requires $s$ of about 0.21 percent or less. Evidence on that precision would have to come from bids, transactions and subsequent prices.
 
+Thresholds of 2.5 and 0.4 percent are what the cost of entry alone gives at the companion's calibration, which reports 2 to 4 percent of a \$1 billion asset and 0.2 to 0.5 percent of \$10 billion (Demyanov 2026a, Proposition 10). The companion papers separate the two parts as Section S6.1 does. The band that narrows with size is the cost of entry over the expected charge, and the implementation paper adds to it an information gap, the distance between an outsider's best estimate and the level a test would print, which does not narrow with size (Demyanov 2026b, Section 7.1). The selection term of Section S6.1 gives that gap a number under the assumptions stated here.
+
+
 **Homes and realized assessment errors**
 
-A bidder who must buy the entire home faces a different downside. We set $a=1$ and use the off-market Zestimate median absolute percentage error of 7.22 percent ([Zillow, nationwide data](https://www.zillow.com/zestimate/)) as a scale. For the lognormal experiment, solving $P(|1/X-1|\leq0.0722)=0.5$ gives $s=0.1069$. The denominator is the realized sale price. An algorithm’s error on homes that subsequently sold need not describe an informed buyer or a home that never sells. No separate volatility shock is added.
+A bidder who must buy the entire home faces a different downside. We set $a=1$ and use the off-market Zestimate median absolute percentage error of 7.22 percent, a nationwide figure (Zillow 2026), as a scale. For the lognormal experiment, solving $P(|1/X-1|\leq0.0722)=0.5$ gives $s=0.1069$. The denominator is the realized sale price. An algorithm’s error on homes that subsequently sold need not describe an informed buyer or a home that never sells. No separate volatility shock is added.
 
-**Table S4c.** Minimum shortfall for a whole-home bid, by participation cost
+Table: Table S4c. Minimum shortfall for a whole-home bid, by participation cost
 
 | Estimated value | \$250 | \$1,000 | \$5,000 |
 |:----------------|------:|--------:|--------:|
@@ -530,7 +538,7 @@ A bidder who must buy the entire home faces a different downside. We set $a=1$ a
 
 The fee assumption is unchanged. A dash means no profitable bid from zero. The whole-home outcome depends on the lowest 1.19 percent of the bidder’s value distribution. The median error cannot establish that tail. For example, with a common coefficient of variation of 10 percent, the costless threshold is 23.2 percent under a lognormal distribution but 43.6 percent if 5 percent of outcomes are at $0.564$ and the remainder at $1.023$ times the estimate. These are sensitivity cases.
 
-**Table S4d.** Absolute error after one opportunity, percent of realized value
+Table: Table S4d. Absolute error after one opportunity, percent of realized value
 
 | Asset | Initial record / estimate | Bid? | Median | 90th percentile |
 |:------|--------------------------:|:----:|-------:|----------------:|
@@ -543,6 +551,7 @@ The fee assumption is unchanged. A dash means no profitable bid from zero. The w
 
 Errors are $|R_1/(VX)-1|$ under the stated distributions, with \$1,000 participation cost for homes. Sale and refusal use the same draw of $X$ as the error calculation. A pre-existing mark equal to the bidder’s estimate can still differ from the realized price.
 
+
 **Overassessment**
 
 An owner who can safely reduce an assessment by $uV$ saves $\tau uV$ a year if the tax binds. Ignoring sale risk, a binding offer costing 1 percent of value breaks even at a 9.8 percent excess for five years of savings discounted at 7 percent, or 2.8 percent for perpetual savings. Neither figure caps excess assessments for an owner unwilling to sell.
@@ -552,7 +561,7 @@ An owner who can safely reduce an assessment by $uV$ saves $\tau uV$ a year if t
 Firm size comes from the Integrated Business Data of the Internal Revenue Service, which report, for each legal form, the number of returns, business receipts, and net income by size of business receipts (Luttrell, Treubert, and Parisi 2006). The classification by size of receipts is published for tax years 1998 to 2003, and we use the last. Table S5 gives the rows for S corporations and partnerships.
 
 
-**Table S5.** S corporations and partnerships by size of business receipts, tax year 2003
+Table: Table S5. S corporations and partnerships by size of business receipts, tax year 2003
 
 | Business receipts | S corp.: returns | S corp.: receipts | S corp.: net income | Partn.: returns | Partn.: receipts | Partn.: net income |
 |:------------------|:----------|:----------|:----------|:----------|:----------|:----------|
@@ -582,7 +591,7 @@ Five steps turn the table into a distribution of firm values.
 
 With an initial entry of zero, the model produces a profitable bid above \$11.95 million under the reference assumptions. This cutoff follows from $K/(apE[X\mid X\leq x_p])$. A recorded issuance, sale or higher owner declaration can give a smaller firm a positive assessment even without a bid.
 
-**Table S6.** Share of estimated equity value recorded after one opportunity
+Table: Table S6. Share of estimated equity value recorded after one opportunity
 
 | Firm size | Weight | From zero | From 50% | From 80% |
 |:----------|-------:|----------:|---------:|---------:|
@@ -597,7 +606,7 @@ The bins retain the earlier cutoffs for comparison. Starting ratios are imposed 
 
 ## S6.5 Sensitivity
 
-**Table S7.** Changes to one input at a time
+Table: Table S7. Changes to one input at a time
 
 | Input varied independently | Record from zero | Top-up (\$bn/year) |
 |---|---:|---:|
@@ -620,7 +629,7 @@ For public shares the exchange already supplies the tax price. A useful test wou
 
 ## S6.7 Limits
 
-The fee, block, bidder costs, owner information and number of opportunities are scenario choices. The estimated size distribution and the owner tax rates come from the tax paper. The two open-refusal manuscripts supply the institutional rules only. All bid and revenue calculations here are independent of their numerical results. They do not model a sequence of strategic bids, changing control, owner-initiated reductions, entry by several competing investors or endogenous duration of the fee.
+The fee, block, bidder costs, owner information and number of opportunities are scenario choices. The size distribution is that of Section S6.3, and the owners' tax rates are those of Section S6.8. The two companion papers supply the institutional rules only (Demyanov 2026a, 2026b); the bid and revenue calculations here do not use their numerical results. The calculations do not model a sequence of strategic bids, changing control, owner-initiated reductions, entry by several competing investors or endogenous duration of the fee.
 
 The older IRS distribution measures size by receipts. This can understate the value of firms holding real estate. Net income and business value need not be proportional within a cell. Legal-form weights and effective rates refer to different years. The scripts in `valuation/` reproduce the scenarios and check the thresholds by numerical integration.
 
@@ -630,7 +639,7 @@ The older IRS distribution measures size by receipts. This can understate the va
 
 *Valuation and credit.* S corporations and operating partnerships are valued at eight times net income. Real estate partnerships are valued at book assets times the equity share of nonfinancial noncorporate real estate, $1-5234/17293.6$ (Financial Accounts, B.104). Within each class we distribute value and taxable income in proportion to size using Section S6.3. Partnerships with nonpositive assets retain their starting ratio. All owners count. The assumed credits are 15.9 percent of partnership income less deductions (Cooper et al. 2016) and 23.1 percent of S corporation net income (Goodman, White and Whitten 2024), with negative cell income set to zero.
 
-**Table S9.** Annual top-ups after the credit, billions of dollars
+Table: Table S9. Annual top-ups after the credit, billions of dollars
 
 | Business form | From zero | From 50% | From 80% | Full value |
 |:--------------|----------:|---------:|---------:|-----------:|
@@ -643,7 +652,7 @@ For each possible recorded ratio $q$ after the bid, apply $y[\tau qV-T]_+/(y+\ta
 
 The first column is an experiment with no prior records and one opportunity per firm. It is not a revenue floor. With fresh, exact valuations for a randomly chosen half of each group and the rest starting from zero, the first convention gives \$102.4 billion. Actual frequencies and selection into financing are unknown. The property partnership charge is sensitive to ownership structure.
 
-**Table S10a.** Annual top-ups under other assumptions (\$ billion)
+Table: Table S10a. Annual top-ups under other assumptions (\$ billion)
 
 | Assumption | From zero | Full value |
 |:------------------------------|---------:|---------:|
@@ -662,9 +671,11 @@ The partnership rate predates the deduction for qualified business income. Lower
 
 Owners who hold property directly can avoid a separate charge on partnership equity. Without real estate partnerships, the top-ups in Table S9 are \$5.3, \$10.8, \$15.1 and \$26.7 billion respectively. Listed trusts and partnerships are outside the calculation (Section S1.5).
 
+
 **Revenue under incomplete assessment**
 
 The distinction that matters for revenue is between dispersion across individual properties and a shortfall in the value of the base as a whole. Neither the home error statistic nor the threshold for a bid determines that shortfall.
+
 
 **Direct property tax**
 
@@ -676,7 +687,7 @@ $$
 
 Apply the same ratio to every property in the wider count of the paper’s Table 2, using \$53.32 trillion, $t_0=352.3/38{,}800$, $y=7\%$ and $\tau=2.5\%$ (Section 7.1 of the paper). The last column adds the net corporate replacement and excludes the separate business top-ups in Table S9.
 
-**Table S10b.** Net additional annual receipts, billions of dollars
+Table: Table S10b. Net additional annual receipts, billions of dollars
 
 | Assessment ratio | Property | Corporate, net | Combined, net |
 |:-----------------|---------:|---------------:|--------------:|
@@ -688,6 +699,7 @@ Apply the same ratio to every property in the wider count of the paper’s Table
 | 110% | 705 | 402–556 | 1,107–1,261 |
 
 If half the initial property value is assessed at 90 percent and half at 110 percent, the same formula gives \$623 billion. With a common 90 percent ratio it gives \$542 billion. A large error on a given parcel may therefore matter much more for fairness than for aggregate revenue.
+
 
 **Corporate replacement**
 
@@ -724,9 +736,9 @@ For scale, PitchBook (2026) values the U.S. venture market at \$9.4 trillion in 
 
 # References
 
-Allingham, M.G. and Sandmo, A., 1972. Income tax evasion: A theoretical analysis. *Journal of Public Economics*, 1(3–4), pp. 323–338.
+Agarwal, V., Barber, B., Cheng, S., Hameed, A. and Yasuda, A., 2023. Private company valuations by mutual funds. *Review of Finance* 27(2), 693–738.
 
-Board of Governors of the Federal Reserve System, n.d. Distributional Financial Accounts: share of equity in noncorporate business held by the top 0.1 percent and by the top 1 percent of households by wealth. Retrieved from FRED, Federal Reserve Bank of St. Louis, series WFRBSTP1290 and WFRBST01125.
+Allingham, M.G. and Sandmo, A., 1972. Income tax evasion: A theoretical analysis. *Journal of Public Economics*, 1(3–4), pp. 323–338.
 
 Bureau of Economic Analysis, n.d. Gross domestic product, annual, current dollars (National Income and Product Accounts, Table 1.1.5). Retrieved from FRED, Federal Reserve Bank of St. Louis, series GDPA.
 
@@ -739,6 +751,8 @@ Congressional Budget Office, 2023. *Revenues in Fiscal Year 2022: An Infographic
 Cooper, M., McClelland, J., Pearce, J., Prisinzano, R., Sullivan, J., Yagan, D., Zidar, O. and Zwick, E., 2016. Business in the United States: Who owns it, and how much tax do they pay? *Tax Policy and the Economy*, 30(1), pp. 91–128.
 
 DeCarlo, R. and Shumofsky, N., 2019. Partnership returns, tax year 2017. *Statistics of Income Bulletin*, Fall 2019. Internal Revenue Service.
+
+Damodaran, A., 2026. Risk measures by market cap class (US). Data as of January 2026. Stern School of Business, New York University. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/mktcaprisk.html.
 
 Demyanov, S., 2026a. Valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685778.
 
@@ -770,8 +784,6 @@ PitchBook, 2026. *Q1 2026 US VC Valuations and Returns Report*. May 11, 2026. ht
 
 Posner, E.A. and Weyl, E.G., 2018. *Radical Markets*. Princeton University Press.
 
-Prisinzano, R., DeBacker, J., Kitchen, J., Knittel, M., Nelson, S. and Pearce, J., 2016. Methodology to identify small businesses. Office of Tax Analysis Technical Paper 4 (Update), U.S. Department of the Treasury, November 2016.
-
 Saez, E. and Zucman, G., 2019. Progressive wealth taxation. *Brookings Papers on Economic Activity*, Fall 2019, pp. 437–511.
 
 Saez, E. and Zucman, G., 2022. A wealth tax on corporations' stock. *Economic Policy*, 37(110), pp. 213–227.
@@ -779,5 +791,7 @@ Saez, E. and Zucman, G., 2022. A wealth tax on corporations' stock. *Economic Po
 U.S. Department of the Treasury, 2026. *Financial Report of the United States Government, Fiscal Year 2025*. Notes to the financial statements, Note 12, Federal debt and interest payable. Washington, DC: Bureau of the Fiscal Service.
 
 Walker, P., 2026. VC startup fundraising benchmarks from 1000 rounds. Carta Data, July 10, 2026. https://carta.com/data/linkedin-vc-fundraising-benchmarks-2026/.
+
+Zillow, 2026. Zestimate: nationwide median error rates for on-market and off-market homes. https://www.zillow.com/zestimate/. Accessed December 13, 2026.
 
 **Legal authorities.** U.S. Const. art. I, §2, cl. 3, and §9, cl. 4, on direct taxes; *South Dakota v. Dole*, 483 U.S. 203 (1987), and *National Federation of Independent Business v. Sebelius*, 567 U.S. 519 (2012), on conditions attached to federal funds; *New York v. United States*, 505 U.S. 144 (1992), and *Printz v. United States*, 521 U.S. 898 (1997), on federal commands to states; Corporate Transparency Act, 31 U.S.C. §5336; Financial Crimes Enforcement Network, interim final rule of March 26, 2025, and final rule published in the Federal Register on August 14, 2026 (FR Doc. 2026-16576), on beneficial ownership information reporting; Internal Revenue Code, 26 U.S.C. §11(b), on the corporate income tax rate, §§243 and 1504, on dividends received and affiliated groups, §1, on individual income tax rates, §199A, on the deduction for qualified business income, §§856 and 857, on real estate investment trusts, §§985 and 988, on the functional currency and transactions in other currencies, §882, on the tax on income of foreign corporations connected with a United States business, §1361, on eligibility to be an S corporation, §7701(a)(4), on domestic corporations, §7704, on publicly traded partnerships, and §7874, on expatriated entities and their foreign parents.
