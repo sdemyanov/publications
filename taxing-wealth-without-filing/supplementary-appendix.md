@@ -755,7 +755,7 @@ If half the initial property value is assessed at 90 percent and half at 110 per
 
 With level profits, listed corporate equity of \$38.833 trillion and profit-tax rates of 13.52 percent (approximately) and 21 percent, the new tax on listed companies alone adds \$402–480 billion net of \$425 billion replaced. The upper case adds \$75.5 billion from full assessment of an illustrative \$3.24 trillion in private C corporations. The lower case allows zero. This range preserves the two scenarios of the paper’s Table 2.
 
-The small-firm proxy for private C corporations omits large private issuers. It cannot identify an interior estimate. The calculation holds registration, investment and legal form fixed, excludes valuation costs from government receipts, and omits cross-claim price feedback. The finder’s charge goes to the bidder.
+The small-firm proxy for private C corporations omits large private issuers. It cannot identify an interior estimate. The calculation holds participation, investment and legal form fixed, excludes valuation costs from government receipts, and omits cross-claim price feedback. The finder’s charge goes to the bidder.
 
 ## S6.9 Venture Capital Financing
 
