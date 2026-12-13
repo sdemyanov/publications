@@ -40,7 +40,7 @@ rows = [
      DEPOSITS + DEBT + LOANS + LIFE + MISC + FUND_DEBT + RET_DEBT + nc_financial_net, "inflation"),
     ("Other pension entitlements", PENSIONS - RET_EQUITY - RET_DEBT, "mixed"),
     ("Equipment, software and inventories of noncorporate businesses", NC_TANGIBLE, "tax on the equity, owners' income tax credited"),
-    ("Consumer durables", DURABLES, "neither"),
+    ("Consumer durables", DURABLES, "tax where independently registered and assessed"),
 ]
 
 if __name__ == "__main__":
@@ -71,7 +71,8 @@ if __name__ == "__main__":
     print(f"real estate share of noncorporate business assets: {100 * NC_REAL_ESTATE / NC_ASSETS:.1f}%"
           f" (${NC_REAL_ESTATE / 1000:.1f}T of ${NC_ASSETS / 1000:.1f}T); equity ${NONCORP_EQUITY / 1000:.1f}T")
 
-    # The comparison set of Section 7.1: household assets other than consumer durables (no income) and shares
+    # The comparison set of Section 7.1: household assets other than consumer durables (the accounts do not
+    # show what part of them is independently registered and assessed) and shares
     # issued abroad (their issuers are taxed by another country). The first lines keep the count of earlier
     # versions, in which businesses taxed through their owners were set apart; the block below gives the count by
     # membership in the base.
@@ -105,7 +106,7 @@ if __name__ == "__main__":
           f" with inflation and pension promises {100 * (in_base + fixed + pensions) / universe:.1f}%")
     print(f"  with shares issued abroad kept in the comparison: {100 * (in_base + fixed + pensions) / with_foreign:.1f}%;"
           f" of all household assets: {100 * (in_base + fixed + pensions) / TOTAL:.1f}%")
-    # A business that an individual carries on without an entity is in the base by its class but on no register,
+    # A business that an individual carries on without an entity is in the base but on no register,
     # so it is not covered (Section 2 of the paper). Table B.104 does not separate such businesses from
     # partnerships. Their real estate is taxed on the title either way; their equipment, software and inventories
     # are at most the whole of the noncorporate item, which gives a lower bound on what the base and inflation cover.
