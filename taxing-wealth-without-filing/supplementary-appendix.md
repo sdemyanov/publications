@@ -471,7 +471,7 @@ We use $s=0.10$ as a scale for disagreement. In a 2010–18 sample, Agarwal et a
 
 **Figure S1.** A fixed cost falls relative to value as the asset grows
 
-![](valuation/entry.png){width=85%}
+![](valuation/entry.png)
 
 
 Table: Table S5a. Minimum shortfall for profitable entry, percent of estimated value
