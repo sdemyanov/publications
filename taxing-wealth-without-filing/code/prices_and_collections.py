@@ -115,3 +115,10 @@ for stage, d in (("Seed", 0.18), ("Series A", 0.18), ("Series B", 0.12), ("Serie
     print(f"  {stage:28s} sells {100 * d:4.0f}%: tax is {100 * t * T_YEARS / d:.1f}% of proceeds")
 print(f"  example: $100M raised at $1B post-money, tax over two years ${t * T_YEARS * 1000:.0f}M; raising ${100 + t * T_YEARS * 1000:.0f}M at $1B sells {(100 + t * T_YEARS * 1000) / 10:.0f}%")
 print(f"  scale: 2.5% of $9.4T is ${t * 9.4 * 1000:.0f}B a year (PitchBook 2026, first quarter of 2026)")
+
+# Section 7.2, "Capitalization across claims": a charge tau*A on an asset that a corporation holds lowers the
+# value of its equity by tau*A/(y-g+tau), so collections rise by tau*A*(y-g)/(y-g+tau). The share of the
+# asset-level charge offset by the lower equity tax is tau/(y-g+tau).
+print("\ncapitalization across claims: share of an asset-level charge offset by the lower tax on equity")
+for g in (0.0, 0.03, 0.05):
+    print(f"  growth {100 * g:.0f}%: offset {100 * t / (y - g + t):.1f}%, net addition {100 * t * (y - g) / (y - g + t):.2f}% of the asset's value")
