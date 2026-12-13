@@ -1,10 +1,10 @@
 # Figures 1 to 3 of the paper.
 # Figures 1 and 2 are an illustrative simulation with the parameters of Section S5 of the Supplementary
-# Appendix: registration premium 3 percent a year, entry cost K = 0.1, convenience of wealth held outside
+# Appendix: participation premium 3 percent a year, entry cost K = 0.1, convenience of wealth held outside
 # omega(n) = 0.02*sqrt(n), holding return y = 7 percent, positions Pareto with tail 1.5 and minimum 1.
-#   Figure 1 (Section 5.2): registered amount by position size at two tax rates.
+#   Figure 1 (Section 5.2): amount held in covered form by position size at two tax rates.
 #   Figure 2 (Section 6.2): revenue by tax rate for claims that can and cannot leave the register.
-# Figure 3 (Section 7.3) uses the exit condition of that section: the registration premium that keeps a
+# Figure 3 (Section 7.3) uses the exit condition of that section: the participation premium that keeps a
 # firm when the tax replaces a 21 percent profit tax, by the share of the firm's value that can leave.
 #
 # Usage: python3 figure1.py [output directory]
@@ -39,7 +39,7 @@ def new_axes(width):
 
 
 def rule(tau):
-    """Reserve and entry threshold of Theorem 2 for omega(n) = GAM*sqrt(n)."""
+    """Reserve and participation threshold of Theorem 2 for omega(n) = GAM*sqrt(n)."""
     d = D0 - tau
     nbar = GAM**2 / (4 * d**2)
     wstar = ((GAM + 2 * np.sqrt(K * d)) / (2 * d))**2
@@ -47,12 +47,12 @@ def rule(tau):
 
 
 def base(tau):
-    """Registered base for Pareto(1.5) positions with minimum 1 (Section S5)."""
+    """Covered base for Pareto(1.5) positions with minimum 1 (Section S5)."""
     nbar, wstar = rule(tau)
     return 3 * wstar**-0.5 - nbar * wstar**-1.5
 
 
-# Figure 1: registered amount by position size at two rates
+# Figure 1: amount in covered form by position size at two rates
 fig, ax = new_axes(W)
 wmax = 60
 ax.plot([0, wmax], [0, wmax], ls=(0, (3, 3)), lw=0.8, color=LIGHT, zorder=1)
@@ -63,12 +63,12 @@ for tau, col, lw in ((0.015, GREY, 1.4), (0.025, BLACK, 1.9)):
     ax.plot([wstar, wstar], [0, wstar - nbar], color=col, lw=0.7, ls=(0, (1, 2)), zorder=2)
     reg30 = 30 - nbar if 30 > wstar else 0.0
     print(f"rate {tau:.3f}: reserve {nbar:.2f}, entry threshold {wstar:.2f}; "
-          f"registered at a position of 30: {reg30:.2f}, at 60: {60 - nbar:.2f}")
+          f"in covered form at a position of 30: {reg30:.2f}, at 60: {60 - nbar:.2f}")
 n15, w15 = rule(0.015)
 n25, w25 = rule(0.025)
 ax.text(0.5, 21.5, f"rate 1.5%:\nenters at {w15:.1f}", color=GREY, fontsize=8, va="bottom", ha="left")
 ax.text(w25 - 1.8, 10.5, f"rate 2.5%:\nenters at {w25:.1f}", color=BLACK, fontsize=8, va="center", ha="right")
-ax.text(36.5, 46.5, "full registration", color=GREY, fontsize=8, rotation=41.5, rotation_mode="anchor",
+ax.text(36.5, 46.5, "full coverage", color=GREY, fontsize=8, rotation=41.5, rotation_mode="anchor",
         ha="center", va="bottom")
 ax.plot([57, 57], [57 - n25, 57], color=BLACK, lw=0.9, solid_capstyle="butt", zorder=5)
 ax.annotate(f"reserve {n25:.1f}", xy=(57, 57 - n25 / 2), xytext=(60.5, 36), color=BLACK, fontsize=8,
@@ -78,8 +78,8 @@ ax.set_ylim(-3, 62)
 ax.set_xticks([0, 20, 40, 60])
 ax.set_yticks([0, 20, 40, 60])
 ax.set_xlabel("Position size (smallest position = 1)")
-ax.set_ylabel("Registered amount")
-ax.set_title("A higher rate raises the entry\nthreshold and the reserve")
+ax.set_ylabel("Amount in covered form")
+ax.set_title("A higher rate raises both\nthe threshold and the reserve")
 fig.savefig(out / "figure1.png")
 
 # Figure 2: revenue by rate, each curve divided by its maximum over the range shown
