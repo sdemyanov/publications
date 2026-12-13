@@ -5,7 +5,7 @@
 #   Figure 1 (Section 5.2): amount held in covered form by position size at two tax rates.
 #   Figure 2 (Section 6.2): revenue by tax rate for claims that can leave the tax base, at premiums of 3,
 #   4.2 and 6 percent, and for claims that remain covered.
-# Figure 3 (Section 7.3) uses the exit condition of that section: the participation premium that keeps a
+# Figure 3 (Section 7.3) uses the exit condition of that section: the firm value premium that keeps a
 # firm when the tax replaces a 21 percent profit tax, by the share of the firm's value that can leave.
 #
 # Usage: python3 figure1.py [output directory]
@@ -124,20 +124,20 @@ axB.set_ylabel("Annual revenue (% of value before tax)")
 axB.set_title("B. Revenue when claims remain\ncovered")
 fig.savefig(out / "figure2.png")
 
-# Figure 3: the premium that keeps a firm, by the share of its value that can leave (Section 7.3).
+# Figure 3: the firm value premium that keeps a firm, by the share of its value that can leave (Section 7.3).
 # A firm stays if p > m*[(1 - 0.21)*(y - g + tau)/(y - g) - 1], with tau = 2.5 percent.
 TAU, KF = 0.025, 0.21
 
 
 def need(g):
-    """Premium that keeps a firm whose whole value can leave."""
+    """Firm value premium that keeps a firm whose whole value can leave."""
     return (1 - KF) * (Y - g + TAU) / (Y - g) - 1
 
 
 W3 = 3.9
 fig, ax = new_axes(W3)
 m = np.linspace(0, 1, 101)
-for prem, lab in ((16.5, "premium 16.5%"), (37.0, "premium 37%")):
+for prem, lab in ((16.5, "firm value premium 16.5%"), (37.0, "firm value premium 37%")):
     ax.plot([0, 100], [prem, prem], color=LIGHT, lw=0.8, ls=(0, (3, 3)), zorder=1)
     ax.text(1.5, prem + 0.8, lab, color=GREY, fontsize=8, ha="left", va="bottom")
 ax.plot(100 * m, 100 * m * need(0.00), color=GREY, lw=1.4, solid_capstyle="butt", zorder=3)
@@ -154,7 +154,7 @@ ax.set_ylim(-2, 41)
 ax.set_xticks([0, 25, 50, 75, 100])
 ax.set_yticks([0, 10, 20, 30, 40])
 ax.set_xlabel("Share of the firm's value that can leave (%)")
-ax.set_ylabel("Premium that keeps the firm (%)")
+ax.set_ylabel("Required premium (% of firm value)")
 ax.set_title("A firm that can move only part of its\nvalue needs a smaller premium to stay")
 fig.savefig(out / "figure3.png")
 print(f"premium that keeps a firm whose whole value can leave: level profit {100 * need(0):.1f}%, "
