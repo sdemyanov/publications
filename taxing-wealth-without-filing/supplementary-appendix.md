@@ -388,7 +388,7 @@ Table: Table S3. Benchmark comparison of existing approaches
 
 Section 7.1 of the paper concerns claims that cannot change form, and Section 7.3 an issuer that moves its registration. The model of Sections 4–6 concerns the margin where form is a choice: the wealth level at which a household begins to hold income-yielding registered assets instead of cash, durables, and similar stores of value; the decision of a private business to keep a formal cap table; and the issuer's choice of where to register. The simulation below illustrates the shape of that margin. Its parameters are not estimated, and its numbers should not be combined with those of Table 2 of the paper.
 
-**Setup.** Suppose the economy has a unit mass of agents with allocable wealth drawn from a Pareto distribution with tail parameter $\alpha_w = 1.5$ and minimum wealth $w_{\min} = 1$. All claims have identical title dependence and institutional quality, so the environment collapses to a single-parameter net participation advantage: $\Delta(\tau) = \Delta_0 - \tau$, with $\Delta_0 = y \cdot z\,(\Gamma_R(q) - \Gamma_N(q)) = 0.03$, a participation premium of 3 percentage points of annual real return. With $y = 0.07$, as in Section 7.1, this corresponds to a fraction $z\,(\Gamma_R - \Gamma_N)$ of 0.43, close to the higher of the two benchmark rates of Section 7.3. The entry cost is $K = 0.1$, and the reserve-opacity term is $\omega(n) = \gamma \sqrt{n}$ with $\gamma = 0.02$; both are assumptions. The premium is larger for claims where much of the value depends on enforcement against outsiders — listed equity, commercial real property, financial contracts — and smaller for claims with low title dependence, such as physical commodities and bearer assets.
+**Setup.** Suppose the economy has a unit mass of agents with allocable wealth drawn from a Pareto distribution with tail parameter $\alpha_w = 1.5$ and minimum wealth $w_{\min} = 1$. All claims have identical title dependence and institutional quality, so the environment collapses to a single-parameter net participation advantage: $\Delta(\tau) = \Delta_0 - \tau$, with $\Delta_0 = y \cdot z\,(\Gamma_R(q) - \Gamma_N(q)) = 0.03$, a participation premium of 3 percentage points of annual real return. With $y = 0.07$, as in Section 7.1, this corresponds to a fraction $z\,(\Gamma_R - \Gamma_N)$ of 0.43. This is the baseline scenario, used in Figures 1 and 2 of the paper and motivated by the higher of the two listing benchmarks of Section 7.3, 2.6 percent a year; the premiums of 4.2 and 6 percent below are sensitivity scenarios. The entry cost is $K = 0.1$, and the reserve-opacity term is $\omega(n) = \gamma \sqrt{n}$ with $\gamma = 0.02$; both are assumptions. The premium is larger for claims where much of the value depends on enforcement against outsiders — listed equity, commercial real property, financial contracts — and smaller for claims with low title dependence, such as physical commodities and bearer assets.
 
 Because $\omega'(0^+) = +\infty > \Delta$, the optimal non-covered reserve is always interior:
 
@@ -416,7 +416,7 @@ Table: Table S4. Stylized simulation: reserve, threshold, base, and revenue
 
 The revenue curve is single-peaked, with the maximum near $\tau \approx 0.018$ (about three-fifths of the participation premium $\Delta_0$), where the base is 56 percent of its zero-tax level. Below $\tau^{rev}$, the rate effect dominates. Above $\tau^{rev}$, the coverage effect dominates. Where the peak falls between zero and $\Delta_0$ depends on $K$ and $\gamma$: as both go to zero, every owner participates until the rate reaches the premium, and the peak approaches $\Delta_0$.
 
-*Institutional quality shift.* A higher $\Delta_0$ — from better courts, stronger registries, or higher holding returns — shifts $\tau^{rev}$ rightward. At $\Delta_0 = 0.042$ revenue peaks near $\tau \approx 0.026$; at $\Delta_0 = 0.06$, near $0.038$. In each case the peak lies at about three-fifths of the premium, where the base is about 56 percent of its zero-tax level. Stronger institutions support higher revenue-maximizing rates, which illustrates Proposition S8.
+*Institutional quality shift.* A higher $\Delta_0$ — from better courts, stronger registries, or higher holding returns — shifts $\tau^{rev}$ rightward. At $\Delta_0 = 0.042$ revenue peaks near $\tau \approx 0.026$; at $\Delta_0 = 0.06$, near $0.038$. In each case the peak lies at about three-fifths of the premium, where the base is about 56 percent of its zero-tax level. Stronger institutions support higher revenue-maximizing rates, which illustrates Proposition S8. Panel A of Figure 2 of the paper shows the three curves. Every claim in the simulation has the same premium, so these peaks describe a single class of claims; they do not carry over directly to the aggregate U.S. base, across which the premium differs.
 
 For listed-equity-like claims with full capitalization, Proposition S7 implies that the same mechanics can be read in effective-rate space, with statutory-rate space obtained by the monotone remapping $\tau_{\mathrm{eff}} = \tau y/(y + \tau)$.
 
@@ -468,9 +468,10 @@ For illustration let $\log X\sim N(-s^2/2,s^2)$. If $z=\Phi^{-1}(p)$, the condit
 
 We use $s=0.10$ as a scale for disagreement. In a 2010–18 sample, Agarwal et al. (2023, Table I) report that the standard deviation of prices across fund families valuing the same private security in the same quarter averages 9.6 percent of the mean price, about 10 percent. The sample concerns venture investments. Disagreement can reflect stale marks, and investors may share errors. It does not identify a bidder’s conditional error.
 
+
 **Figure S1.** A fixed cost falls relative to value as the asset grows
 
-![](valuation/entry.png)
+![](valuation/entry.png){width=85%}
 
 
 Table: Table S5a. Minimum shortfall for profitable entry, percent of estimated value

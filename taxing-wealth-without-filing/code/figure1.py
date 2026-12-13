@@ -3,8 +3,8 @@
 # Appendix: participation premium 3 percent a year, entry cost K = 0.1, convenience of wealth held outside
 # omega(n) = 0.02*sqrt(n), holding return y = 7 percent, positions Pareto with tail 1.5 and minimum 1.
 #   Figure 1 (Section 5.2): amount held in covered form by position size at two tax rates.
-#   Figure 2 (Section 6.2): revenue by tax rate for claims that can leave the tax base and claims that
-#   remain covered.
+#   Figure 2 (Section 6.2): revenue by tax rate for claims that can leave the tax base, at premiums of 3,
+#   4.2 and 6 percent, and for claims that remain covered.
 # Figure 3 (Section 7.3) uses the exit condition of that section: the participation premium that keeps a
 # firm when the tax replaces a 21 percent profit tax, by the share of the firm's value that can leave.
 #
@@ -39,17 +39,17 @@ def new_axes(width):
     return fig, ax
 
 
-def rule(tau):
-    """Reserve and participation threshold of Theorem 2 for omega(n) = GAM*sqrt(n)."""
-    d = D0 - tau
+def rule(tau, d0=D0):
+    """Reserve and participation threshold of Theorem 2 for omega(n) = GAM*sqrt(n), premium d0."""
+    d = d0 - tau
     nbar = GAM**2 / (4 * d**2)
     wstar = ((GAM + 2 * np.sqrt(K * d)) / (2 * d))**2
     return nbar, wstar
 
 
-def base(tau):
-    """Covered base for Pareto(1.5) positions with minimum 1 (Section S5)."""
-    nbar, wstar = rule(tau)
+def base(tau, d0=D0):
+    """Covered base for Pareto(1.5) positions with minimum 1 (Section S5), premium d0."""
+    nbar, wstar = rule(tau, d0)
     return 3 * wstar**-0.5 - nbar * wstar**-1.5
 
 
@@ -83,30 +83,46 @@ ax.set_ylabel("Amount in covered form")
 ax.set_title("A higher rate raises both\nthe threshold and the reserve")
 fig.savefig(out / "figure1.png")
 
-# Figure 2: revenue by rate, each curve divided by its maximum over the range shown
-fig, ax = new_axes(W)
-ts = np.linspace(1e-6, D0 - 1e-6, 3001)
-rev_leave = ts * base(ts)
-rev_leave = rev_leave / rev_leave.max()
-rev_stay = ts * Y / (Y + ts)
-rev_stay = rev_stay / rev_stay.max()
-ipk = rev_leave.argmax()
-ax.plot(100 * ts, rev_stay, color=ORANGE, lw=1.5, ls=(0, (5, 2)), zorder=2)
-ax.plot(100 * ts, rev_leave, color=BLUE, lw=1.9, zorder=3)
-ax.plot([100 * ts[ipk]], [1.0], marker="o", ms=3.5, color=BLUE, zorder=4)
-ax.text(100 * ts[ipk], 1.045, f"peak at {100 * ts[ipk]:.1f}%", color=BLUE, fontsize=8, ha="center", va="bottom")
-ax.text(0.04, 1.10, "claims that\ncan leave the\ntax base", color=BLUE, fontsize=8, ha="left", va="top")
-ax.text(1.22, 0.30, "claims that\nremain covered", color=ORANGE, fontsize=8, ha="left", va="top")
-ax.set_xlim(-0.08, 3.12)
-ax.set_ylim(-0.04, 1.17)
-ax.set_xticks([0, 1, 2, 3])
-ax.set_yticks([0, 0.5, 1.0])
-ax.set_yticklabels(["0", "0.5", "1"])
-ax.set_xlabel("Tax rate (% a year)")
-ax.set_ylabel("Revenue (highest in range = 1)")
-ax.set_title("Revenue peaks only where\nclaims can leave the tax base")
+# Figure 2: revenue by rate. Panel A: claims that can leave the tax base, at three participation premiums
+# (3 percent, the baseline of Section S5, and 4.2 and 6 percent as sensitivity scenarios), in percent of
+# total wealth. Panel B: a claim that remains covered and whose price fully reflects the tax, in percent of
+# its value before tax. The dotted line marks the rate of 2.5 percent used in Section 7.
+W2, H2 = 2 * W, 2.55                              # Figure 2: two panels, shorter than Figures 1 and 3
+fig = plt.figure(figsize=(W2, H2))
+axA = fig.add_axes([LEFT / W2, 0.19, (W - LEFT - RIGHT) / W2, 0.775 - 0.19])
+axB = fig.add_axes([(W + LEFT) / W2, 0.19, (W - LEFT - RIGHT) / W2, 0.775 - 0.19])
+TAU_US = 2.5
+for ax in (axA, axB):
+    ax.axvline(TAU_US, color=GREY, lw=0.8, ls=(0, (1, 2)), zorder=1)
+    ax.set_xlim(-0.12, 6.2)
+    ax.set_xticks([0, 2, 4, 6])
+    ax.set_xlabel("Tax rate (% a year)")
+SCEN = ((0.03, BLUE, 1.9, "-"), (0.042, "#3F6F9E", 1.3, (0, (4, 2))), (0.06, "#5E87B0", 1.3, (0, (6, 2, 1, 2))))
+LABEL_AT = {0.03: (1.74, 0.015, "center", "bottom"), 0.042: (2.68, 0.88, "left", "bottom"), 0.06: (6.18, 1.76, "right", "top")}
+for d0, col, lw, ls in SCEN:
+    ts = np.linspace(1e-6, d0 - 1e-6, 3001)
+    rev = 100 * ts * base(ts, d0) / 3            # total wealth is 3 for Pareto(1.5) with minimum 1
+    i = rev.argmax()
+    axA.plot(100 * ts, rev, color=col, lw=lw, ls=ls, zorder=3)
+    axA.plot([100 * ts[i]], [rev[i]], marker="o", ms=3.2, color=col, zorder=4)
+    x, y, ha, va = LABEL_AT[d0]
+    axA.text(x, y, f"premium {100 * d0:g}%\npeak {100 * ts[i]:.1f}%", color=col, fontsize=8, ha=ha, va=va)
+    r25 = 100 * 0.025 * base(np.array(0.025), d0) / 3
+    print(f"premium {100 * d0:.1f}%: revenue peaks at a rate of {100 * ts[i]:.2f}% ({rev[i]:.3f}% of wealth); "
+          f"at 2.5% revenue is {float(r25) / rev[i]:.3f} of the peak")
+axA.text(TAU_US - 0.12, 1.74, "rate used in the\nU.S. illustration", color=GREY, fontsize=8, ha="right", va="top")
+axA.set_ylim(-0.04, 1.76)
+axA.set_yticks([0, 0.5, 1.0, 1.5])
+axA.set_ylabel("Annual revenue (% of total wealth)")
+axA.set_title("A. Revenue when claims can leave\nthe tax base")
+tb = np.linspace(0, 0.06, 601)
+axB.plot(100 * tb, 100 * tb * Y / (Y + tb), color=ORANGE, lw=1.5, ls=(0, (5, 2)), zorder=3)
+axB.text(TAU_US - 0.12, 3.55, "rate used in the\nU.S. illustration", color=GREY, fontsize=8, ha="right", va="top")
+axB.set_ylim(-0.1, 3.6)
+axB.set_yticks([0, 1, 2, 3])
+axB.set_ylabel("Annual revenue (% of value before tax)")
+axB.set_title("B. Revenue when claims remain\ncovered")
 fig.savefig(out / "figure2.png")
-print(f"revenue from claims that can leave the tax base peaks at a rate of {100 * ts[ipk]:.2f}%")
 
 # Figure 3: the premium that keeps a firm, by the share of its value that can leave (Section 7.3).
 # A firm stays if p > m*[(1 - 0.21)*(y - g + tau)/(y - g) - 1], with tau = 2.5 percent.
