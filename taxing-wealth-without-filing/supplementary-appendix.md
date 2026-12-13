@@ -606,6 +606,7 @@ The estimate has limits of its own.
 - One ratio of value to income is applied within a group. A firm with little profit and a high value, the case in which the shortfall is largest (Section 7.2 of the paper), is not captured, and on this count the estimate is too low.
 - The equity of real estate partnerships rests on book assets and one equity share (Table S10).
 - The count holds the form of every firm fixed.
+- A reduction in individual income tax rates would also reduce the credit available to businesses taxed through their owners, increasing their payments under the minimum. The calculations hold individual income tax rates fixed and omit this feedback.
 
 ## S6.9 Venture Capital Financing
 
