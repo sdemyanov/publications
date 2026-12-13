@@ -84,6 +84,30 @@ def bysize():
         alt.append(row)
     save('owner_choice',alt)
     save('markets',[dict(decile=i+1,mean_cap_m=total/n,n=int(n),median_vol=sd/100,sd30=sd/100*np.sqrt(30/365)) for i,(total,n,sd) in enumerate(D)])
+def owner_timing(v=1000.,k=.1,h=.012,tau=.025,rho=.006):
+    """Declare now or wait to be found. Waiting defers the tax tau on the gap and, if a refused bid finds the
+    whole gap, costs the charge h on it: the owner waits iff the bid is more than h/tau years away (with Poisson
+    arrivals, iff the mean wait exceeds h/tau, whatever the discount rate). Second block: a $1bn firm below the
+    entry boundary; a bid costs the owner the bidder's gross gain a*p*(E[X|X<=x_p]-r), set against the tax
+    saved each year by keeping the record at r instead of at the boundary."""
+    rows=[dict(case='charge_years',years=y,h=rho*y,breakeven_months=12*rho*y/tau,value_m='',block_rule='',boundary='',start='',
+               block='',sale_prob='',owner_loss_m='',tax_saved_m_per_year='',months='',record_after='') for y in (1,2,3,5,10)]
+    lam=tau/h
+    rows.append(dict(case='poisson',years='',h=h,breakeven_months=12/lam,value_m='',block_rule='',boundary=1-np.exp(-lam),start='',
+               block='',sale_prob='',owner_loss_m='',tax_saved_m_per_year='',months='',record_after=''))
+    A=np.exp(np.linspace(np.log(1e-5),0,20001))
+    for rule in ('block5','chosen'):
+        rb=scalar(model(v,k=k,h=h)['critical']) if rule=='block5' else float(np.max(model(v,a=A,k=k,h=h)['critical']))
+        for r in (0.,.5,.8,.9):
+            if r>=rb: continue
+            if rule=='block5':
+                m=model(v,k=k,h=h,r=r); a=.05; p=scalar(m['p']); g=a*p*(1-scalar(m['info'])-r); post=scalar(m['post'])
+            else:
+                m=model(v,a=A,k=k,h=h,r=r); gross=A*m['p']*(1-m['info']-r); j=int(np.argmax(gross)); a=A[j]; p=m['p'][j]; g=gross[j]; post=m['post'][j]
+            saved=tau*(rb-r)*v
+            rows.append(dict(case='boundary',years='',h=h,breakeven_months='',value_m=v,block_rule=rule,boundary=rb,start=r,block=a,sale_prob=p,
+                       owner_loss_m=g*v,tax_saved_m_per_year=saved,months=12*g*v/saved,record_after=post))
+    save('owner_timing',rows)
 @lru_cache(None)
 def grid03(mult):
     return [(name,*I.firms(f,mult,c)) for name,f,c in [('P','Partnerships',None),('S','S corporations',None),('C','S corporations',50e6)]]
@@ -138,7 +162,7 @@ def payments(label,mult=8,ere=I.E_RE,cap=3e11,op_tax='tot',tp=.159,ts=.231,**opt
         out.append(row)
     return out
 def run():
-    bysize(); block_choice()
+    bysize(); block_choice(); owner_timing()
     base_opts=[('reference',{}),('no_noise',dict(s=0)),('sd05',dict(s=.05)),('sd20',dict(s=.20)),('30_days',dict(days=30)),
          ('90_days',dict(days=90)),('cost25k',dict(k=.025)),('cost300k',dict(k=.3)),('cost0',dict(k=0)),('block1',dict(a=.01)),
          ('block20',dict(a=.2)),('h006',dict(h=.006)),('h024',dict(h=.024)),('start50',dict(r=.5)),('start80',dict(r=.8)),

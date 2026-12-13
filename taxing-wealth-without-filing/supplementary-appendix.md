@@ -576,6 +576,30 @@ Errors are $|R_1/(VX)-1|$ under the stated distributions, with \$1,000 participa
 
 An owner who can safely reduce an assessment by $uV$ saves $\tau uV$ a year if the tax binds. Ignoring sale risk, a binding offer costing 1 percent of value breaks even at a 9.8 percent excess for five years of savings discounted at 7 percent, or 2.8 percent for perpetual savings. Neither figure caps excess assessments for an owner unwilling to sell.
 
+
+**Voluntary reassessment and the threat of entry**
+
+An owner who knows that value has risen above the record can raise the record at once or wait to be found. Let the gap be $xV$. Declaring costs $\tau xV$ a year from now on. Waiting saves that tax until a bid arrives. If the bid finds the whole gap and is refused, the owner then pays the same tax and, in addition, the charge, worth $hxV$. With the bid $T$ years away, waiting gains
+
+$$\underbrace{\tau xVT}_{\text{tax deferred}} - \underbrace{hxV}_{\text{charge}},$$
+
+so the owner waits if $T > h/\tau$. The size of the asset and the size of the gap cancel. If bids arrive at a constant rate $\lambda$ and the owner discounts at a rate $\delta$, the gain from waiting is $xV(\tau - \lambda h)/(\delta + \lambda)$, and the owner waits if $1/\lambda > h/\tau$, whatever the discount rate. At the reference charge $h/\tau = 0.012/0.025$, or 5.8 months: declaring first pays only if a bid within the year is at least 87.5 percent likely. The horizon is proportional to the charge.
+
+
+Table: Table S5f. Waiting time below which an owner declares first
+
+| Years for which the charge is paid | Charge (% of the correction) | Waiting time (months) |
+|:------------------------------|--------------------:|--------------------:|
+| 1 | 0.6 | 2.9 |
+| 2 (reference) | 1.2 | 5.8 |
+| 3 | 1.8 | 8.6 |
+| 5 | 3.0 | 14.4 |
+| 10 | 6.0 | 28.8 |
+
+The charge therefore does two things. It pays bidders to look, and it gives owners a reason to correct first, as the companion notes (Demyanov 2026a, remark on the charge on path). The second works only against bids that are expected soon. The comparison above is the case most favorable to declaring: a bid that finds part of the gap, or that the owner can answer by selling a small block, costs the owner less.
+
+An owner can also raise the record only as far as the level at which no bid pays, one minus the entry threshold. For the \$1 billion firm that level is 85.4 percent of the estimate with a 5 percent block and 92.3 percent when the bidder chooses the block. Staying below it saves tax and exposes the owner to a bid, whose expected cost to the owner in the model of Section S6.1 is the bidder's gross gain. From a record of 80 percent that cost is \$0.6 million with a 5 percent block and \$0.8 million with a chosen block, against \$1.4 million and \$3.1 million a year of tax saved, so moving to that level pays only if the bid is expected within 5.5 and 2.9 months. The threat of entry therefore holds records near the level at which no bid pays where bidders arrive within months, and how fast they arrive is not modelled here. A lower entry threshold does not by itself bring records closer to value: with the block free, the bids that become profitable near the threshold are small purchases that cost the owner little.
+
 ## S6.3 Firm Size and Value
 
 Firm size comes from the Integrated Business Data of the Internal Revenue Service, which report, for each legal form, the number of returns, business receipts, and net income by size of business receipts (Luttrell, Treubert, and Parisi 2006). The classification by size of receipts is published for tax years 1998 to 2003, and we use the last. Table S6 gives the rows for S corporations and partnerships.
