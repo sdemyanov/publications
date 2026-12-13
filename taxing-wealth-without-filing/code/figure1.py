@@ -3,7 +3,8 @@
 # Appendix: participation premium 3 percent a year, entry cost K = 0.1, convenience of wealth held outside
 # omega(n) = 0.02*sqrt(n), holding return y = 7 percent, positions Pareto with tail 1.5 and minimum 1.
 #   Figure 1 (Section 5.2): amount held in covered form by position size at two tax rates.
-#   Figure 2 (Section 6.2): revenue by tax rate for claims that can and cannot leave the register.
+#   Figure 2 (Section 6.2): revenue by tax rate for claims that can leave the tax base and claims that
+#   remain covered.
 # Figure 3 (Section 7.3) uses the exit condition of that section: the participation premium that keeps a
 # firm when the tax replaces a 21 percent profit tax, by the share of the firm's value that can leave.
 #
@@ -62,7 +63,7 @@ for tau, col, lw in ((0.015, GREY, 1.4), (0.025, BLACK, 1.9)):
     ax.plot([wstar, wmax], [wstar - nbar, wmax - nbar], color=col, lw=lw, solid_capstyle="butt", zorder=3)
     ax.plot([wstar, wstar], [0, wstar - nbar], color=col, lw=0.7, ls=(0, (1, 2)), zorder=2)
     reg30 = 30 - nbar if 30 > wstar else 0.0
-    print(f"rate {tau:.3f}: reserve {nbar:.2f}, entry threshold {wstar:.2f}; "
+    print(f"rate {tau:.3f}: reserve {nbar:.2f}, participation threshold {wstar:.2f}; "
           f"in covered form at a position of 30: {reg30:.2f}, at 60: {60 - nbar:.2f}")
 n15, w15 = rule(0.015)
 n25, w25 = rule(0.025)
@@ -94,8 +95,8 @@ ax.plot(100 * ts, rev_stay, color=ORANGE, lw=1.5, ls=(0, (5, 2)), zorder=2)
 ax.plot(100 * ts, rev_leave, color=BLUE, lw=1.9, zorder=3)
 ax.plot([100 * ts[ipk]], [1.0], marker="o", ms=3.5, color=BLUE, zorder=4)
 ax.text(100 * ts[ipk], 1.045, f"peak at {100 * ts[ipk]:.1f}%", color=BLUE, fontsize=8, ha="center", va="bottom")
-ax.text(0.04, 0.99, "claims that\ncan leave", color=BLUE, fontsize=8, ha="left", va="top")
-ax.text(1.22, 0.30, "claims that cannot\nleave: price falls", color=ORANGE, fontsize=8, ha="left", va="top")
+ax.text(0.04, 1.10, "claims that\ncan leave the\ntax base", color=BLUE, fontsize=8, ha="left", va="top")
+ax.text(1.22, 0.30, "claims that\nremain covered", color=ORANGE, fontsize=8, ha="left", va="top")
 ax.set_xlim(-0.08, 3.12)
 ax.set_ylim(-0.04, 1.17)
 ax.set_xticks([0, 1, 2, 3])
@@ -103,9 +104,9 @@ ax.set_yticks([0, 0.5, 1.0])
 ax.set_yticklabels(["0", "0.5", "1"])
 ax.set_xlabel("Tax rate (% a year)")
 ax.set_ylabel("Revenue (highest in range = 1)")
-ax.set_title("Revenue peaks only where\nclaims can leave the register")
+ax.set_title("Revenue peaks only where\nclaims can leave the tax base")
 fig.savefig(out / "figure2.png")
-print(f"revenue from claims that can leave peaks at a rate of {100 * ts[ipk]:.2f}%")
+print(f"revenue from claims that can leave the tax base peaks at a rate of {100 * ts[ipk]:.2f}%")
 
 # Figure 3: the premium that keeps a firm, by the share of its value that can leave (Section 7.3).
 # A firm stays if p > m*[(1 - 0.21)*(y - g + tau)/(y - g) - 1], with tau = 2.5 percent.

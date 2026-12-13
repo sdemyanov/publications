@@ -9,7 +9,7 @@ A prospective buyer who bids too high may end up owning the asset. A buyer who b
 
 ## A single opportunity to bid
 
-The mechanism follows Section 3.2 and the two open-refusal papers cited there. The calculations below are independent. Let $V$ be the bidder’s expected value of the entire asset, conditional on the information available when deciding whether to bid. The register shows $rV$. The informed owner observes the realization $XV$, where $X>0$ and $E[X]=1$. An outsider offers $abV$ for fraction $a$ at a whole-asset valuation $bV>rV$. Participation costs $K$ regardless of outcome.
+The mechanism follows Section 3.2 and the two open-refusal papers cited there. The calculations below are independent. Let $V$ be the bidder’s expected value of the entire asset, conditional on the information available when deciding whether to bid. The register shows $rV$. The informed owner observes the realization $XV$, where $X>0$ and $E[X]=1$. An outsider offers $abV$ for fraction $a$ at a whole-asset valuation $bV>rV$. The bidder pays an entry cost $K$ regardless of outcome.
 
 Acceptance gives the bidder $a(X-b)V$. Refusal gives the bidder $h(b-r)V$, where $h$ is the present value of the finder’s charge per dollar of correction. Assume risk neutrality, a divisible common claim, no private benefits of control and a binding offer. Holding other costs of the two choices equal, the owner chooses the less costly transfer. Expected net profit per dollar of value is
 
@@ -104,7 +104,7 @@ At the reference cost and block size, a threshold as low as 2.5 percent for a \$
 
 A bidder who must buy the entire home faces a different downside. We set $a=1$ and use the off-market Zestimate median absolute percentage error of 7.22 percent [3] as a scale. For the lognormal experiment, solving $P(|1/X-1|\leq0.0722)=0.5$ gives $s=0.1069$. The denominator is the realized sale price. An algorithm’s error on homes that subsequently sold need not describe an informed buyer or a home that never sells. No separate volatility shock is added.
 
-### Table 3. Minimum shortfall for a whole-home bid, by participation cost
+### Table 3. Minimum shortfall for a whole-home bid, by bidder entry cost
 
 | Estimated value | \$250 | \$1,000 | \$5,000 |
 |:----------------|------:|--------:|--------:|
@@ -127,7 +127,7 @@ The fee assumption is unchanged. A dash means no profitable bid from zero. The w
 | \$1m home | 80% | No | 19.5 | 29.8 |
 | \$1m home | 100% | No | 7.2 | 17.8 |
 
-Errors are $|R_1/(VX)-1|$ under the stated distributions, with \$1,000 participation cost for homes. Sale and refusal use the same draw of $X$ as the error calculation. A pre-existing mark equal to the bidder’s estimate can still differ from the realized price.
+Errors are $|R_1/(VX)-1|$ under the stated distributions, with a \$1,000 bidder entry cost for homes. Sale and refusal use the same draw of $X$ as the error calculation. A pre-existing mark equal to the bidder’s estimate can still differ from the realized price.
 
 ## Overassessment
 
@@ -203,7 +203,7 @@ If half the initial property value is assessed at 90 percent and half at 110 per
 
 With level profits, listed corporate equity of \$38.833 trillion and profit-tax rates of 13.52 percent (approximately) and 21 percent, the new tax on listed companies alone adds \$402–480 billion net of \$425 billion replaced. The upper case adds \$75.5 billion from full assessment of an illustrative \$3.24 trillion in private C corporations. The lower case allows zero. This range preserves the two scenarios of the paper’s Table 2.
 
-The small-firm proxy for private C corporations omits large private issuers. It cannot identify an interior estimate. The calculation holds registration, investment and legal form fixed, excludes valuation costs from government receipts, and omits cross-claim price feedback. The finder’s charge goes to the bidder.
+The small-firm proxy for private C corporations omits large private issuers. It cannot identify an interior estimate. The calculation holds participation, investment and legal form fixed, excludes valuation costs from government receipts, and omits cross-claim price feedback. The finder’s charge goes to the bidder.
 
 \newpage
 

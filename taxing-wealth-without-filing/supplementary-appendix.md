@@ -431,7 +431,7 @@ A prospective buyer who bids too high may end up owning the asset. A buyer who b
 
 **A single opportunity to bid**
 
-The mechanism follows Section 3.2 of the paper and the two companion papers cited there (Demyanov 2026a, 2026b). The calculations below are independent of their numerical results. Let $V$ be the bidder’s expected value of the entire asset, conditional on the information available when deciding whether to bid. The register shows $rV$. The informed owner observes the realization $XV$, where $X>0$ and $E[X]=1$. An outsider offers $abV$ for fraction $a$ at a whole-asset valuation $bV>rV$. Participation costs $K$ regardless of outcome.
+The mechanism follows Section 3.2 of the paper and the two companion papers cited there (Demyanov 2026a, 2026b). The calculations below are independent of their numerical results. Let $V$ be the bidder’s expected value of the entire asset, conditional on the information available when deciding whether to bid. The register shows $rV$. The informed owner observes the realization $XV$, where $X>0$ and $E[X]=1$. An outsider offers $abV$ for fraction $a$ at a whole-asset valuation $bV>rV$. The bidder pays an entry cost $K$ regardless of outcome.
 
 Acceptance gives the bidder $a(X-b)V$. Refusal gives the bidder $h(b-r)V$, where $h$ is the present value of the finder’s charge per dollar of correction. Assume risk neutrality, a divisible common claim, no private benefits of control and a binding offer. Holding other costs of the two choices equal, the owner chooses the less costly transfer. Expected net profit per dollar of value is
 
@@ -545,7 +545,7 @@ Thresholds of 2.5 and 0.4 percent are what the cost of entry alone gives at the 
 A bidder who must buy the entire home faces a different downside. We set $a=1$ and use the off-market Zestimate median absolute percentage error of 7.22 percent, a nationwide figure (Zillow 2026), as a scale. For the lognormal experiment, solving $P(|1/X-1|\leq0.0722)=0.5$ gives $s=0.1069$. The denominator is the realized sale price. An algorithm’s error on homes that subsequently sold need not describe an informed buyer or a home that never sells. No separate volatility shock is added.
 
 
-Table: Table S5d. Minimum shortfall for a whole-home bid, by participation cost
+Table: Table S5d. Minimum shortfall for a whole-home bid, by bidder entry cost
 
 | Estimated value | \$250 | \$1,000 | \$5,000 |
 |:----------------|------:|--------:|--------:|
@@ -569,7 +569,7 @@ Table: Table S5e. Absolute error after one opportunity, percent of realized valu
 | \$1m home | 80% | No | 19.5 | 29.8 |
 | \$1m home | 100% | No | 7.2 | 17.8 |
 
-Errors are $|R_1/(VX)-1|$ under the stated distributions, with \$1,000 participation cost for homes. Sale and refusal use the same draw of $X$ as the error calculation. A pre-existing mark equal to the bidder’s estimate can still differ from the realized price.
+Errors are $|R_1/(VX)-1|$ under the stated distributions, with a \$1,000 bidder entry cost for homes. Sale and refusal use the same draw of $X$ as the error calculation. A pre-existing mark equal to the bidder’s estimate can still differ from the realized price.
 
 
 **Overassessment**
