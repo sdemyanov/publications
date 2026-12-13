@@ -45,6 +45,20 @@ def altcrit(v,s,a,k,h,d):
     z=np.linspace(-8.,5.,2001); vals=np.array([neg(zz) for zz in z]); j=vals.argmin()
     return max(0.,-minimize_scalar(neg,bounds=(z[max(0,j-1)],z[min(j+1,len(z)-1)]),method='bounded').fun)
 def scalar(x): return float(np.asarray(x))
+def block_choice(k=.1):
+    """The bidder picks the block. Entry pays iff the gap exceeds the minimum of the threshold over a;
+    for a given starting record r the block chosen maximizes expected profit a*p*(E[X|X<=x_p]-r)-k/v."""
+    A=np.exp(np.linspace(np.log(1e-5),0,20001)); rows=[]
+    for v in [100,1000,10000]:
+        m=model(v,a=A,k=k); j=int(np.argmax(m['critical']))
+        rows.append(dict(case='threshold',value_m=v,start='',block=A[j],sale_prob=m['p'][j],entry_gap=1-m['critical'][j],
+                 entry_gap_block5=1-scalar(model(v,k=k)['critical']),bid='',record='',record_block5=''))
+    for v,r in [(1000,0.),(1000,.5),(1000,.8),(1000,.9),(10000,.95)]:
+        m=model(v,a=A,k=k,r=r); profit=A*m['p']*(1-m['info']-r)-k/v; j=int(np.argmax(profit))
+        assert profit[j]>0
+        rows.append(dict(case='outcome',value_m=v,start=r,block=A[j],sale_prob=m['p'][j],entry_gap='',entry_gap_block5='',
+                 bid=m['bid'][j],record=m['post'][j],record_block5=scalar(model(v,k=k,r=r)['post'])))
+    save('block_choice',rows)
 def bysize():
     out=[]; sH=home_sd()
     for kind,values,ka in [('company',[5,7.5,10,20,50,100,1000,10000],[(.1,.05),(.025,.05),(.3,.05),(.1,.01),(.1,.2)]),
@@ -124,7 +138,7 @@ def payments(label,mult=8,ere=I.E_RE,cap=3e11,op_tax='tot',tp=.159,ts=.231,**opt
         out.append(row)
     return out
 def run():
-    bysize()
+    bysize(); block_choice()
     base_opts=[('reference',{}),('no_noise',dict(s=0)),('sd05',dict(s=.05)),('sd20',dict(s=.20)),('30_days',dict(days=30)),
          ('90_days',dict(days=90)),('cost25k',dict(k=.025)),('cost300k',dict(k=.3)),('cost0',dict(k=0)),('block1',dict(a=.01)),
          ('block20',dict(a=.2)),('h006',dict(h=.006)),('h024',dict(h=.024)),('start50',dict(r=.5)),('start80',dict(r=.8)),

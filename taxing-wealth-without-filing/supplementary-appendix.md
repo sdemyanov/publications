@@ -236,9 +236,9 @@ The assessment system itself is specified in Demyanov (2026a, 2026b). This subse
 
 *Example.* Take a family company on the register at \$100 million. If the company has grown, the family raises the value by saying so and pays the tax on it. If the family thinks the company is worth less, it offers 5 percent of it, irrevocably and to anyone, at an \$80 million valuation; if nobody buys within the window, the register falls to \$80 million. If an outside investor thinks the company is worth more, she bids for 5 percent at a \$120 million valuation with the money in escrow; if the family refuses, the register rises to \$120 million and the family pays her the finder's charge on the extra \$20 million. At no point is anyone forced to sell.
 
-Open-refusal assessment is a system with several parts, not a single rule. Table S8 lists the parts and where each is developed.
+Open-refusal assessment is a system with several parts, not a single rule. Table S2 lists the parts and where each is developed.
 
-Table: Table S8. Open-refusal assessment: components and where they are developed
+Table: Table S2. Open-refusal assessment: components and where they are developed
 
 | Component | Role | Developed in |
 |:-----------------|:----------------------------------------|:------------------------------------|
@@ -367,10 +367,10 @@ Earlier versions of the paper organized its results around six properties of the
 
 Existing approaches deliver some of the six properties, but none starts from endogenous participation. A compulsory net-worth tax (Saez and Zucman 2019) attempts broad coverage and has graduated statutory rates, but most of its base rests on taxpayer disclosure, so assessment is only partly automatic and effective progressivity is limited by evasion; the pre-repeal European wealth taxes show the result, with self-reported bases that eroded. A tax on corporate stock paid in shares (Saez and Zucman 2022) has automatic assessment and intermediary collection for listed companies, but it takes the base as given and covers one claim class. Property and cadastral taxes are compulsory, cover one class, and rely on government appraisal. Declared-value designs (Harberger 1965; Posner and Weyl 2018) are self-assessed and enforce the declaration through forced sale. Realization-based capital income taxes use withholding only in part and are not neutral across legal forms. None of these treats participation as the owner's choice (P1) or derives coverage from it (P2); the present design starts from that choice and obtains automatic assessment (P3) through open-refusal assessment and intermediary collection (P4) through claim-attached enforcement.
 
-Table S2 codes existing approaches against the six properties. Entries are coded relative to the paper's definitions and are necessarily stylized for heterogeneous legal systems and proposals.
+Table S3 codes existing approaches against the six properties. Entries are coded relative to the paper's definitions and are necessarily stylized for heterogeneous legal systems and proposals.
 
 
-Table: Table S2. Benchmark comparison of existing approaches
+Table: Table S3. Benchmark comparison of existing approaches
 
 | Architecture | P1 Endogenous participation | P2 Asymptotic coverage | P3 Automatic assessment | P4 Intermediary collection | P5 Effective progressivity | P6 Restricted neutrality |
 |:----------------------|:------------|:------------|:--------------|:--------------|:--------------------|:------------|
@@ -402,9 +402,9 @@ The aggregate covered base for the Pareto distribution is
 
 $$B(\tau) = 3\,[w^*(\tau)]^{-1/2} - \bar{n}(\tau)\,[w^*(\tau)]^{-3/2}.$$
 
-Revenue is $\mathcal{R}(\tau) = \tau\,B(\tau)$. Table S3 reports illustrative values; $\mathcal{R}^*$ denotes maximal revenue.
+Revenue is $\mathcal{R}(\tau) = \tau\,B(\tau)$. Table S4 reports illustrative values; $\mathcal{R}^*$ denotes maximal revenue.
 
-Table: Table S3. Stylized simulation: reserve, threshold, base, and revenue
+Table: Table S4. Stylized simulation: reserve, threshold, base, and revenue
 
 | $\tau$ | $\Delta(\tau)$ | $\bar{n}(\tau)$ | $w^*(\tau)$ | $B(\tau)/B(0)$ | $\mathcal{R}(\tau)/\mathcal{R}^*$ |
 |:------|:------|:------|:------|:------|:------|
@@ -466,13 +466,14 @@ The threshold compares the register with the bidder’s estimate. It gives neith
 
 For illustration let $\log X\sim N(-s^2/2,s^2)$. If $z=\Phi^{-1}(p)$, the conditional mean in the entry condition is $\Phi(z-s)/p$. The reference experiment uses a 5 percent block, a fixed cost of \$100,000 and a finder’s charge of 0.6 percent a year paid for two discounted years in expectation, so $h=0.012$. These are scenario inputs. The experiment assumes a known cost and no additional signal between entry and bidding.
 
-We use $s=0.10$ as a scale for disagreement. In a 2010–16 sample, Agarwal et al. (2023) report a mean coefficient of variation of 10 percent across fund families valuing the same private security in the same quarter. The sample concerns venture investments. Disagreement can reflect stale marks, and investors may share errors. It does not identify a bidder’s conditional error.
+We use $s=0.10$ as a scale for disagreement. In a 2010–18 sample, Agarwal et al. (2023, Table I) report that the standard deviation of prices across fund families valuing the same private security in the same quarter averages 9.6 percent of the mean price, about 10 percent. The sample concerns venture investments. Disagreement can reflect stale marks, and investors may share errors. It does not identify a bidder’s conditional error.
 
 **Figure S1.** A fixed cost falls relative to value as the asset grows
 
 ![](valuation/entry.png)
 
-Table: Table S4a. Minimum shortfall for profitable entry, percent of estimated value
+
+Table: Table S5a. Minimum shortfall for profitable entry, percent of estimated value
 
 | Equity value | $s=5\%$ | $s=10\%$ | $s=20\%$ | 30 days | 90 days |
 |:-------------|--------:|---------:|---------:|--------:|--------:|
@@ -502,7 +503,8 @@ when entry pays. Otherwise the record remains at $rV$. A bidder observes the reg
 
 Suppose the bidder values a company at \$1 billion and the register shows \$800 million. At the reference parameters the 20 percent shortfall exceeds the 14.6 percent entry threshold. The optimal offer is \$44.54 million for 5 percent, implying a valuation of \$890.78 million. The owner accepts with probability 19.35 percent. The register then shows \$804.54 million. Refusal raises it to \$890.78 million. The probability-weighted mean of those two records is \$874.09 million.
 
-Table: Table S4b. How block size affects a \$1 billion firm
+
+Table: Table S5b. How block size affects a \$1 billion firm
 
 | Block | Gap for entry | Sale given entry | Mean from zero |
 |:------------------|--------------:|---------------------------:|----------------------:|
@@ -511,6 +513,22 @@ Table: Table S4b. How block size affects a \$1 billion firm
 | 20% | 19.4% | 5.7% | 76.5% |
 
 Each row fixes the permitted block exogenously. A smaller block limits the bidder’s exposure, but the owner can avoid the charge by selling a smaller stake. A successful small purchase moves the record less. For a 5 percent block the expected record starts at 60.1 percent from zero but reaches 87.4 percent from an initial 80 percent. The probability of sale comes from the owner’s assumed decision, not from observed bids.
+
+
+**When the bidder chooses the block**
+
+Where an asset has a single owner, the companion lets the bidder pick the block and sets no minimum; for an asset with several holders it treats the block share as a parameter of the rules (Demyanov 2026a, Lemma 2$'$ and the rule on what a bid buys). With a free choice, entry pays whenever the shortfall exceeds the smallest threshold over $a$. A smaller block lowers selection risk, because the owner sells a small stake at almost any price, and raises the cost term, which contains $K/(aV)$. The block that minimizes the threshold shrinks as the firm grows, and both terms shrink with it.
+
+
+Table: Table S5c. Entry threshold when the bidder chooses the block
+
+| Equity value | Threshold at a 5% block | Block chosen | Threshold | Sale given entry |
+|:-------------|----------:|----------:|----------:|----------:|
+| \$100 million | 23.9% | 2.51% | 23.2% | 32.3% |
+| \$1 billion | 14.6% | 0.38% | 7.7% | 76.0% |
+| \$10 billion | 13.7% | 0.087% | 2.7% | 93.2% |
+
+With the block free, the threshold falls toward zero as value grows. It remains a condition for bidding. Near the threshold the block chosen is small, the owner usually sells, and a sale moves the record only in proportion to the share sold. For a \$10 billion firm recorded at 95 percent of the estimate, the most profitable bid is for 0.2 percent of the firm, is accepted with probability 86 percent and leaves an expected record of 95.3 percent. Farther from the threshold the bidder asks for more. From a record of zero the most profitable block is about 30 percent of a \$1 billion firm, and the expected record after one opportunity is 78 percent of the estimate, against 60 percent with a 5 percent block. From a record of 80 percent the two are close, at 86 and 87 percent. Whether a sequence of small bids closes the remaining gap is part of the open question of repeated entry (Section S6.7).
 
 
 **Which assumptions drive the result?**
@@ -526,7 +544,8 @@ Thresholds of 2.5 and 0.4 percent are what the cost of entry alone gives at the 
 
 A bidder who must buy the entire home faces a different downside. We set $a=1$ and use the off-market Zestimate median absolute percentage error of 7.22 percent, a nationwide figure (Zillow 2026), as a scale. For the lognormal experiment, solving $P(|1/X-1|\leq0.0722)=0.5$ gives $s=0.1069$. The denominator is the realized sale price. An algorithm’s error on homes that subsequently sold need not describe an informed buyer or a home that never sells. No separate volatility shock is added.
 
-Table: Table S4c. Minimum shortfall for a whole-home bid, by participation cost
+
+Table: Table S5d. Minimum shortfall for a whole-home bid, by participation cost
 
 | Estimated value | \$250 | \$1,000 | \$5,000 |
 |:----------------|------:|--------:|--------:|
@@ -538,7 +557,8 @@ Table: Table S4c. Minimum shortfall for a whole-home bid, by participation cost
 
 The fee assumption is unchanged. A dash means no profitable bid from zero. The whole-home outcome depends on the lowest 1.19 percent of the bidder’s value distribution. The median error cannot establish that tail. For example, with a common coefficient of variation of 10 percent, the costless threshold is 23.2 percent under a lognormal distribution but 43.6 percent if 5 percent of outcomes are at $0.564$ and the remainder at $1.023$ times the estimate. These are sensitivity cases.
 
-Table: Table S4d. Absolute error after one opportunity, percent of realized value
+
+Table: Table S5e. Absolute error after one opportunity, percent of realized value
 
 | Asset | Initial record / estimate | Bid? | Median | 90th percentile |
 |:------|--------------------------:|:----:|-------:|----------------:|
@@ -558,10 +578,11 @@ An owner who can safely reduce an assessment by $uV$ saves $\tau uV$ a year if t
 
 ## S6.3 Firm Size and Value
 
-Firm size comes from the Integrated Business Data of the Internal Revenue Service, which report, for each legal form, the number of returns, business receipts, and net income by size of business receipts (Luttrell, Treubert, and Parisi 2006). The classification by size of receipts is published for tax years 1998 to 2003, and we use the last. Table S5 gives the rows for S corporations and partnerships.
+Firm size comes from the Integrated Business Data of the Internal Revenue Service, which report, for each legal form, the number of returns, business receipts, and net income by size of business receipts (Luttrell, Treubert, and Parisi 2006). The classification by size of receipts is published for tax years 1998 to 2003, and we use the last. Table S6 gives the rows for S corporations and partnerships.
 
 
-Table: Table S5. S corporations and partnerships by size of business receipts, tax year 2003
+
+Table: Table S6. S corporations and partnerships by size of business receipts, tax year 2003
 
 | Business receipts | S corp.: returns | S corp.: receipts | S corp.: net income | Partn.: returns | Partn.: receipts | Partn.: net income |
 |:------------------|:----------|:----------|:----------|:----------|:----------|:----------|
@@ -591,7 +612,8 @@ Five steps turn the table into a distribution of firm values.
 
 With an initial entry of zero, the model produces a profitable bid above \$11.95 million under the reference assumptions. This cutoff follows from $K/(apE[X\mid X\leq x_p])$. A recorded issuance, sale or higher owner declaration can give a smaller firm a positive assessment even without a bid.
 
-Table: Table S6. Share of estimated equity value recorded after one opportunity
+
+Table: Table S7. Share of estimated equity value recorded after one opportunity
 
 | Firm size | Weight | From zero | From 50% | From 80% |
 |:----------|-------:|----------:|---------:|---------:|
@@ -606,7 +628,8 @@ The bins retain the earlier cutoffs for comparison. Starting ratios are imposed 
 
 ## S6.5 Sensitivity
 
-Table: Table S7. Changes to one input at a time
+
+Table: Table S8. Changes to one input at a time
 
 | Input varied independently | Record from zero | Top-up (\$bn/year) |
 |---|---:|---:|
@@ -639,6 +662,7 @@ The older IRS distribution measures size by receipts. This can understate the va
 
 *Valuation and credit.* S corporations and operating partnerships are valued at eight times net income. Real estate partnerships are valued at book assets times the equity share of nonfinancial noncorporate real estate, $1-5234/17293.6$ (Financial Accounts, B.104). Within each class we distribute value and taxable income in proportion to size using Section S6.3. Partnerships with nonpositive assets retain their starting ratio. All owners count. The assumed credits are 15.9 percent of partnership income less deductions (Cooper et al. 2016) and 23.1 percent of S corporation net income (Goodman, White and Whitten 2024), with negative cell income set to zero.
 
+
 Table: Table S9. Annual top-ups after the credit, billions of dollars
 
 | Business form | From zero | From 50% | From 80% | Full value |
@@ -651,6 +675,7 @@ Table: Table S9. Annual top-ups after the credit, billions of dollars
 For each possible recorded ratio $q$ after the bid, apply $y[\tau qV-T]_+/(y+\tau)$ before averaging, as in Section 7.1 of the paper. Here $T$ is the owners’ income tax on the business, $y=7\%$ and $\tau=2.5\%$. This convention capitalizes the shortfall holding the dollar assessment gap fixed. Keeping $q$ fixed instead replaces the denominator by $y+\tau q$ and gives totals of \$64.6, \$88.8, \$114.0 and \$144.7 billion.
 
 The first column is an experiment with no prior records and one opportunity per firm. It is not a revenue floor. With fresh, exact valuations for a randomly chosen half of each group and the rest starting from zero, the first convention gives \$102.4 billion. Actual frequencies and selection into financing are unknown. The property partnership charge is sensitive to ownership structure.
+
 
 Table: Table S10a. Annual top-ups under other assumptions (\$ billion)
 
@@ -686,6 +711,7 @@ $$
 $$
 
 Apply the same ratio to every property in the wider count of the paper’s Table 2, using \$53.32 trillion, $t_0=352.3/38{,}800$, $y=7\%$ and $\tau=2.5\%$ (Section 7.1 of the paper). The last column adds the net corporate replacement and excludes the separate business top-ups in Table S9.
+
 
 Table: Table S10b. Net additional annual receipts, billions of dollars
 

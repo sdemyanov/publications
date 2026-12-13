@@ -140,3 +140,18 @@ for label, other in [("Corporate replacement", 0), ("With business top-ups", top
                      ("Including property minimum", topup + (RE + MORT)*cf)]:
     lo, hi = [x-T+other for x in corp]
     print(f"{label}: ${lo:.3f}-${hi:.3f}T = {100*lo/IIT:.1f}-{100*hi/IIT:.1f}% of individual income tax receipts")
+
+# Unlisted corporations when the register carries no value: the firm pays neither the corporate
+# income tax nor the value tax, so its price rises by k/(1-k). Table 2's price column for that row
+# runs from the fall at full assessment to this rise.
+rise = lambda k: 1 / (1 - k) - 1
+print(f"\nunlisted corporations, price change: full assessment {100*price(k_stat):.1f}% to {100*price(k_eff):.1f}%; "
+      f"no value on the register +{100*rise(k_eff):.1f}% to +{100*rise(k_stat):.1f}%")
+print(f"one-time change in directly held corporate stock: listed -${-price(k_stat)*EQ:.2f}T to -${-price(k_eff)*EQ:.2f}T; "
+      f"unlisted at full assessment -${-price(k_stat)*UC:.2f}T to -${-price(k_eff)*UC:.2f}T, "
+      f"with no value on the register +${rise(k_eff)*UC:.2f}T to +${rise(k_stat)*UC:.2f}T")
+# Lower end of the federal balance when listed corporations pay only part of the corporate income
+# tax receipts (nothing collected from unlisted corporations). Illustrative shares, not estimates.
+for share in (1.0, 0.8, 0.6):
+    print(f"listed corporations pay {100*share:.0f}% of receipts: effective rate {100*share*T/(y*M+share*T):.1f}%, "
+          f"net addition ${t*(y*M+share*T)/(y+t)-T:.3f}T")
