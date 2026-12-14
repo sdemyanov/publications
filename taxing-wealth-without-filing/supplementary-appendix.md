@@ -292,7 +292,7 @@ In delinquency enforcement, the registry-supervised sale is an open offer with a
 
 *Proof.* Liability is computed register by register from the assessed value and any visible attached senior claims. Because fixed nominal liabilities and general unsecured liabilities are not deductible, the system does not need to determine how borrowed funds were used. $\square$
 
-**Corollary S2 (No-filing implementation).** On claim classes with a positive net participation advantage (Corollary 1) above the participation threshold (Theorem 2), where a third-party-verifiable assessment rule exists (Proposition S5) and collection without a return is feasible (Proposition S6), tax liability on the covered direct base can be assessed and collected without taxpayer filing, self-reporting, calculation, or remittance. $\square$
+**Corollary S2 (No-filing implementation).** On claim classes with a positive net participation advantage (Corollary 1) above the participation threshold (Theorem 2), where a third-party-verifiable assessment rule exists (Proposition S5) and collection without a return is feasible (Proposition S6), tax liability on the covered direct base can be assessed and collected without the owner filing a wealth return or calculating the tax. $\square$
 
 **Remark (Endogenous participation as voluntary participation).** The tax architecture exhibits endogenous participation if agents voluntarily choose covered form whenever its private value exceeds that of the best non-covered alternative. In mechanism-design language, covered-form choice satisfies voluntary participation (individual rationality).
 
@@ -805,7 +805,7 @@ Cooper, M., McClelland, J., Pearce, J., Prisinzano, R., Sullivan, J., Yagan, D.,
 
 DeCarlo, R. and Shumofsky, N., 2019. Partnership returns, tax year 2017. *Statistics of Income Bulletin*, Fall 2019. Internal Revenue Service.
 
-Damodaran, A., 2026. Risk measures by market cap class (US). Data as of January 2026. Stern School of Business, New York University. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/mktcaprisk.html.
+Damodaran, A., 2026. Risk measures by market cap class (US). Data as of January 2026. Stern School of Business, New York University. <https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/mktcaprisk.html>.
 
 Demyanov, S., 2026a. Valuation by open refusal. Working paper. Available at SSRN: https://ssrn.com/abstract=7685778.
 
