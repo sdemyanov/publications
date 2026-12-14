@@ -24,7 +24,7 @@ This paper studies the limiting case of that logic: a wealth tax that requires n
 
 Households hold much of their wealth in assets that can yield passive income in dollars, such as shares, bonds, deposits, and rental property. The payer needs to know whom to pay, and the owner needs to be able to prove the right to collect if someone else claims it. Records kept by issuers, banks, and public registries help establish that right (de Soto 2000; Arruñada 2003, 2012). Participation has a private benefit. The legal and financial institutions that make ownership visible to the tax authority are also those that allow owners to secure income, transfer rights, and use wealth as collateral. The tax reduces that benefit.
 
-Registration also makes decentralized assessment possible. By making the existence of a claim, its relevant characteristics, and its recorded value visible to potential bidders, the register allows outsiders to identify and challenge undervaluation through binding bids. Registration thus serves three functions at once: it protects the owner's right, it makes independent market assessment possible, and it allows the tax liability to be determined automatically and collected.
+Registration serves three functions. It protects the owner's rights, enables independent assessment by making claims and their characteristics visible to potential bidders, and provides the information needed to determine and collect the tax.
 
 The design requires no exhaustive list of taxable assets. The reach of the tax depends on the economic demand for enforceable ownership. Any new asset capable of generating passive income creates an incentive to establish and protect the right to that income. Wherever this leads to registration, the same assessment and collection mechanism can apply.
 
@@ -149,7 +149,7 @@ Collection at the issuer has three consequences that later sections use.
 
 ## 3.2 Valuation
 
-Listed securities are valued at the exchange price. For other covered claims, the paper adopts the open-refusal assessment mechanism developed in Demyanov (2026a, 2026b). The mechanism requires that potential bidders can discover a registered claim, inspect its relevant characteristics and current assessment, and submit a binding bid. These requirements are independent of the asset class. Registration alone does not make this information public: the register must give potential bidders access to the existence of the claim, its relevant characteristics, and its assessed value, though not necessarily to the identity of its owner. For private companies above a size threshold, a short certified abstract of accounts, the disclosure floor of Table S2, provides the characteristics.
+Listed securities are valued at the exchange price. For other covered claims, the paper adopts the open-refusal assessment mechanism developed in Demyanov (2026a, 2026b). Regardless of asset class, the register must allow potential bidders to discover a claim, inspect its relevant characteristics and current assessment, and submit a binding bid. The owner's identity need not be disclosed. For private companies above a size threshold, a certified summary of accounts provides the required financial information (Table S2).
 
 The assessed value starts at zero and changes only in response to five events:
 
@@ -197,7 +197,7 @@ Title dependence measures the share of a claim's per-dollar value that depends o
 
 Normalize full potential per-dollar value of a claim to one. The share $(1-z)$ is title-independent and is realized regardless of legal form. The share $z$ is title-dependent and is realized only to the extent that ownership is legally verifiable. Let $y > 0$ denote the annualized pre-tax holding return on the underlying claim — the annual return per dollar of assessed value before tax, encompassing cash flows (dividends, rent, interest), expected capital gains, and any other sources of holding-period return. Throughout, $y$ is a real return, measured net of inflation.
 
-A covered claim returns $r_R(\tau, z, q) = y\,[(1-z) + z\,\Gamma_R(q)] - \tau$ a year, and the best non-covered alternative returns $r_N(z, q) = y\,[(1-z) + z\,\Gamma_N(q)]$. Here $\Gamma_R(q)$ and $\Gamma_N(q)$ are the expected fractions of the title-dependent share that the owner realizes in covered and in non-covered form. They are expectations over enforcement, transfer, collateral, and recovery states. "Non-covered" means not covered in the sense of Section 2: not registered at all, held in a non-qualifying registry, deregistered, or held through a legal or contractual position that replicates a covered claim without being one. The tax is subtracted as an annual rate on assessed value, so both returns are in the same units.
+A covered claim returns $r_R(\tau, z, q) = y\,[(1-z) + z\,\Gamma_R(q)] - \tau$ a year, and the best non-covered alternative returns $r_N(z, q) = y\,[(1-z) + z\,\Gamma_N(q)]$. Here $\Gamma_R(q)$ and $\Gamma_N(q)$ are the expected fractions of the title-dependent share that the owner realizes in covered and in non-covered form. They are expectations over enforcement, transfer, collateral, and recovery states. Institutional quality depends, among other things, on the cost, speed, accuracy, and impartiality of dispute resolution and the effectiveness of enforcement. Legal expenses and delays reduce the present value of recovery, while errors and bias reduce the probability that a rightful claim will be upheld. "Non-covered" means not covered in the sense of Section 2: not registered at all, held in a non-qualifying registry, deregistered, or held through a legal or contractual position that replicates a covered claim without being one. The tax is subtracted as an annual rate on assessed value, so both returns are in the same units.
 
 The net participation advantage is the difference between the two:
 
@@ -576,17 +576,17 @@ The model is contradicted if, among comparable positions, the size below which p
 
 # 9. Conclusion
 
-A wealth tax can be assessed without requiring owners to declare their wealth. Much of wealth is held in assets that generate passive income. To secure their right to that income, owners rely on records maintained by issuers, financial institutions, and public registries. The same records that protect ownership can provide the information needed to assess and collect a tax.
+The central difficulty of wealth taxation is often framed as a problem of discovering what people own and what it is worth. This paper suggests that much of the information needed to solve that problem arises from the economic interests of owners themselves. The institutions that protect property rights can also support independent valuation and tax collection.
 
-Registration also makes decentralized valuation possible. Where market prices are unavailable, open-refusal assessment allows outside bidders to challenge recorded values without compelling owners to sell. The mechanism applies to any separately registered, transferable right for which bidders have sufficient information, including forms of wealth that do not yet exist.
+This changes the nature of the constraint on taxation. When liability is determined from ownership records, the government's ability to tax wealth depends in part on the value of participating in the institutions it provides.
 
-The central behavioral question is therefore participation. In the benchmark model, when the annual benefit of participation exceeds the tax rate, the amount held outside the base remains bounded as a position grows, and the covered share approaches one. A higher rate raises the threshold for participation. This prediction can be tested using registration and renewal records, separately from changes in asset prices.
+The distinction between capitalization and exit is equally important. A substantial decline in asset prices can coexist with rising tax revenue. What limits revenue from mobile claims is the ability of owners and issuers to preserve their economic benefits outside the taxed jurisdiction.
 
-The U.S. illustration sets the rate at 2.5 percent, close to the rate at which inflation erodes fixed-dollar claims. With participation, investment, and business form held fixed and profits constant, replacing the corporate income tax with a tax on corporate equity adds \$0.4 to \$0.6 trillion a year to federal revenue. A property-tax minimum at the same rate, with existing property taxes credited, adds about \$0.6 trillion for states and localities under nationwide adoption and full assessment.
+The U.S. illustration suggests that the fiscal stakes are substantial. Establishing how much of that potential can be realized requires better evidence on the value of participation across jurisdictions, the mobility of corporate value, and the accuracy of assessments for infrequently traded assets.
 
-The principal uncertainties are how closely assessed values track market prices and how much wealth would leave the covered base. The revenue-maximizing rate remains an empirical question.
+The value of property rights depends in part on whether their holders can obtain just decisions at reasonable cost, without undue delay, and have those decisions enforced. To the extent that improvements in the administration of justice make participation more attractive relative to available alternatives, they can expand the tax base at a given rate.
 
-The broader implication is that the institutions owners rely on to secure the economic benefits of wealth can also provide the infrastructure for taxing it.
+The power of the state to tax wealth ultimately rests on its ability to protect it.
 
 
 # Appendix A. Proofs
