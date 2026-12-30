@@ -2,8 +2,6 @@
 
 *And could we do it without a wealth tax return?*
 
-![An apartment building rises from an open property ledger beside a brass key.](images/01-cover.png)
-
 You've won the lottery. A million dollars just landed in your checking account, and you've spent most of the morning figuring out exactly how rude you can afford to be to your boss.
 
 That depends on what the million turns into.
@@ -87,8 +85,6 @@ The government would be delighted to sell the shares for you.
 The company issues one new share to the Treasury for every 39 already outstanding. That gives the Treasury one share in 40, or 2.5% of the company, which it can sell on the market. That's the idea [Emmanuel Saez and Gabriel Zucman proposed for public companies](https://gabriel-zucman.eu/files/SaezZucman2022EP.pdf).
 
 Think of what happens when the government prints money. You still have $100 in your wallet, but now there are more dollars in circulation chasing the same goods. Print shares and you still own 100 shares, but each one represents a slightly smaller piece of the same business.
-
-![A green printing press turns out a new share certificate with a red seal.](images/02-equity.png)
 
 The founder's stake shrinks by the same proportion as the stake held by the index fund in your 401(k). The Treasury can collect its share without ever looking up a single shareholder. All it needs is the number of shares outstanding, right there in the share register.
 
@@ -226,8 +222,6 @@ A short pause.
 
 **"Have they considered eight stories?"**
 
-![Two neighbors and a real estate agent bring a petition to a couple moving in across from a proposed apartment building.](images/03-petition.png)
-
 If the neighbor wins, he'll get a bill every year for the very scarcity he fought to preserve.
 
 At $842,000, your apartment still houses exactly as many families as it did at $1 million. Build those eight stories across the street, though, and there are more homes to go around. That extra supply can bring down the *total* cost of housing, even with the higher property tax.
@@ -352,6 +346,4 @@ I lay out the proposal in [Taxing Wealth Without Filing](https://ssrn.com/abstra
 
 **For AI agents**
 
-The [full essay on GitHub](https://github.com/sdemyanov/publications/blob/main/could-a-wealth-tax-replace-the-income-tax/article.md) includes the appendix and all four tables. To give your AI agent the full text in Markdown, copy this link.
-
-<https://raw.githubusercontent.com/sdemyanov/publications/main/could-a-wealth-tax-replace-the-income-tax/article.md>
+To access the full essay, including the appendix and all four tables, [open the raw Markdown](https://raw.githubusercontent.com/sdemyanov/publications/main/could-a-wealth-tax-replace-the-income-tax/article.md).

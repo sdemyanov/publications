@@ -11,7 +11,6 @@ Sergey Demyanov's Substack essay follows a lottery winner from a missing rent ch
 | File | Contents |
 | --- | --- |
 | [article.md](article.md) | Complete essay, appendix, four tables and sources |
-| [images/](images/) | Cover and two illustrations |
 | [Research paper](../taxing-wealth-without-filing/paper.md) | *Taxing Wealth Without Filing* |
 | [Supplementary appendix](../taxing-wealth-without-filing/supplementary-appendix.md) | Model details and assumptions |
 | [Calculation code](../taxing-wealth-without-filing/code/prices_and_collections.py) | Price and revenue calculations behind the research paper |
