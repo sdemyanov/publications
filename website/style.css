@@ -72,3 +72,6 @@ footer{margin-top:.5rem}footer div{gap:1rem}.minor h3{font-size:1.2rem}}
 .item:target h3{border-left:3px solid var(--link);padding-left:.8rem}
 .by a,.text a[href*="linkedin.com"]{color:inherit;text-decoration-color:#aacbc3}
 @media(max-width:680px){.jump{grid-template-columns:1fr;gap:1rem}.item .abstract p{font-size:1.1rem}nav{gap:1.25rem}.links{row-gap:.65rem}}
+.links a.pdf{font-weight:650;border-bottom-color:var(--link)}
+.links a.pdf::before{content:"↓";margin-right:.32em}
+.text pre{font: .85rem/1.5 monospace;background:#f1f5f3;padding:1rem;overflow-wrap:normal;white-space:pre}

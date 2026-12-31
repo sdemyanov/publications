@@ -4,7 +4,7 @@ from urllib.parse import urlparse,unquote
 import json, re
 out=Path('dist')
 sm=etree.parse(str(out/'sitemap.xml')).xpath('//*[local-name()="loc"]/text()')
-assert len(set(sm))==13
+assert len(set(sm))==16
 for url in sm:
  p=out/urlparse(url).path.lstrip('/')/'index.html'
  h=html.fromstring(p.read_bytes(),parser=html.HTMLParser(encoding='utf-8'))
@@ -12,8 +12,8 @@ for url in sm:
  assert h.xpath('//header/a[@class="name"]/@href')==['https://www.linkedin.com/in/sergey-demyanov/']
  assert h.xpath('//nav/a/text()')==['All','Essays','Research Papers']
  if url.endswith('/research/'):
-    assert len(h.xpath('//div[@class="abstract"]'))==6
-    assert len(h.xpath('//a[text()="Full text"]'))==3
+    assert len(h.xpath('//div[@class="abstract"]'))==9
+    assert len(h.xpath('//a[text()="Full text"]'))==6
     for block in h.xpath('//div[@class="abstract"]'):
         path=block.getparent().xpath('./h3/a/@href')[0]
         txt=(out/path.strip('/')/'text.md').read_text().split('## Abstract\n')[1].split('\n**JEL')[0].replace(chr(92)+'$', '$')
@@ -36,6 +36,13 @@ for url in sm:
  print(urlparse(url).path, len(h.xpath('//table')),len(h.xpath('//math')),len(h.xpath('//a')))
  if h.xpath('//article'):
     abstract_only='Abstract only' in h.xpath('//div[@class="crumb"]')[0].text_content()
+    pdf=h.xpath('//article//a[@download]/@href')
+    assert len(pdf)==int(not abstract_only)
+    if pdf:
+        assert urlparse(url).path in (out/'llms-full.txt').read_text()
+        assert h.xpath('//meta[@name="citation_pdf_url"]/@content')==['https://demyanov.net'+pdf[0]]
+    assert (p.parent/'text.txt').read_text(encoding='utf-8-sig') in (out/'llms-full.txt').read_text()
+    if '/research/' in url: assert (p.parent/'text.txt').read_text(encoding='utf-8-sig') in (out/'research/full-text.txt').read_text()
     min_bytes=1100 if abstract_only else 16000
     assert len(h.xpath('//div[@class="text"]')[0].text_content())>min_bytes*.5
     if (Path('content/papers')/(p.parent.name+'.md')).exists():
@@ -49,7 +56,14 @@ for url in sm:
  for href in h.xpath('//@src | //@href | //meta[@name="citation_pdf_url"]/@content'):
     if href.startswith('https://demyanov.net/'):
         assert (out/urlparse(href).path.lstrip('/')).exists(),href
-assert len(list(out.rglob('*.pdf')))==3
+assert len(list(out.rglob('*.pdf')))==10
 assert len(list(out.rglob('*.png')))==4
 assert all(not p.is_symlink() and not p.name.startswith('.') for p in out.rglob('*'))
 assert 'Allow: /' in (out/'robots.txt').read_text()
+
+assert len(list(out.rglob('text.md')))==13
+for slug in ['equity-backed-dollar','central-bank-instruments','decision-free-taxation']:
+    d=out/'research'/slug
+    doc=html.fromstring((d/'index.html').read_text())
+    body=doc.xpath('//h1')[0].text_content()+doc.xpath('//div[@class="text"]')[0].text_content()
+    assert ''.join(body.split())==''.join((d/'text.txt').read_text(encoding='utf-8-sig').split()),slug

@@ -37,7 +37,7 @@ essays='Essays'
 research='Research Papers'
 linkedin='https://www.linkedin.com/in/sergey-demyanov/'
 navitems=[('/','All'),('/articles/',essays),('/research/',research)]
-slugs=['assessment-without-appraisal','valuation-by-open-refusal','money-velocity','capital-mobility','equity-backed-dollar']
+slugs=['assessment-without-appraisal','valuation-by-open-refusal','money-velocity','capital-mobility','equity-risk-sharing','equity-backed-dollar','decision-free-taxation','central-bank-instruments']
 for slug in slugs:
     src.append('papers/'+slug+'.md')
     paths.append('/research/'+slug+'/')
@@ -47,16 +47,28 @@ desc.extend([
     'What can a rejected bid tell us about the value of an asset that rarely trades?',
     'Could a central bank change the cost of holding money independently of the cost of borrowing it?',
     'How a daily charge on foreign claims and a one-time exit charge could affect capital flows.',
-    'What if earning a paycheck gave you a stake in the stock market?'])
-full=[0,5,6]
+    'What if earning a paycheck gave you a stake in the stock market?',
+    'A proposal to define the dollar as a share of a basket of 500 listed U.S. companies.',
+    'Can banks and registries collect taxes without asking taxpayers to calculate what they owe?',
+    'Two policy instruments for changing how fast money circulates and where capital flows.'])
+full=[0,5,6,10,11,12]
 forthcoming=[7,8,9]
-ids={0:'6457078',5:'7685803',6:'7685778'}
+ids={0:'6457078',5:'7685803',6:'7685778',10:'6201500',11:'6287978',12:'6297759'}
 sections=[essays if i in (3,4) else research for i in range(len(paths))]
 abstracts={}
 for i in full+forthcoming:
     a=asset(src[i]).read_text().split('## Abstract\n',1)[1].split('\n**JEL',1)[0].strip()
     abstracts[i]=a.replace(r'\$', '$')
     assert 100 < len(a.split()) < 400 and '#' not in a
+pdfs={i:'/files/'+src[i][:-2]+'pdf' for i in range(3)}
+for i in [3,4,5,6,10,11,12]:
+    pdfname=paths[i].split('/')[-2]+'.pdf'
+    pdfs[i]=paths[i]+pdfname
+    dst=out/pdfs[i].lstrip('/')
+    dst.parent.mkdir(exist_ok=True,parents=True)
+    shutil.copyfile(asset('papers/'+pdfname),dst)
+def download(i):
+    return (pdfs[i],'Download PDF',' download class="pdf"')
 author='Sergey Demyanov'
 urls=[]
 def link(path,label,attr=''):
@@ -82,7 +94,10 @@ def page(path,title,summary,body,active='',i=None):
             else:
                 schema['creativeWorkStatus']='Abstract only'
                 meta=f'<link rel="alternate" type="text/markdown" href="{base+md(i)}">'
-        if i<3: meta+=f'<meta name="citation_pdf_url" content="{raw+src[i][:-2]}pdf">'
+        meta+=f'<link rel="alternate" type="text/plain" href="{base+path}text.txt">'
+        if i in pdfs:
+            meta+=f'<meta name="citation_pdf_url" content="{base+pdfs[i]}">'
+            schema['encoding']=[schema['encoding'],{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+pdfs[i]}]
         if i in [1,2]: schema['isPartOf']={'@type':'ScholarlyArticle','name':titles[0],'url':base+T}
     nav=''.join(link(p,n,' aria-current="page"' if p==path else (' class="on"' if n==active else '')) for p,n in navitems)
     longtitle=esc(title+' | '+author)
@@ -100,7 +115,10 @@ def page(path,title,summary,body,active='',i=None):
 def links(*items): return '<div class="links">'+''.join(link(*v) for v in items)+'</div>'
 def docs(i):
     d=[(paths[i]+'text.txt','Plain text'),(md(i),'Markdown')]
-    if i<3:d+=[(raw+src[i][:-2]+'pdf','PDF')]
+    if i in pdfs:d.insert(0,download(i))
+    if i in forthcoming:
+        counterpart=10 if i==9 else 12
+        d.append((paths[counterpart],'Related full paper'))
     if i in ids: d+=[(ssrn+ids[i],'SSRN')]
     if i==0:d+=[(paths[1],'Appendix'),(paths[2],'Valuation estimates')]
     return d
@@ -119,7 +137,7 @@ def listing(i,expanded=False):
         actions=links((paths[i],'Read essay'),*docs(i))
     else:
         entries=[('/research/#'+anchor(i),'Abstract')]
-        if i in full: entries.extend([(paths[i],'Full text'),(paths[i]+'text.txt','Plain text')])
+        if i in full: entries.extend([(paths[i],'Full text'),download(i),(paths[i]+'text.txt','Plain text')])
         actions=links(*entries)
     return f'<div class="item">{heading}<p>{esc(desc[i])}</p>{actions}</div>'
 def group(title,items,expanded=False):
@@ -130,10 +148,13 @@ for path,section in navitems:
     body=f'<div class="intro"><h1>{title}</h1>'
     if section==research:
         body+='<div class="jump">'+''.join('<div><b>'+label+'</b>'+''.join(link('#'+anchor(i),short) for i,short in zip(items,labels))+'</div>' for label,items,labels in [
-            ('Working papers',full,['Taxing Wealth Without Filing','Assessment Without Appraisal','Valuation by Open Refusal']),
-            ('Abstracts only',forthcoming,['Heat Is All You Need?','Monetary Gravity and Escape Velocity','The Equity-Backed Dollar'])])+'</div>'
+            ('Working papers',full,['Taxing Wealth Without Filing','Assessment Without Appraisal','Valuation by Open Refusal','The Equity-Backed Dollar','Decision-Free Taxation','Two Central Bank Instruments']),
+            ('Abstracts only',forthcoming,['Heat Is All You Need?','Monetary Gravity and Escape Velocity','The Equity-Backed Dollar · Risk and Reward Sharing'])])+'</div>'
     else:
         body+='<p>'+blurb+'</p>'
+    if section!=essays:
+        label='All research in one text file' if section==research else 'All publications in one text file'
+        body+=links(('/research/full-text.txt' if section==research else '/llms-full.txt',label))
     body+='</div>'
     if section!=research: body+=group('Essays' if section=='All' else 'Published essays',[3,4])
     if section!=essays:
@@ -157,6 +178,7 @@ for i,path in enumerate(paths):
         f,b=s.split('## Appendix:',1)
         s=f.replace('### ','## ')+'## Appendix:'+b
     fmt='markdown-raw_html-raw_attribute+autolink_bare_uris+gfm_auto_identifiers-smart' + ('-tex_math_dollars' if i>=3 else '')
+    if i in (10,11,12): fmt+='-fancy_lists'
     h=subprocess.run([*pandoc,'--from',fmt,'--to','html5','--mathml','--wrap=none'],input=s,text=True,capture_output=True,check=True)
     if h.stderr:print(h.stderr[:500])
     plain=subprocess.run([*pandoc,'--from',fmt,'--to','plain','--wrap=none'],input=('# '+titles[i]+'\n\n'+('' if i in full else author+'\n\n')+s),text=True,capture_output=True,check=True)
@@ -166,6 +188,10 @@ for i,path in enumerate(paths):
     elif i in (3,4):
         refs=dict.fromkeys(re.findall(r'\[([^\]\n]+)\]\((https?://[^)]+)\)',s))
         txt+='\nLinks\n\n'+''.join(label+' — '+href+'\n' for label,href in refs)
+    if i in (10,11,12):
+        # Keep fixed-width tables and the original monetary diagram aligned.
+        txt=re.sub(r'^(?:#{1,4} |~~~$)','',asset(src[i]).read_text(),flags=re.M)
+        txt=txt.replace('**','').replace(r'\*','*').replace(r'\.','.')
     write(path+'text.txt','\ufeff'+txt)
     html=re.sub(r'(<table\b.*?</table>)',r'<div class="table" tabindex="0" role="region" aria-label="Scrollable table">\1</div>',h.stdout,flags=re.S)
     heads=[('#'+anchor,unescape(re.sub(r'<[^>]+>','',label))) for anchor,label in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>',html)]
@@ -179,9 +205,11 @@ for i,path in enumerate(paths):
         toc=''
         top+=' / Abstract only'
         title+=' (abstract)'
-    related={0:[1,2,5,6,3],1:[0,2],2:[0,1,5,6],3:[0,4],4:[3],5:[6,0],6:[5,0],7:[8,9],8:[7,9],9:[7,8]}[i]
+    related={0:[1,2,5,6,3],1:[0,2],2:[0,1,5,6],3:[0,4],4:[3],5:[6,0],6:[5,0],7:[12,8],8:[12,7],9:[10,7],10:[9,12,0],11:[0,12],12:[7,8,11]}[i]
     end='<aside><h2>Related reading</h2>'+''.join(link(paths[j],titles[j]) for j in related)+'</aside>'
     by='' if i in full else '<div class="by">'+link(linkedin,author)+'</div>'
+    if i in (10,11,12):
+        html=html.replace('\ufe0e','').replace('Sergey Demyanov, PhD',link(linkedin,author)+', PhD',1)
     if i in full:
         html=html.replace('Sergey Demyanov ·',link(linkedin,author)+' ·',1).replace('Sergey Demyanov (Independent',link(linkedin,author)+' (Independent',1)
     page(path,title,desc[i],f'<article><div class="crumb">{top}</div><h1>{esc(titles[i])}</h1>{by}{links(*docs(i))}{toc}<div class="text">{html}</div>{end}</article>',collection,i)
@@ -195,5 +223,17 @@ for label,items in [(essays,[3,4]),(research,full),('Supplementary material for 
     index+='\n## '+label+'\n\n'
     for i in items:
         index+=f'- [{name(i)}]({base+paths[i]}text.txt) — {desc[i]} [HTML]({base+paths[i]}) [Markdown]({base+md(i)})\n'
+def corpus(items):
+    parts=[]
+    for i in items:
+        kind='Abstract only' if i in forthcoming else ('Essay' if i in (3,4) else ('Supplement' if i in (1,2) else 'Working paper'))
+        source=base+paths[i]
+        body=(out/paths[i].strip('/')/'text.txt').read_text(encoding='utf-8-sig')
+        parts.append(f'## {kind} | {name(i)}\nSource: {source}\n'+('PDF: '+base+pdfs[i]+'\n' if i in pdfs else '')+'\n'+body)
+    return '# Sergey Demyanov\n\n'+'\n\n---------\n\n'.join(parts)
+ordered=full+[1,2]+forthcoming
+write('/research/full-text.txt',corpus(ordered))
+write('/llms-full.txt',corpus([3,4]+ordered))
+index=index.replace('## Essays','[All publications in full]('+base+'/llms-full.txt) · [All research in full]('+base+'/research/full-text.txt)\n\n## Essays')
 write('/llms.txt',index.replace('’',chr(39)))
 write('/404.html','<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1><a href="/">All publications</a></html>')
