@@ -81,3 +81,41 @@ footer{margin-top:.5rem}footer div{gap:1rem}.minor h3{font-size:1.2rem}}
 .links a.pdf{font-weight:650;border-bottom-color:var(--link)}
 .links a.pdf::before{content:"↓";margin-right:.32em}
 .text pre{font: .85rem/1.5 monospace;background:#f1f5f3;padding:1rem;overflow-wrap:normal;white-space:pre}
+.name small{font-size:.73em;letter-spacing:-.015em;color:var(--mute);font-weight:400}
+.home{display:block;padding:clamp(2rem,5vw,3.75rem) 0 2rem;border:0;--size:106px;--indent:calc(var(--size) + 1.65rem)}
+.home .identity{--photo:var(--size);padding-left:var(--indent);min-height:0;gap:.4rem}
+.home .portrait{top:.18rem;transform:none}
+.home .name{font-size:clamp(2rem,4vw,2.65rem);letter-spacing:-.04em;align-self:flex-start}
+.home .profile{font-size:1.025rem}
+.bio{margin:.82rem 0 0 var(--indent);max-width:63ch;color:var(--body);font-size:1.125rem;line-height:1.55;text-wrap:pretty}
+.catalog{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:1rem 0 0}
+.catalog h1{font-size:2.05rem;letter-spacing:-.035em}
+.catalog nav a{padding-bottom:.95rem}
+.catalog+.group{border-color:var(--rule)}
+@media(max-width:760px){
+  .home{--size:72px;--indent:calc(var(--size) + 1rem);padding:1.75rem 0 1.15rem}
+  .home .identity{min-height:var(--size);gap:.28rem}
+  .home .name{font-size:clamp(1.4rem,5.5vw,2rem)}
+  .home .profile{font-size:.92rem}
+  .home .portrait{top:50%;transform:translateY(-50%)}
+  .bio{margin:1rem 0 0;font-size:1.05rem}
+  .catalog h1{font-size:1.85rem}
+  .compact{align-items:flex-start;flex-direction:column;padding:1.25rem 0 0;gap:.72rem}
+}
+@media(max-width:610px){
+  .home{--size:clamp(54px,15vw,70px);--indent:calc(var(--size) + .8rem)}
+  .catalog{display:block;margin-top:.8rem}
+  .catalog nav{margin-top:.35rem}
+  .catalog nav a{padding-bottom:.65rem}
+  .profile,.home .profile{font-size:.86rem}
+  .profile>span{margin:0 .08em}
+  .profile a span{display:none}
+}
+@media(max-width:410px){
+  .profile,.home .profile{font-size:.82rem}
+  .name,.home .name{font-size:clamp(1.15rem,5.5vw,1.4rem)}
+}
+@media(max-width:380px){
+  .profile>span{display:none}
+  .profile a{display:block;width:fit-content}
+}

@@ -70,7 +70,7 @@ for i in [3,4,5,6,10,11,12]:
 def download(i):
     return (pdfs[i],'Download PDF',' download class="pdf"')
 author='Sergey Demyanov'
-twitter='https://x.com/sdemyanov'
+x_profile='https://x.com/sdemyanov'
 bio='I study how social and economic policy shapes the choices we make, from where to invest to when to start a family.'
 urls=[]
 def link(path,label,attr=''):
@@ -84,7 +84,7 @@ def page(path,title,summary,body,active='',i=None):
     urls.append(path)
     canonical=base+path
     meta=''
-    schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':summary,'url':canonical,'inLanguage':'en','author':{'@type':'Person','name':author,'url':base+'/','sameAs':[linkedin,twitter],'honorificSuffix':'PhD','jobTitle':'Incentive engineer','description':bio,'image':base+'/sergey-demyanov.jpg'}}
+    schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':summary,'url':canonical,'inLanguage':'en','author':{'@type':'Person','name':author,'url':base+'/','sameAs':[linkedin,x_profile],'honorificSuffix':'PhD','jobTitle':'Incentive engineer','description':bio,'image':base+'/sergey-demyanov.jpg'}}
     if i is not None:
         schema.update({'@type':'Article' if sections[i]==essays else ('CreativeWork' if i in forthcoming else 'ScholarlyArticle'),'headline':name(i),'isAccessibleForFree':True,'encoding':{'@type':'MediaObject','encodingFormat':'text/markdown','contentUrl':base+md(i)}})
         meta=f'<link rel="alternate" type="text/markdown" href="{base+md(i)}"><meta name="citation_author" content="Demyanov, Sergey"><meta name="citation_title" content="{esc(name(i))}">'
@@ -102,18 +102,22 @@ def page(path,title,summary,body,active='',i=None):
             schema['encoding']=[schema['encoding'],{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+pdfs[i]}]
         if i in [1,2]: schema['isPartOf']={'@type':'ScholarlyArticle','name':titles[0],'url':base+T}
     nav=''.join(link(p,n,' aria-current="page"' if p==path else (' class="on"' if n==active else '')) for p,n in navitems)
+    navigation=f'<nav aria-label="Publications">{nav}</nav>'
+    if path=='/':
+        body=f'<div class="catalog"><h1>Publications</h1>{navigation}</div>'+body
+        navigation=''
     longtitle=esc(title+' | '+author)
     write(path+'index.html',f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{longtitle}</title><meta name="author" content="{author}"><meta name="description" content="{esc(summary)}"><meta name="robots" content="index,follow,max-snippet:-1">
 <link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{longtitle}"><meta property="og:description" content="{esc(summary)}"><meta property="og:type" content="{'article' if i is not None else 'website'}">
-{meta}<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+{meta}<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=profile3">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><div class="identity">
-<a class="name" href="{linkedin}" title="LinkedIn"><img class="portrait" alt="" width="56" height="56" src="/sergey-demyanov.jpg"><span>{author}, PhD</span></a>
-<div class="profile">Incentive engineer <span aria-hidden="true">·</span> <a href="{twitter}" aria-label="Twitter @sdemyanov">Twitter <span aria-hidden="true">↗</span></a></div>
-</div><nav aria-label="Publications">{nav}</nav></header>
+<header class="{'home' if path=='/' else 'compact'}"><div class="identity">
+<a class="name" href="{linkedin}" title="LinkedIn"><img class="portrait" alt="" width="56" height="56" src="/sergey-demyanov.jpg"><span>{author}<small>, PhD</small></span></a>
+<div class="profile">Incentive engineer <span aria-hidden="true">·</span> <a href="{x_profile}">@sdemyanov on X <span aria-hidden="true">↗</span></a></div>
+</div>{f'<p class="bio">{esc(bio)}</p>' if path=='/' else ''}{navigation}</header>
 <main id="main">{body}</main>
 <footer>{link(linkedin,author)}<div>{link(git,'GitHub')}{link('https://sdemyanov.substack.com/','Substack')}{link('/llms.txt','Text index')}</div></footer></body></html>
 ''')
@@ -150,21 +154,20 @@ def group(title,items,expanded=False):
 for path,section in navitems:
     title='Publications' if path=='/' else section
     blurb={'All':bio,research:'Working papers and abstracts on taxation, asset valuation and monetary policy.',essays:'Essays on economics and family policy, originally published on Substack.'}[section]
-    body=f'<div class="intro"><h1>{title}</h1>'
+    body='' if section=='All' else f'<div class="intro"><h1>{title}</h1>'
     if section==research:
         body+='<div class="jump">'+''.join('<div><b>'+label+'</b>'+''.join(link('#'+anchor(i),short) for i,short in zip(items,labels))+'</div>' for label,items,labels in [
             ('Working papers',full,['Taxing Wealth Without Filing','Assessment Without Appraisal','Valuation by Open Refusal','The Equity-Backed Dollar','Decision-Free Taxation','Two Central Bank Instruments']),
             ('Abstracts only',forthcoming,['Heat Is All You Need?','Monetary Gravity and Escape Velocity','The Equity-Backed Dollar · Risk and Reward Sharing'])])+'</div>'
-    else:
+        body+=links(('/research/full-text.txt','All research in one text file'))
+    elif section==essays:
         body+='<p>'+blurb+'</p>'
-    if section!=essays:
-        label='All research in one text file' if section==research else 'All publications in one text file'
-        body+=links(('/research/full-text.txt' if section==research else '/llms-full.txt',label))
-    body+='</div>'
+    if section!='All':body+='</div>'
     if section!=research: body+=group('Essays' if section=='All' else 'Published essays',[3,4])
     if section!=essays:
         body+=group('Working papers' if section==research else 'Research papers',full,section==research)
         body+=group('Abstracts only',forthcoming,section==research)
+    if section=='All':body+=links(('/llms-full.txt','All publications in one text file'))
     page(path,title,blurb,body,section)
 for i,path in enumerate(paths):
     s=asset(src[i]).read_text()
@@ -223,7 +226,7 @@ shutil.copy('mark.svg',out/'mark.svg')
 shutil.copy('sergey-demyanov.jpg',out/'sergey-demyanov.jpg')
 write('/robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n')
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base+x}</loc></url>\n' for x in urls)+'</urlset>\n')
-index=f'# Sergey Demyanov, PhD\n\nIncentive engineer · [Twitter]({twitter})\n\n{bio}\n\n> Essays and economics research. Use plain text or Markdown for the complete document, including equations and references where present. The final section contains abstracts only.\n'
+index=f'# Sergey Demyanov, PhD\n\nIncentive engineer · [@sdemyanov on X]({x_profile})\n\n{bio}\n\n> Essays and economics research. Use plain text or Markdown for the complete document, including equations and references where present. The final section contains abstracts only.\n'
 for label,items in [(essays,[3,4]),(research,full),('Supplementary material for Taxing Wealth Without Filing',[1,2]),('Abstracts only',forthcoming)]:
     index+='\n## '+label+'\n\n'
     for i in items:
