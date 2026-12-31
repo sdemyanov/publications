@@ -71,7 +71,7 @@ def download(i):
     return (pdfs[i],'Download PDF',' download class="pdf"')
 author='Sergey Demyanov'
 x_profile='https://x.com/sdemyanov'
-bio='I write about how better incentives can make society fairer and more sustainable.'
+bio='I write about how better incentives can help us build a fairer society and a more sustainable economy.'
 urls=[]
 def link(path,label,attr=''):
     return f'<a href="{esc(path,quote=True)}"{attr}>{esc(label)}</a>'

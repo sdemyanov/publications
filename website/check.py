@@ -23,7 +23,7 @@ for url in sm:
         txt=(out/path.strip('/')/'text.md').read_text().split('## Abstract\n')[1].split('\n**JEL')[0].replace(chr(92)+'$', '$')
         assert ' '.join(txt.split())==' '.join(' '.join(block.itertext()).split()),path
  if url=='https://demyanov.net/':
-    assert 'I write about how better incentives can make society fairer and more sustainable.' in h.xpath('//header/p[@class="bio"]')[0].text_content()
+    assert 'I write about how better incentives can help us build a fairer society and a more sustainable economy.' in h.xpath('//header/p[@class="bio"]')[0].text_content()
     assert h.xpath('//header/following-sibling::main//h1/text()')==['Publications']
     assert h.xpath('//section/h2/text()')==['Essays','Research papers','Abstracts only']
  assert h.xpath('//header//img/@src')==['/sergey-demyanov.jpg?v=800']
