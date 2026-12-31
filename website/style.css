@@ -8,6 +8,7 @@ a:focus-visible,summary:focus-visible,.table:focus-visible{outline:3px solid #21
 header,footer,.name,nav,.links,footer div,.minor{display:flex;align-items:center}
 header,footer,.minor{justify-content:space-between;gap:1rem}
 header{border-bottom:1px solid var(--rule);min-height:88px}
+.portrait{display:block;border-radius:50%;object-fit:cover;flex:none}
 .name{font:600 1.35rem var(--serif);letter-spacing:-.035em;color:var(--ink);gap:.7rem}
 nav,footer div{gap:1.6rem}
 nav a,.name,h3 a,footer a,.crumb a,.minor>a,.links a{text-decoration:none}
@@ -53,7 +54,7 @@ figure{margin:1.5em 0}figcaption{color:var(--mute)}
 table{width:100%;border-collapse:collapse;overflow-wrap:normal}th,td{padding:.6rem .72rem;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;min-width:6rem}th{background:#ebf4f0}
 aside{margin:3rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
 aside a{display:block;margin-top:.7rem}
-@media(max-width:680px){header{align-items:flex-start;flex-direction:column;padding:1.25rem 0 0;gap:.72rem}
+@media(max-width:680px){.portrait{width:48px;height:48px}header{align-items:flex-start;flex-direction:column;padding:1.25rem 0 0;gap:.72rem}
 nav{gap:1.8rem}nav a{padding-bottom:.82rem}.intro{padding:2rem 0}.intro p{font-size:1rem}
 .group{display:block;padding:1.25rem 0 1.8rem}.group h2{padding:0;margin-bottom:1.15rem}
 article{margin:2rem auto}.text{font-size:1.12rem}.text h2{font-size:1.48em}.links{gap:.5rem 1rem}

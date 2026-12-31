@@ -6,7 +6,7 @@ To build from a trusted checkout, use Python 3.12, lxml and Pandoc 3.1. Run the 
 
 ```sh
 work=$(mktemp -d)
-cp website/{build.py,check.py,style.css,mark.svg} "$work/"
+cp website/{build.py,check.py,style.css,mark.svg,sergey-demyanov.jpg} "$work/"
 ln -s "$PWD" "$work/content"
 (cd "$work" && python3 build.py && python3 check.py)
 echo "$work/dist/"

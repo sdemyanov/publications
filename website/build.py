@@ -48,7 +48,7 @@ def page(path,title,summary,body,active='',i=None):
     urls.append(path)
     canonical=base+path
     meta=''
-    schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':summary,'url':canonical,'inLanguage':'en','author':{'@type':'Person','name':author,'url':base+'/'}}
+    schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':summary,'url':canonical,'inLanguage':'en','author':{'@type':'Person','name':author,'url':base+'/','image':base+'/sergey-demyanov.jpg'}}
     if i is not None:
         schema.update({'@type':'ScholarlyArticle' if i<3 else 'Article','headline':titles[i],'isAccessibleForFree':True,'encoding':{'@type':'MediaObject','encodingFormat':'text/markdown','contentUrl':base+md(i)}})
         meta=f'<link rel="alternate" type="text/markdown" href="{base+md(i)}"><meta name="citation_author" content="Demyanov, Sergey"><meta name="citation_title" content="{esc(titles[i])}">'
@@ -63,7 +63,7 @@ def page(path,title,summary,body,active='',i=None):
 {meta}<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><a class="name" href="/"><img alt="" width="32" height="32" src="/mark.svg">{author}</a><nav aria-label="Publications">{nav}</nav></header>
+<header><a class="name" href="/"><img class="portrait" alt="" width="56" height="56" src="/sergey-demyanov.jpg">{author}</a><nav aria-label="Publications">{nav}</nav></header>
 <main id="main">{body}</main>
 <footer>{link('/',author)}<div>{link(git,'GitHub')}{link('https://sdemyanov.substack.com/','Substack')}{link('/llms.txt','Text index')}</div></footer></body></html>
 ''')
@@ -125,6 +125,7 @@ for i,path in enumerate(paths):
     page(path,title,desc[i],f'<article><div class="crumb">{top}</div><h1>{titles[i]}</h1><div class="by">{author}</div>{links(*docs(i))}{toc}<div class="text">{html}</div>{end}</article>',collection,i)
 shutil.copy('style.css',out/'style.css')
 shutil.copy('mark.svg',out/'mark.svg')
+shutil.copy('sergey-demyanov.jpg',out/'sergey-demyanov.jpg')
 write('/robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n')
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base+x}</loc></url>\n' for x in urls)+'</urlset>\n')
 index='# Sergey Demyanov\n\n> Economics papers and essays. Each text link opens the full document. Research texts retain the original LaTeX notation.\n'

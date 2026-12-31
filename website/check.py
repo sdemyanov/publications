@@ -9,6 +9,8 @@ for url in sm:
  p=out/urlparse(url).path.lstrip('/')/'index.html'
  h=html.fromstring(p.read_bytes(),parser=html.HTMLParser(encoding='utf-8'))
  assert len(h.xpath('//h1'))==1
+ assert h.xpath('//header//img/@src')==['/sergey-demyanov.jpg']
+ assert (out/'sergey-demyanov.jpg').stat().st_size>0
  assert h.xpath('//link[@rel="canonical"]/@href')==[url]
  assert not h.xpath('//script[@src] | //iframe | //script[not(@type="application/ld+json")]')
  json.loads(h.xpath('//script/text()')[0])
