@@ -33,8 +33,30 @@ desc=[
 'How much must a tax assessment fall short before someone risks making a binding offer? Calculations for private firms and homes.',
 'What a missing rent check tells us about taxing wealth, and how far a 2.5% tax on registered assets could go toward replacing income taxes.',
 'Why we keep putting off kids, and three rules I’d change.']
-sections=['Research']*3+['Articles']*2
-papers=[('Assessment Without Appraisal','Implementing Valuation by Open Refusal','7685803'),('Valuation by Open Refusal','A model of how rejected bids reveal information about value.','7685778')]
+essays='Essays'
+research='Research Papers'
+linkedin='https://www.linkedin.com/in/sergey-demyanov/'
+navitems=[('/','All'),('/articles/',essays),('/research/',research)]
+slugs=['assessment-without-appraisal','valuation-by-open-refusal','money-velocity','capital-mobility','equity-backed-dollar']
+for slug in slugs:
+    src.append('papers/'+slug+'.md')
+    paths.append('/research/'+slug+'/')
+    titles.append(asset(src[-1]).read_text().splitlines()[0].removeprefix('# '))
+desc.extend([
+    'How a registry can use binding offers to assess private shares, property and estates.',
+    'What can a rejected bid tell us about the value of an asset that rarely trades?',
+    'Could a central bank change the cost of holding money independently of the cost of borrowing it?',
+    'How a daily charge on foreign claims and a one-time exit charge could affect capital flows.',
+    'What if earning a paycheck gave you a stake in the stock market?'])
+full=[0,5,6]
+forthcoming=[7,8,9]
+ids={0:'6457078',5:'7685803',6:'7685778'}
+sections=[essays if i in (3,4) else research for i in range(len(paths))]
+abstracts={}
+for i in full+forthcoming:
+    a=asset(src[i]).read_text().split('## Abstract\n',1)[1].split('\n**JEL',1)[0].strip()
+    abstracts[i]=a.replace(r'\$', '$')
+    assert 100 < len(a.split()) < 400 and '#' not in a
 author='Sergey Demyanov'
 urls=[]
 def link(path,label,attr=''):
@@ -48,44 +70,75 @@ def page(path,title,summary,body,active='',i=None):
     urls.append(path)
     canonical=base+path
     meta=''
-    schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':summary,'url':canonical,'inLanguage':'en','author':{'@type':'Person','name':author,'url':base+'/','image':base+'/sergey-demyanov.jpg'}}
+    schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':summary,'url':canonical,'inLanguage':'en','author':{'@type':'Person','name':author,'url':base+'/','sameAs':linkedin,'image':base+'/sergey-demyanov.jpg'}}
     if i is not None:
-        schema.update({'@type':'ScholarlyArticle' if i<3 else 'Article','headline':titles[i],'isAccessibleForFree':True,'encoding':{'@type':'MediaObject','encodingFormat':'text/markdown','contentUrl':base+md(i)}})
-        meta=f'<link rel="alternate" type="text/markdown" href="{base+md(i)}"><meta name="citation_author" content="Demyanov, Sergey"><meta name="citation_title" content="{esc(titles[i])}">'
+        schema.update({'@type':'Article' if sections[i]==essays else ('CreativeWork' if i in forthcoming else 'ScholarlyArticle'),'headline':name(i),'isAccessibleForFree':True,'encoding':{'@type':'MediaObject','encodingFormat':'text/markdown','contentUrl':base+md(i)}})
+        meta=f'<link rel="alternate" type="text/markdown" href="{base+md(i)}"><meta name="citation_author" content="Demyanov, Sergey"><meta name="citation_title" content="{esc(name(i))}">'
+        if i in abstracts:
+            schema['abstract']=abstracts[i]
+            if i in full:
+                meta+=f'<meta name="citation_abstract" content="{esc(abstracts[i])}">'
+                schema['sameAs']=ssrn+ids[i]
+            else:
+                schema['creativeWorkStatus']='Abstract only'
+                meta=f'<link rel="alternate" type="text/markdown" href="{base+md(i)}">'
         if i<3: meta+=f'<meta name="citation_pdf_url" content="{raw+src[i][:-2]}pdf">'
         if i in [1,2]: schema['isPartOf']={'@type':'ScholarlyArticle','name':titles[0],'url':base+T}
-    nav=''.join(link(p,n,' aria-current="page"' if p==path else (' class="on"' if n==active else '')) for p,n in [('/','All'),('/research/','Research'),('/articles/','Articles')])
+    nav=''.join(link(p,n,' aria-current="page"' if p==path else (' class="on"' if n==active else '')) for p,n in navitems)
     longtitle=esc(title+' | '+author)
     write(path+'index.html',f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{longtitle}</title><meta name="author" content="{author}"><meta name="description" content="{esc(summary)}"><meta name="robots" content="index,follow,max-snippet:-1">
 <link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{longtitle}"><meta property="og:description" content="{esc(summary)}"><meta property="og:type" content="{'article' if i is not None else 'website'}">
 {meta}<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><a class="name" href="/"><img class="portrait" alt="" width="56" height="56" src="/sergey-demyanov.jpg">{author}</a><nav aria-label="Publications">{nav}</nav></header>
+<header><a class="name" href="{linkedin}" title="LinkedIn"><img class="portrait" alt="" width="56" height="56" src="/sergey-demyanov.jpg">{author}</a><nav aria-label="Publications">{nav}</nav></header>
 <main id="main">{body}</main>
-<footer>{link('/',author)}<div>{link(git,'GitHub')}{link('https://sdemyanov.substack.com/','Substack')}{link('/llms.txt','Text index')}</div></footer></body></html>
+<footer>{link(linkedin,author)}<div>{link(git,'GitHub')}{link('https://sdemyanov.substack.com/','Substack')}{link('/llms.txt','Text index')}</div></footer></body></html>
 ''')
 def links(*items): return '<div class="links">'+''.join(link(*v) for v in items)+'</div>'
 def docs(i):
     d=[(paths[i]+'text.txt','Plain text'),(md(i),'Markdown')]
     if i<3:d+=[(raw+src[i][:-2]+'pdf','PDF')]
-    if i==0:d+=[(ssrn+'6457078','SSRN'),(paths[1],'Appendix'),(paths[2],'Valuation estimates')]
+    if i in ids: d+=[(ssrn+ids[i],'SSRN')]
+    if i==0:d+=[(paths[1],'Appendix'),(paths[2],'Valuation estimates')]
     return d
-def listing(i):
-    return f'<div class="item"><h3>{link(paths[i],titles[i])}</h3><p>{desc[i]}</p>{links(*docs(i))}</div>'
-research=listing(0)+''.join(f'<div class="minor"><h3>{link(ssrn+s,t)}</h3>{link(ssrn+s,"SSRN")}</div>' for t,d,s in papers)
-articles=listing(3)+listing(4)
-for section in ['','Research','Articles']:
-    path='/'+section.lower()+'/' if section else '/'
-    title=section or 'Publications'
-    blurb={'':'Research papers and essays on taxation, property rights and family policy.','Research':'Working papers, supplementary material and calculations.','Articles':'Essays on economics and family policy, originally published on Substack.'}[section]
-    body=f'<div class="intro"><h1>{title}</h1><p>{blurb}</p></div>'
-    for n,stuff in [('Research',research),('Articles',articles)]:
-        if section and section!=n: continue
-        heading=n if not section else ('Working papers' if n=='Research' else 'Essays')
-        body+=f'<section class="group"><h2>{heading}</h2><div>{stuff}</div></section>'
+def name(i):
+    return titles[i]+(': From Self-Reporting to Participation' if i==0 else '')
+def anchor(i):
+    return paths[i].strip('/').split('/')[-1]
+def listing(i,expanded=False):
+    heading=f'<h3>{link(paths[i],name(i))}</h3>'
+    if expanded:
+        label='Full text' if i in full else 'Abstract page'
+        actions=links((paths[i],label),*docs(i))
+        body='<div class="abstract">'+''.join('<p>'+esc(p)+'</p>' for p in abstracts[i].split('\n\n'))+'</div>'
+        return f'<div class="item" id="{anchor(i)}">{heading}{actions}{body}</div>'
+    if i in (3,4):
+        actions=links((paths[i],'Read essay'),*docs(i))
+    else:
+        entries=[('/research/#'+anchor(i),'Abstract')]
+        if i in full: entries.extend([(paths[i],'Full text'),(paths[i]+'text.txt','Plain text')])
+        actions=links(*entries)
+    return f'<div class="item">{heading}<p>{esc(desc[i])}</p>{actions}</div>'
+def group(title,items,expanded=False):
+    return '<section class="group"><h2>'+title+'</h2><div>'+''.join(listing(i,expanded) for i in items)+'</div></section>'
+for path,section in navitems:
+    title='Publications' if path=='/' else section
+    blurb={'All':'Essays and research on taxes, money and family policy.',research:'Working papers and abstracts on taxation, asset valuation and monetary policy.',essays:'Essays on economics and family policy, originally published on Substack.'}[section]
+    body=f'<div class="intro"><h1>{title}</h1>'
+    if section==research:
+        body+='<div class="jump">'+''.join('<div><b>'+label+'</b>'+''.join(link('#'+anchor(i),short) for i,short in zip(items,labels))+'</div>' for label,items,labels in [
+            ('Working papers',full,['Taxing Wealth Without Filing','Assessment Without Appraisal','Valuation by Open Refusal']),
+            ('Abstracts only',forthcoming,['Heat Is All You Need?','Monetary Gravity and Escape Velocity','The Equity-Backed Dollar'])])+'</div>'
+    else:
+        body+='<p>'+blurb+'</p>'
+    body+='</div>'
+    if section!=research: body+=group('Essays' if section=='All' else 'Published essays',[3,4])
+    if section!=essays:
+        body+=group('Working papers' if section==research else 'Research papers',full,section==research)
+        body+=group('Abstracts only',forthcoming,section==research)
     page(path,title,blurb,body,section)
 for i,path in enumerate(paths):
     s=asset(src[i]).read_text()
@@ -97,6 +150,7 @@ for i,path in enumerate(paths):
     for extra_path in extra: s=s.replace(git+'/blob/main/'+extra_path,raw+extra_path)
     write(md(i),s)
     s=s.split('\n',1)[1].lstrip()
+    if i in forthcoming: s=s.removeprefix(author+'\n\n')
     if i<3:
         s=re.sub(r'^(#+) ',r'#\1 ',s,flags=re.M).replace('### Abstract\n','## Abstract\n')
     elif i==4:
@@ -105,11 +159,11 @@ for i,path in enumerate(paths):
     fmt='markdown-raw_html-raw_attribute+autolink_bare_uris+gfm_auto_identifiers-smart' + ('-tex_math_dollars' if i>=3 else '')
     h=subprocess.run([*pandoc,'--from',fmt,'--to','html5','--mathml','--wrap=none'],input=s,text=True,capture_output=True,check=True)
     if h.stderr:print(h.stderr[:500])
-    plain=subprocess.run([*pandoc,'--from',fmt,'--to','plain','--wrap=none'],input='# '+titles[i]+'\n\nSergey Demyanov\n\n'+s,text=True,capture_output=True,check=True)
+    plain=subprocess.run([*pandoc,'--from',fmt,'--to','plain','--wrap=none'],input=('# '+titles[i]+'\n\n'+('' if i in full else author+'\n\n')+s),text=True,capture_output=True,check=True)
     txt=plain.stdout
     if i<3:
         txt=titles[i]+'\n\n'+('Sergey Demyanov\n\n' if i==2 else '')+s
-    else:
+    elif i in (3,4):
         refs=dict.fromkeys(re.findall(r'\[([^\]\n]+)\]\((https?://[^)]+)\)',s))
         txt+='\nLinks\n\n'+''.join(label+' — '+href+'\n' for label,href in refs)
     write(path+'text.txt','\ufeff'+txt)
@@ -117,23 +171,29 @@ for i,path in enumerate(paths):
     heads=[('#'+anchor,unescape(re.sub(r'<[^>]+>','',label))) for anchor,label in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>',html)]
     toc='<details><summary>Contents</summary><ol>'+''.join('<li>'+link(*x)+'</li>' for x in heads)+'</ol></details>'
     collection=sections[i]
-    top=link('/'+collection.lower()+'/',collection)
+    top=link('/articles/' if collection==essays else '/research/',collection)
     if i in (1,2):top+=' / '+link(T,titles[0])
-    title=titles[i] if i!=1 else 'Supplementary Appendix · '+titles[0]
-    related={0:[1,2,3],1:[0,2],2:[0,1],3:[0,4],4:[3]}[i]
+    title=name(i) if i!=1 else 'Supplementary Appendix · '+titles[0]
+    if i in forthcoming:
+        html=html.replace('<h2 id="abstract">Abstract</h2>','',1)
+        toc=''
+        top+=' / Abstract only'
+        title+=' (abstract)'
+    related={0:[1,2,5,6,3],1:[0,2],2:[0,1,5,6],3:[0,4],4:[3],5:[6,0],6:[5,0],7:[8,9],8:[7,9],9:[7,8]}[i]
     end='<aside><h2>Related reading</h2>'+''.join(link(paths[j],titles[j]) for j in related)+'</aside>'
-    page(path,title,desc[i],f'<article><div class="crumb">{top}</div><h1>{titles[i]}</h1><div class="by">{author}</div>{links(*docs(i))}{toc}<div class="text">{html}</div>{end}</article>',collection,i)
+    by='' if i in full else '<div class="by">'+link(linkedin,author)+'</div>'
+    if i in full:
+        html=html.replace('Sergey Demyanov ·',link(linkedin,author)+' ·',1).replace('Sergey Demyanov (Independent',link(linkedin,author)+' (Independent',1)
+    page(path,title,desc[i],f'<article><div class="crumb">{top}</div><h1>{esc(titles[i])}</h1>{by}{links(*docs(i))}{toc}<div class="text">{html}</div>{end}</article>',collection,i)
 shutil.copy('style.css',out/'style.css')
 shutil.copy('mark.svg',out/'mark.svg')
 shutil.copy('sergey-demyanov.jpg',out/'sergey-demyanov.jpg')
 write('/robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n')
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base+x}</loc></url>\n' for x in urls)+'</urlset>\n')
-index='# Sergey Demyanov\n\n> Economics papers and essays. Each text link opens the full document. Research texts retain the original LaTeX notation.\n'
-for section in ['Research','Articles']:
-    index+='\n## '+section+'\n\n'
-    for i,p in enumerate(paths):
-        if sections[i]==section:index+=f'- [{titles[i]}]({base+p}text.txt) - {desc[i]} [HTML]({base+p}) [Markdown]({base+md(i)})\n'
-index+='\n## Related working papers on SSRN\n\n'+''.join(f'- [{t}]({ssrn+s})\n' for t,d,s in papers)
+index='# Sergey Demyanov\n\n> Essays and economics research. Use plain text or Markdown for the complete document, including equations and references where present. The final section contains abstracts only.\n'
+for label,items in [(essays,[3,4]),(research,full),('Supplementary material for Taxing Wealth Without Filing',[1,2]),('Abstracts only',forthcoming)]:
+    index+='\n## '+label+'\n\n'
+    for i in items:
+        index+=f'- [{name(i)}]({base+paths[i]}text.txt) — {desc[i]} [HTML]({base+paths[i]}) [Markdown]({base+md(i)})\n'
 write('/llms.txt',index.replace('’',chr(39)))
 write('/404.html','<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1><a href="/">All publications</a></html>')
-
