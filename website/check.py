@@ -9,7 +9,10 @@ for url in sm:
  p=out/urlparse(url).path.lstrip('/')/'index.html'
  h=html.fromstring(p.read_bytes(),parser=html.HTMLParser(encoding='utf-8'))
  assert len(h.xpath('//h1'))==1
- assert h.xpath('//header/a[@class="name"]/@href')==['https://www.linkedin.com/in/sergey-demyanov/']
+ assert h.xpath('//header//a[@class="name"]/@href')==['https://www.linkedin.com/in/sergey-demyanov/']
+ assert h.xpath('//header//a[@class="name"]/span/text()')==['Sergey Demyanov, PhD']
+ assert h.xpath('//header//div[@class="profile"]/a/@href')==['https://x.com/sdemyanov']
+ assert 'Incentive engineer' in h.xpath('//header')[0].text_content()
  assert h.xpath('//nav/a/text()')==['All','Essays','Research Papers']
  if url.endswith('/research/'):
     assert len(h.xpath('//div[@class="abstract"]'))==9
@@ -19,6 +22,7 @@ for url in sm:
         txt=(out/path.strip('/')/'text.md').read_text().split('## Abstract\n')[1].split('\n**JEL')[0].replace(chr(92)+'$', '$')
         assert ' '.join(txt.split())==' '.join(' '.join(block.itertext()).split()),path
  if url=='https://demyanov.net/':
+    assert 'social and economic policy' in h.xpath('//main')[0].text_content()
     assert h.xpath('//section/h2/text()')==['Essays','Research papers','Abstracts only']
  assert h.xpath('//header//img/@src')==['/sergey-demyanov.jpg']
  assert (out/'sergey-demyanov.jpg').stat().st_size>0

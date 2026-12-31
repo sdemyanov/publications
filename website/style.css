@@ -5,11 +5,17 @@ a{color:var(--link);text-underline-offset:.19em;text-decoration-thickness:1px}
 a:hover{color:#003a35;text-decoration:underline}
 a:focus-visible,summary:focus-visible,.table:focus-visible{outline:3px solid #218575;outline-offset:5px}
 .skip{position:absolute;top:-5rem;background:white;padding:.6rem}.skip:focus{top:0}
-header,footer,.name,nav,.links,footer div,.minor{display:flex;align-items:center}
+header,footer,nav,.links,footer div,.minor{display:flex;align-items:center}
 header,footer,.minor{justify-content:space-between;gap:1rem}
 header{border-bottom:1px solid var(--rule);min-height:88px}
 .portrait{display:block;border-radius:50%;object-fit:cover;flex:none}
-.name{font:600 1.35rem var(--serif);letter-spacing:-.035em;color:var(--ink);gap:.7rem}
+.identity{--photo:56px;position:relative;padding-left:calc(var(--photo) + .8rem);min-height:var(--photo);display:flex;flex-direction:column;justify-content:center;gap:.16rem}
+.identity .portrait{position:absolute;left:0;top:50%;transform:translateY(-50%);width:var(--photo);height:var(--photo)}
+.name{font:600 1.35rem/1.2 var(--serif);letter-spacing:-.035em;color:var(--ink)}
+.profile{font-size:.92rem;color:var(--mute);line-height:1.5}
+.profile>span{margin:0 .28em}
+.profile a{font-weight:600;text-decoration-color:#aacbc3;white-space:nowrap}
+.profile a span{display:inline-block;text-decoration:none}
 nav,footer div{gap:1.6rem}
 nav a,.name,h3 a,footer a,.crumb a,.minor>a,.links a{text-decoration:none}
 nav a,footer a{font-size:.94rem;color:var(--mute)}
@@ -54,7 +60,7 @@ figure{margin:1.5em 0}figcaption{color:var(--mute)}
 table{width:100%;border-collapse:collapse;overflow-wrap:normal}th,td{padding:.6rem .72rem;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;min-width:6rem}th{background:#ebf4f0}
 aside{margin:3rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
 aside a{display:block;margin-top:.7rem}
-@media(max-width:680px){.portrait{width:48px;height:48px}header{align-items:flex-start;flex-direction:column;padding:1.25rem 0 0;gap:.72rem}
+@media(max-width:680px){.identity{--photo:48px}.profile{font-size:.88rem}header{align-items:flex-start;flex-direction:column;padding:1.25rem 0 0;gap:.72rem}
 nav{gap:1.8rem}nav a{padding-bottom:.82rem}.intro{padding:2rem 0}.intro p{font-size:1rem}
 .group{display:block;padding:1.25rem 0 1.8rem}.group h2{padding:0;margin-bottom:1.15rem}
 article{margin:2rem auto}.text{font-size:1.12rem}.text h2{font-size:1.48em}.links{gap:.5rem 1rem}
