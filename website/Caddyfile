@@ -10,3 +10,7 @@ demyanov.net {
     header @text Content-Type "text/plain; charset=utf-8"
     file_server
 }
+
+www.demyanov.net {
+    redir https://demyanov.net{uri} permanent
+}
