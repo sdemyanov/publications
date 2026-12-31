@@ -26,7 +26,7 @@ for url in sm:
     assert 'social and economic policy' in h.xpath('//header/p[@class="bio"]')[0].text_content()
     assert h.xpath('//header/following-sibling::main//h1/text()')==['Publications']
     assert h.xpath('//section/h2/text()')==['Essays','Research papers','Abstracts only']
- assert h.xpath('//header//img/@src')==['/sergey-demyanov.jpg']
+ assert h.xpath('//header//img/@src')==['/sergey-demyanov.jpg?v=800']
  assert (out/'sergey-demyanov.jpg').stat().st_size>0
  assert h.xpath('//link[@rel="canonical"]/@href')==[url]
  assert not h.xpath('//script[@src] | //iframe | //script[not(@type="application/ld+json")]')

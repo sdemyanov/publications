@@ -111,11 +111,11 @@ def page(path,title,summary,body,active='',i=None):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{longtitle}</title><meta name="author" content="{author}"><meta name="description" content="{esc(summary)}"><meta name="robots" content="index,follow,max-snippet:-1">
 <link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{longtitle}"><meta property="og:description" content="{esc(summary)}"><meta property="og:type" content="{'article' if i is not None else 'website'}">
-{meta}<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=profile3">
+{meta}<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=portrait4">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="{'home' if path=='/' else 'compact'}"><div class="identity">
-<a class="name" href="{linkedin}" title="LinkedIn"><img class="portrait" alt="" width="56" height="56" src="/sergey-demyanov.jpg"><span>{author}<small>, PhD</small></span></a>
+<a class="name" href="{linkedin}" title="LinkedIn"><img class="portrait" alt="" width="800" height="800" src="/sergey-demyanov.jpg?v=800"><span>{author}<small>, PhD</small></span></a>
 <div class="profile">Incentive engineer <span aria-hidden="true">·</span> <a href="{x_profile}">@sdemyanov on X <span aria-hidden="true">↗</span></a></div>
 </div>{f'<p class="bio">{esc(bio)}</p>' if path=='/' else ''}{navigation}</header>
 <main id="main">{body}</main>
