@@ -7,7 +7,7 @@ Use Python 3.12, lxml and Pandoc 3.1. From a trusted checkout, run:
 ```sh
 set -eu
 work=$(mktemp -d)
-cp website/{build.py,check.py,style.css,mark.svg,sergey-demyanov.jpg} "$work/"
+cp website/{build.py,check.py,style.css,mark.svg,sd-96.png,apple-touch-icon.png,favicon.ico,sergey-demyanov.jpg} "$work/"
 mkdir -p "$work/content/papers"
 cp -R taxing-wealth-without-filing could-a-wealth-tax-replace-the-income-tax my-daughter-will-help-pay-for-your-retirement "$work/content/"
 cp website/archive/* "$work/content/papers/"

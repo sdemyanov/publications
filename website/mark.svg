@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#07554e"/><g fill="none" stroke="#f6fbf7" stroke-width="1.65" stroke-linejoin="round"><path d="M6.5 7.5q5 0 9.5 3 4.5-3 9.5-3v15q-5 0-9.5 3-4.5-3-9.5-3zM16 10.5v15"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254">
+  <title>Sergey Demyanov</title>
+  <rect width="1254" height="1254" rx="210" fill="#03534f"/>
+  <g transform="translate(0 -16)">
+    <path fill="#faebd0" d="M551 385 512 525H476C436 466 404 438 346 438C297 438 268 462 268 492C268 535 333 543 421 575C520 610 574 650 574 739C574 853 464 940 316 940C223 940 146 912 87 883L133 730H172C213 800 254 842 321 842C364 842 393 819 393 784C393 738 350 723 276 697C159 656 101 619 101 524C101 416 198 348 339 348C423 348 502 368 551 385Z"/>
+    <path fill="#9cfcbf" fill-rule="evenodd" d="M590 358H853C1041 358 1162 467 1162 646C1162 816 1031 925 848 925H576V856L639 825V456L590 429ZM798 448V833H837C933 833 978 763 978 642C978 519 932 448 836 448Z"/>
+  </g>
+</svg>

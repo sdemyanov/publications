@@ -9,6 +9,8 @@ for url in sm:
  p=out/urlparse(url).path.lstrip('/')/'index.html'
  h=html.fromstring(p.read_bytes(),parser=html.HTMLParser(encoding='utf-8'))
  assert len(h.xpath('//h1'))==1
+ assert {urlparse(x).path for x in h.xpath('//link[@rel="icon"]/@href')}=={'/sd.svg','/sd-96.png','/favicon.ico'}
+ assert [urlparse(x).path for x in h.xpath('//link[@rel="apple-touch-icon"]/@href')]==['/apple-touch-icon.png']
  assert h.xpath('//header//a[@class="name"]/@href')==['https://www.linkedin.com/in/sergey-demyanov/']
  assert h.xpath('//header//a[@class="name"]/span')[0].text_content()=='Sergey Demyanov, PhD'
  assert h.xpath('//header//div[@class="profile"]/a/@href')==['https://x.com/sdemyanov']
@@ -63,7 +65,12 @@ for url in sm:
     if href.startswith('https://demyanov.net/'):
         assert (out/urlparse(href).path.lstrip('/')).exists(),href
 assert len(list(out.rglob('*.pdf')))==10
-assert len(list(out.rglob('*.png')))==4
+assert len(set(out.rglob('*.png'))-{out/'apple-touch-icon.png',out/'sd-96.png'})==4
+for file,size in [('apple-touch-icon.png',180),('sd-96.png',96)]:
+ data=(out/file).read_bytes()
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[16:24]==size.to_bytes(4,'big')*2
+assert (out/'favicon.ico').read_bytes()[:6]==b'\x00\x00\x01\x00\x03\x00'
+assert (out/'sd.svg').read_bytes()==(out/'mark.svg').read_bytes()
 assert all(not p.is_symlink() and not p.name.startswith('.') for p in out.rglob('*'))
 assert 'Allow: /' in (out/'robots.txt').read_text()
 

@@ -111,7 +111,11 @@ def page(path,title,summary,body,active='',i=None):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{longtitle}</title><meta name="author" content="{author}"><meta name="description" content="{esc(summary)}"><meta name="robots" content="index,follow,max-snippet:-1">
 <link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{longtitle}"><meta property="og:description" content="{esc(summary)}"><meta property="og:type" content="{'article' if i is not None else 'website'}">
-{meta}<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=portrait4">
+{meta}<link rel="icon" href="/favicon.ico?v=sd1" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/sd-96.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/sd.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=sd1">
+<link rel="stylesheet" href="/style.css?v=portrait4">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="{'home' if path=='/' else 'compact'}"><div class="identity">
@@ -222,7 +226,9 @@ for i,path in enumerate(paths):
         html=html.replace('Sergey Demyanov ·',link(linkedin,author)+' ·',1).replace('Sergey Demyanov (Independent',link(linkedin,author)+' (Independent',1)
     page(path,title,desc[i],f'<article><div class="crumb">{top}</div><h1>{esc(titles[i])}</h1>{by}{links(*docs(i))}{toc}<div class="text">{html}</div>{end}</article>',collection,i)
 shutil.copy('style.css',out/'style.css')
-shutil.copy('mark.svg',out/'mark.svg')
+for icon in ['mark.svg','sd-96.png','apple-touch-icon.png','favicon.ico']:
+    shutil.copy(icon,out/icon)
+shutil.copy('mark.svg',out/'sd.svg')
 shutil.copy('sergey-demyanov.jpg',out/'sergey-demyanov.jpg')
 write('/robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n')
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base+x}</loc></url>\n' for x in urls)+'</urlset>\n')
