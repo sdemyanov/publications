@@ -72,7 +72,7 @@ So when do you file your first wealth tax return?
 
 **You don't.**
 
-That's the idea behind my paper [Taxing Wealth Without Filing](https://ssrn.com/abstract=6457078). Of course, the tax return I'd really like to get rid of is the one I already file every April.
+That's the idea behind my paper [Taxing Wealth Without Filing](https://github.com/sdemyanov/publications/blob/main/taxing-wealth-without-filing/paper.pdf). Of course, the tax return I'd really like to get rid of is the one I already file every April.
 
 Could we replace the corporate income tax, the individual income tax, or even both? Let's start with public companies.
 
@@ -338,7 +338,7 @@ Federal individual income tax receipts were [$2,632 billion](https://home.treasu
 
 ### Papers and calculations
 
-I lay out the proposal in [Taxing Wealth Without Filing](https://ssrn.com/abstract=6457078). For the bidding rules, [Valuation by Open Refusal](https://ssrn.com/abstract=7685778) covers the theory and [Assessment Without Appraisal](https://ssrn.com/abstract=7685803) explains how to put it into practice.
+I lay out the proposal in [Taxing Wealth Without Filing](https://github.com/sdemyanov/publications/blob/main/taxing-wealth-without-filing/paper.pdf). For the bidding rules, [Valuation by Open Refusal](https://ssrn.com/abstract=7685778) covers the theory and [Assessment Without Appraisal](https://ssrn.com/abstract=7685803) explains how to put it into practice.
 
 [Full tax paper (PDF)](https://github.com/sdemyanov/publications/blob/main/taxing-wealth-without-filing/paper.pdf) · [Supplementary appendix](https://github.com/sdemyanov/publications/blob/main/taxing-wealth-without-filing/supplementary-appendix.pdf) · [Calculation code](https://github.com/sdemyanov/publications/blob/main/taxing-wealth-without-filing/code/prices_and_collections.py)
 
